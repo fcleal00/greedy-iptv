@@ -3,8 +3,11 @@ on:
   schedule:
     - cron: "17 4 * * *"   # todo dia 04:17 UTC
   workflow_dispatch: {}
+  push:
+    paths: ["sources.json"]   # roda de novo quando você edita a lista de fontes
 permissions:
   contents: write
+concurrency: { group: daily-refresh, cancel-in-progress: false }
 jobs:
   refresh:
     runs-on: ubuntu-latest
@@ -16,8 +19,8 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: "20" }
 
-      - name: Channels + link consistency check
-        run: python tools/greedy_refresh.py --out playlists --check
+      - name: Channels from GitHub lists + legal filter + link check
+        run: python tools/greedy_refresh.py --out playlists --sources sources.json --check
 
       - name: On-demand films, series, cartoons and music videos
         continue-on-error: true
@@ -34,10 +37,14 @@ jobs:
           npm run grab --- --sites=claro.com.br,vivoplay.com.br --days=2 --maxConnections=5 --output=/tmp/epg-br.xml
 
       - name: Trim EPG to our channels
+        continue-on-error: true
         run: |
           SRC="--source https://epg.kanya.io/us/guide.xml.gz"
           [ -f /tmp/epg-br.xml ] && SRC="$SRC --source /tmp/epg-br.xml"
           python tools/epg_build.py --playlist playlists/greedy-all.m3u $SRC --out playlists/epg.xml
+
+      - name: Index for the app (what to load at startup)
+        run: python tools/greedy_refresh.py --index-only playlists
 
       - name: Commit
         run: |
@@ -45,4 +52,5 @@ jobs:
           git config user.email "greedy-bot@users.noreply.github.com"
           git add playlists
           git diff --cached --quiet || git commit -m "Daily refresh $(date -u +%F)"
+          git pull --rebase -X ours || true
           git push
