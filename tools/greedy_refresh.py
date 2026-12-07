@@ -1,0 +1,221 @@
+#!/usr/bin/env python3
+"""Greedy IPTV — daily refresh of free, public, legal channels (Brazil + USA).
+
+Open-source sources only (links to streams the broadcasters themselves make public; no video hosted):
+  Channels  : Free-TV/IPTV, iptv-org/iptv
+  Types     : iptv-org/database (categories, adult flag)
+Steps: download -> drop web pages (YouTube...) and adult channels -> classify by type
+       -> de-duplicate (backup streams kept) -> optional health check -> write playlists.
+Outputs (in --out): greedy-all.m3u, greedy-br.m3u, greedy-us.m3u, greedy-filmes.m3u,
+                    greedy-series.m3u, report.json
+Usage: python3 greedy_refresh.py --out playlists [--check] [--drop-geo]
+"""
+import argparse, concurrent.futures as cf, csv, io, json, os, re, sys, urllib.request, urllib.error
+from datetime import datetime, timezone
+
+SOURCES = [
+    {"id": "free-tv-br", "country": "BR", "urls": ["https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_brazil.m3u8"]},
+    {"id": "free-tv-us", "country": "US", "urls": ["https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_usa.m3u8"]},
+    {"id": "iptv-org-br", "country": "BR", "urls": ["https://iptv-org.github.io/iptv/countries/br.m3u",
+                                                   "https://raw.githubusercontent.com/iptv-org/iptv/master/streams/br.m3u"]},
+    {"id": "iptv-org-us", "country": "US", "urls": ["https://iptv-org.github.io/iptv/countries/us.m3u",
+                                                   "https://raw.githubusercontent.com/iptv-org/iptv/master/streams/us.m3u"]},
+    # world-wide movie and series channels (country taken from the tvg-id suffix)
+    {"id": "iptv-org-movies", "country": "*", "urls": ["https://iptv-org.github.io/iptv/categories/movies.m3u"]},
+    {"id": "iptv-org-series", "country": "*", "urls": ["https://iptv-org.github.io/iptv/categories/series.m3u"]},
+    {"id": "iptv-org-music", "country": "*", "urls": ["https://iptv-org.github.io/iptv/categories/music.m3u"]},
+]
+LABEL_OTHER = "Mundo"
+
+
+def country_of(src, tvg_id):
+    if src["country"] != "*":
+        return src["country"]
+    m = re.search(r"\.([a-z]{2})(@|$)", tvg_id or "", re.I)
+    return m.group(1).upper() if m else "INT"
+DATABASE = "https://raw.githubusercontent.com/iptv-org/database/master/data/channels.csv"
+EPG_US = "https://epg.kanya.io/us/guide.xml.gz"   # community guide listed in iptv-org/epg GUIDES.md
+
+TYPES = {  # iptv-org category -> label (priority = order)
+    "movies": "Filmes", "series": "Séries", "kids": "Infantil", "animation": "Animação", "sports": "Esportes",
+    "news": "Notícias", "documentary": "Documentários", "music": "Música", "religious": "Religioso",
+    "classic": "Clássicos", "comedy": "Comédia", "entertainment": "Entretenimento", "cooking": "Culinária",
+    "lifestyle": "Estilo de vida", "education": "Educação", "science": "Ciência", "travel": "Viagem",
+    "culture": "Cultura", "business": "Negócios", "shop": "Compras", "weather": "Clima", "family": "Família",
+    "public": "Público", "legislative": "Legislativo", "outdoor": "Ar livre", "relax": "Relax",
+    "auto": "Automóveis", "woman": "Feminino", "interactive": "Interativo", "general": "Geral",
+}
+KEYWORDS = [  # fallback when a channel is not in the database
+    ("movies", r"movie|filme|cine|film\b"), ("series", r"series|séries|sitcom"), ("kids", r"kids|infantil|cartoon|criança"),
+    ("sports", r"sport|esporte|futebol|soccer|nfl|nba"), ("news", r"news|notícia|noticia|jornal|cnn|cbsn"),
+    ("music", r"music|música|musica|mtv|hits\b|radio"), ("religious", r"gospel|church|igreja|católic|catolic|jesus|canção nova|rede vida|evang|bible|bíblia"),
+    ("documentary", r"document|history|discovery"), ("weather", r"weather|tempo\b"), ("shop", r"shop|compras"),
+]
+PAGE_HOSTS = ("youtube.com", "youtu.be", "twitch.tv", "dailymotion.com", "facebook.com")
+UA = "GreedyIPTV/1.0 (daily public refresh)"
+ATTR = re.compile(r'([\w-]+)="([^"]*)"')
+
+
+def fetch(url, timeout=60):
+    req = urllib.request.Request(url, headers={"User-Agent": UA})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.read().decode("utf-8", "replace")
+
+
+def base_id(tvg_id):
+    return tvg_id.split("@")[0].strip().lower()
+
+
+def load_database():
+    db = {}
+    try:
+        for row in csv.DictReader(io.StringIO(fetch(DATABASE))):
+            db[row["id"].lower()] = {"cats": [c for c in row["categories"].split(";") if c],
+                                     "nsfw": row["is_nsfw"].upper() == "TRUE"}
+    except Exception as e:
+        print(f"! database: {e}", file=sys.stderr)
+    return db
+
+
+def classify(name, tvg_id, group, db):
+    info = db.get(base_id(tvg_id)) if tvg_id else None
+    cats = list(info["cats"]) if info else []
+    if not cats and group:
+        cats = [g.strip().lower() for g in group.split(";") if g.strip().lower() in TYPES or g.strip().lower() == "xxx"]
+    if not cats:
+        low = name.lower()
+        cats = [k for k, rx in KEYWORDS if re.search(rx, low)][:1] or ["general"]
+    nsfw = (info and info["nsfw"]) or "xxx" in cats
+    primary = next((k for k in TYPES if k in cats), "general")
+    return TYPES[primary], [TYPES[c] for c in cats if c in TYPES], nsfw
+
+
+def display_name(line):
+    q = False
+    for i, c in enumerate(line):
+        if c == '"': q = not q
+        elif c == "," and not q: return line[i + 1:].strip()
+    return ""
+
+
+def parse(text):
+    out, cur = [], None
+    for raw in text.splitlines():
+        line = raw.strip()
+        if not line: continue
+        if line.startswith("#EXTINF"):
+            attrs = {k.lower(): v for k, v in ATTR.findall(line)}
+            cur = {"name": display_name(line) or attrs.get("tvg-name", ""), "attrs": attrs, "opts": []}
+        elif line.startswith("#EXTVLCOPT") and cur: cur["opts"].append(line)
+        elif not line.startswith("#"):
+            if cur: cur["url"] = line; out.append(cur)
+            cur = None
+    return out
+
+
+def check(url, timeout=10):
+    req = urllib.request.Request(url, headers={"User-Agent": UA, "Range": "bytes=0-2047"})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            head = r.read(2048)
+            return "dead" if ".m3u8" in url.lower() and b"#EXTM3U" not in head else "alive"
+    except urllib.error.HTTPError as e:
+        return "geo" if e.code in (401, 403, 451) else "dead"
+    except Exception:
+        return "dead"
+
+
+def to_m3u(chs, epg=EPG_US):
+    lines = [f'#EXTM3U x-tvg-url="{epg}"']
+    for n, c in enumerate(chs, 1):
+        tags = [f'tvg-chno="{n}"']
+        if c["tvg_id"]: tags.append(f'tvg-id="{c["tvg_id"]}"')
+        if c["logo"]: tags.append(f'tvg-logo="{c["logo"]}"')
+        tags += [f'tvg-country="{c["country"]}"', f'group-title="{c["type"]}"']
+        if len(c["types"]) > 1: tags.append(f'tvg-categories="{";".join(c["types"])}"')
+        flag = (" [Geo-blocked]" if c["geo"] else "") + (" [Not 24/7]" if c["part_time"] else "")
+        lines.append(f'#EXTINF:-1 {" ".join(tags)},{c["name"]}{flag}')
+        lines += c["opts"]
+        lines.append(c["url"])
+    return "\n".join(lines) + "\n"
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", default="playlists")
+    ap.add_argument("--check", action="store_true")
+    ap.add_argument("--drop-geo", action="store_true")
+    ap.add_argument("--workers", type=int, default=24)
+    a = ap.parse_args()
+
+    db = load_database()
+    report = {"generated_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+              "database_channels": len(db), "sources": {}, "adult_removed": 0,
+              "duplicates_removed": 0, "invalid_links": 0}
+    merged, seen_url, seen_id = [], set(), {}
+    for src in SOURCES:
+        text = used = err = None
+        for u in src["urls"]:
+            try: text, used = fetch(u), u; break
+            except Exception as e: err = str(e)
+        if text is None:
+            report["sources"][src["id"]] = {"ok": False, "error": err}; continue
+        raw, kept = parse(text), 0
+        for ch in raw:
+            url, name, at = ch["url"], ch["name"], ch["attrs"]
+            if any(h in url.lower() for h in PAGE_HOSTS): continue
+            if not re.match(r"^(https?|rtmp|rtsp)://[^/\s]+", url): report["invalid_links"] += 1; continue
+            geo, part_time = ("[Geo-blocked]" in name or "Ⓖ" in name), "[Not 24/7]" in name
+            if a.drop_geo and geo: continue
+            clean = re.sub(r"\s*(\[(Geo-blocked|Not 24/7)\]|[ⒼⓈⓎ])", "", name).strip()
+            clean = re.sub(r"\s*\((\d{3,4}p|SD|HD)\)$", "", clean).strip() or name
+            typ, types, nsfw = classify(clean, at.get("tvg-id", ""), at.get("group-title", ""), db)
+            if nsfw: report["adult_removed"] += 1; continue
+            key = url.split("?")[0].rstrip("/").lower()
+            if key in seen_url: report["duplicates_removed"] += 1; continue
+            seen_url.add(key)
+            c = {"name": clean, "url": url, "logo": at.get("tvg-logo", ""), "tvg_id": at.get("tvg-id", ""),
+                 "country": country_of(src, at.get("tvg-id", "")), "type": typ, "types": types or [typ], "geo": geo,
+                 "part_time": part_time, "opts": ch["opts"], "alternates": []}
+            ident = (c["country"], base_id(c["tvg_id"]) or clean.lower())
+            if ident in seen_id: seen_id[ident]["alternates"].append(c); report["duplicates_removed"] += 1; continue
+            seen_id[ident] = c; merged.append(c); kept += 1
+        report["sources"][src["id"]] = {"ok": True, "url": used, "entries": len(raw), "new_channels": kept}
+        print(f"✓ {src['id']}: {len(raw)} entries, {kept} new channels")
+
+    if a.check:
+        streams = merged + [alt for c in merged for alt in c["alternates"]]
+        with cf.ThreadPoolExecutor(a.workers) as ex:
+            for c, st in zip(streams, ex.map(lambda c: check(c["url"]), streams)): c["status"] = st
+        final = []
+        for c in merged:
+            options = [c] + c["alternates"]
+            pick = next((s for s in options if s["status"] == "alive"), None) or next((s for s in options if s["status"] == "geo"), None)
+            if pick:
+                pick["geo"] = pick["geo"] or pick["status"] == "geo"
+                pick["type"], pick["types"] = c["type"], c["types"]
+                final.append(pick)
+        report["dead_removed"] = len(merged) - len(final)
+        report["link_check"] = {s: sum(1 for c in streams if c["status"] == s) for s in ("alive", "geo", "dead")}
+        merged = final
+
+    order = list(TYPES.values())
+    merged.sort(key=lambda c: ({"BR": 0, "US": 1}.get(c["country"], 2), order.index(c["type"]), c["name"].lower()))
+    os.makedirs(a.out, exist_ok=True)
+    files = {"greedy-all.m3u": merged,
+             "greedy-br.m3u": [c for c in merged if c["country"] == "BR"],
+             "greedy-us.m3u": [c for c in merged if c["country"] == "US"],
+             "greedy-world.m3u": [c for c in merged if c["country"] not in ("BR", "US")],
+             "greedy-filmes.m3u": [c for c in merged if "Filmes" in c["types"] or "Clássicos" in c["types"]],
+             "greedy-series.m3u": [c for c in merged if "Séries" in c["types"]],
+             "greedy-clipes.m3u": [c for c in merged if "Música" in c["types"]]}
+    for fn, chs in files.items():
+        with open(os.path.join(a.out, fn), "w", encoding="utf-8") as f: f.write(to_m3u(chs))
+        report[fn] = len(chs)
+    report["by_type"] = {t: sum(1 for c in merged if c["type"] == t) for t in order if any(c["type"] == t for c in merged)}
+    with open(os.path.join(a.out, "report.json"), "w") as f: json.dump(report, f, indent=2, ensure_ascii=False)
+    print(json.dumps({k: v for k, v in report.items() if k != "sources"}, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main()

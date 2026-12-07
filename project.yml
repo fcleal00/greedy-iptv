@@ -1,0 +1,28 @@
+name: GreedyIPTV
+options:
+  bundleIdPrefix: com.fredleal
+  deploymentTarget:
+    iOS: "17.0"
+targets:
+  GreedyIPTV:
+    type: application
+    platform: iOS
+    sources:
+      - path: GreedyIPTV
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.fredleal.GreedyIPTV
+        MARKETING_VERSION: "1.1"
+        CURRENT_PROJECT_VERSION: "2"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Greedy IPTV
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
+    info:
+      path: GreedyIPTV/Info.plist
+      properties:
+        UIBackgroundModes: [audio, fetch]
+        BGTaskSchedulerPermittedIdentifiers: [com.fredleal.GreedyIPTV.daily-refresh]
+        NSAppTransportSecurity:
+          NSAllowsArbitraryLoads: true
+        LSApplicationQueriesSchemes: [vlc-x-callback]

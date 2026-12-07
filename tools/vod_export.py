@@ -1,0 +1,269 @@
+#!/usr/bin/env python3
+"""Greedy IPTV — on-demand films and series as M3U, from the Internet Archive.
+
+Legal criteria: only items whose license is public domain or Creative Commons
+(licenseurl contains 'publicdomain' or 'creativecommons'), adult subjects excluded.
+Films : collection feature_films   Series: collection classic_tv (one entry per episode)
+Also: WikiFlix (Wikidata films with copyright status = public domain and a video) and the
+Library of Congress National Screening Room (only titles offered as MP4 download).
+Also: Desenhos up to 2000 (Classic Cartoons + Wikidata animation, public domain) and Clipes
+(Wikimedia Commons music videos, reviewed free licenses).
+Outputs: greedy-filmes-vod.m3u, greedy-series-vod.m3u, greedy-wikiflix-vod.m3u, greedy-loc-vod.m3u,
+         greedy-desenhos-vod.m3u, greedy-clipes-vod.m3u (+ counts in vod-report.json)
+Optional: set TMDB_API_KEY (your own free TMDB key) to use TMDB posters. TMDB is metadata only.
+This product uses the TMDB API but is not endorsed or certified by TMDB.
+Usage: python3 vod_export.py --out playlists [--films 300] [--series 60]
+"""
+import argparse, concurrent.futures as cf, json, os, re, sys, urllib.parse, urllib.request
+from datetime import datetime, timezone
+
+LICENSE = "(licenseurl:*publicdomain* OR licenseurl:*creativecommons*)"
+SAFE = ("NOT subject:(sex OR erotic OR erotica OR adult OR nudity OR nudist OR sexploitation OR exploitation) "
+        "AND NOT title:(sex OR nude OR erotic)")
+QUERY = {"filmes": f"collection:(feature_films) AND mediatype:movies AND {LICENSE} AND {SAFE}",
+         "series": f"collection:(classic_tv) AND mediatype:movies AND {LICENSE} AND {SAFE}"}
+PREF = ["h.264", "h.264 IA", "MPEG4", "512Kb MPEG4"]
+UA = {"User-Agent": "GreedyIPTV/1.0 (vod export)"}
+
+
+def get_json(url):
+    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60) as r:
+        return json.load(r)
+
+
+def search(kind, rows):
+    qs = urllib.parse.urlencode([("q", QUERY[kind]), ("fl[]", "identifier"), ("fl[]", "title"), ("fl[]", "year"),
+                                 ("fl[]", "licenseurl"), ("fl[]", "downloads"), ("rows", rows), ("output", "json"),
+                                 ("sort[]", "downloads desc")])
+    return get_json("https://archive.org/advancedsearch.php?" + qs)["response"]["docs"]
+
+
+def videos(identifier, files):
+    best = {}
+    for f in files:
+        name = f.get("name", "")
+        if not name.lower().endswith(".mp4"):
+            continue
+        key = f.get("original", name) if f.get("source") == "derivative" else name
+        rank = PREF.index(f.get("format")) if f.get("format") in PREF else 9
+        if key not in best or rank < best[key][1]:
+            best[key] = (f, rank)
+    out = []
+    for key, (f, _) in best.items():
+        path = "/".join(urllib.parse.quote(p) for p in f["name"].split("/"))
+        title = (f.get("title") or re.sub(r"\.[^.]+$", "", key)).replace("_", " ").strip()
+        try: length = float(f.get("length") or 0)
+        except ValueError: length = 0.0
+        out.append({"name": title, "length": length,
+                    "url": f"https://archive.org/download/{urllib.parse.quote(identifier)}/{path}"})
+    return sorted(out, key=lambda v: [int(t) if t.isdigit() else t.lower() for t in re.split(r"(\d+)", v["name"])])
+
+
+def item_files(doc):
+    try:
+        return doc, get_json("https://archive.org/metadata/" + urllib.parse.quote(doc["identifier"])).get("files", [])
+    except Exception as e:
+        print(f"! {doc['identifier']}: {e}", file=sys.stderr)
+        return doc, []
+
+
+def year_of(doc):
+    m = re.search(r"\d{4}", str(doc.get("year", "")))
+    return int(m.group()) if m else 0
+
+
+TMDB_KEY = os.environ.get("TMDB_API_KEY", "").strip()   # optional GitHub secret: TMDB posters on the VOD lists
+_tmdb_cache = {}
+
+
+def tmdb_poster(title, year, kind):
+    """Poster from TMDB (metadata only). Needs TMDB_API_KEY; returns '' when missing or not found."""
+    if not TMDB_KEY:
+        return ""
+    clean = re.sub(r"\(\d{4}\)|\[[^\]]*\]", "", title).replace("_", " ").strip()
+    key = (clean.lower(), year, kind)
+    if key in _tmdb_cache:
+        return _tmdb_cache[key]
+    t = "tv" if kind == "series" else "movie"
+    params = {"query": clean, "include_adult": "false", "language": "pt-BR"}
+    if year:
+        params["first_air_date_year" if t == "tv" else "year"] = year
+    headers = dict(UA)
+    if TMDB_KEY.startswith("eyJ"):
+        headers["Authorization"] = "Bearer " + TMDB_KEY
+    else:
+        params["api_key"] = TMDB_KEY
+    try:
+        req = urllib.request.Request(f"https://api.themoviedb.org/3/search/{t}?" + urllib.parse.urlencode(params), headers=headers)
+        res = json.load(urllib.request.urlopen(req, timeout=30)).get("results", [])
+        path = res[0].get("poster_path") if res else None
+    except Exception:
+        path = None
+    _tmdb_cache[key] = f"https://image.tmdb.org/t/p/w342{path}" if path else ""
+    return _tmdb_cache[key]
+
+
+def entry(title, url, logo, group, extra=""):
+    t = title.replace(",", " ").replace("\n", " ").strip()
+    return f'#EXTINF:-1 tvg-logo="{logo}" group-title="{group}"{extra},{t}\n{url}'
+
+
+WD_SPARQL = """SELECT ?film (SAMPLE(?pt) AS ?ptl) (SAMPLE(?en) AS ?enl) (MIN(YEAR(?d)) AS ?year) (SAMPLE(?video) AS ?v) (SAMPLE(?ia) AS ?a) WHERE {
+ ?film wdt:P31 wd:Q11424; wdt:P6216 wd:Q19652.
+ OPTIONAL{?film wdt:P10 ?video} OPTIONAL{?film wdt:P724 ?ia}
+ FILTER(BOUND(?video)||BOUND(?ia))
+ FILTER NOT EXISTS {?film wdt:P136 wd:Q185529}
+ OPTIONAL{?film wdt:P577 ?d}
+ OPTIONAL{?film rdfs:label ?pt FILTER(LANG(?pt)="pt")}
+ OPTIONAL{?film rdfs:label ?en FILTER(LANG(?en)="en")}
+} GROUP BY ?film"""
+
+
+def wikiflix(out):
+    url = "https://query.wikidata.org/sparql?" + urllib.parse.urlencode({"format": "json", "query": WD_SPARQL})
+    req = urllib.request.Request(url, headers={**UA, "Accept": "application/sparql-results+json"})
+    rows = json.load(urllib.request.urlopen(req, timeout=120))["results"]["bindings"]
+    lines = ["#EXTM3U"]
+    for b in rows:
+        title = (b.get("ptl") or b.get("enl") or {"value": b["film"]["value"].rsplit("/", 1)[-1]})["value"]
+        yr = int(b["year"]["value"]) if "year" in b else 0
+        ia = b.get("a", {}).get("value")
+        video = b.get("v", {}).get("value", "").replace("http://", "https://", 1)
+        if ia:   # prefer the Internet Archive copy (MP4 plays everywhere)
+            vids = videos(ia, item_files({"identifier": ia})[1])
+            if vids:
+                best = max(vids, key=lambda v: v["length"])
+                lines.append(entry(f"{title} ({yr})" if yr else title, best["url"], f"https://archive.org/services/img/{ia}",
+                                   f"WikiFlix · Anos {yr // 10 * 10}" if yr else "WikiFlix"))
+                continue
+        if video:
+            lines.append(entry(f"{title} ({yr})" if yr else title, video, video + "?width=240",
+                               f"WikiFlix · Anos {yr // 10 * 10}" if yr else "WikiFlix"))
+    with open(os.path.join(out, "greedy-wikiflix-vod.m3u"), "w", encoding="utf-8") as f:
+        f.write("\n".join(lines) + "\n")
+    return {"films": len(rows), "entries": len(lines) - 1}
+
+
+def library_of_congress(out):
+    lines, page = ["#EXTM3U"], 1
+    while page <= 20:
+        j = get_json(f"https://www.loc.gov/collections/national-screening-room/?fo=json&c=150&sp={page}&at=results,pagination")
+        for it in j.get("results", []):
+            res = (it.get("resources") or [{}])[0]
+            if not res.get("video"):
+                continue   # only downloadable titles (believed public domain by the Library)
+            yr = re.search(r"\d{4}", str(it.get("date", "")))
+            title = str(it.get("title", "Sem título")).strip()
+            lines.append(entry(f"{title} ({yr.group()})" if yr else title, res["video"], res.get("poster") or res.get("image", ""),
+                               "Library of Congress"))
+        if not (j.get("pagination") or {}).get("next"):
+            break
+        page += 1
+    with open(os.path.join(out, "greedy-loc-vod.m3u"), "w", encoding="utf-8") as f:
+        f.write("\n".join(lines) + "\n")
+    return {"entries": len(lines) - 1}
+
+
+CARTOON_MAX = 2000
+WD_CARTOONS = WD_SPARQL.replace("?film wdt:P31 wd:Q11424; wdt:P6216 wd:Q19652.",
+    "{ ?film wdt:P31 wd:Q202866 } UNION { ?film wdt:P31 wd:Q11424; wdt:P136 wd:Q202866 } UNION { ?film wdt:P31 wd:Q17517379 }\n ?film wdt:P6216 wd:Q19652.")
+
+
+def cartoons(out):
+    """Desenhos até 2000: Internet Archive Classic Cartoons (PD/CC) + Wikidata animation in the public domain."""
+    lines, seen = ["#EXTM3U"], set()
+    qs = urllib.parse.urlencode([("q", f"collection:(classic_cartoons) AND mediatype:movies AND {LICENSE} AND {SAFE}"),
+                                 ("fl[]", "identifier"), ("fl[]", "title"), ("fl[]", "year"), ("rows", 300), ("output", "json")])
+    docs = get_json("https://archive.org/advancedsearch.php?" + qs)["response"]["docs"]
+    for doc, files in map(item_files, [d for d in docs if year_of(d) <= CARTOON_MAX]):
+        vids = videos(doc["identifier"], files)
+        if vids:
+            seen.add(doc["identifier"]); yr = year_of(doc)
+            best = max(vids, key=lambda v: v["length"])
+            lines.append(entry(f"{doc.get('title', doc['identifier'])} ({yr})" if yr else str(doc.get("title", doc["identifier"])),
+                               best["url"], f"https://archive.org/services/img/{doc['identifier']}", "Desenhos"))
+    url = "https://query.wikidata.org/sparql?" + urllib.parse.urlencode({"format": "json", "query": WD_CARTOONS})
+    rows = json.load(urllib.request.urlopen(urllib.request.Request(url, headers={**UA, "Accept": "application/sparql-results+json"}), timeout=120))["results"]["bindings"]
+    for b in rows:
+        yr = int(b["year"]["value"]) if "year" in b else 0
+        if yr > CARTOON_MAX: continue
+        title = (b.get("ptl") or b.get("enl") or {"value": "Desenho"})["value"]
+        ia = b.get("a", {}).get("value")
+        if ia and ia in seen: continue
+        if ia:
+            vids = videos(ia, item_files({"identifier": ia})[1])
+            if vids:
+                lines.append(entry(f"{title} ({yr})" if yr else title, max(vids, key=lambda v: v["length"])["url"], f"https://archive.org/services/img/{ia}", "Desenhos")); continue
+        v = b.get("v", {}).get("value", "").replace("http://", "https://", 1)
+        if v: lines.append(entry(f"{title} ({yr})" if yr else title, v, v + "?width=240", "Desenhos"))
+    with open(os.path.join(out, "greedy-desenhos-vod.m3u"), "w", encoding="utf-8") as f: f.write("\n".join(lines) + "\n")
+    return {"entries": len(lines) - 1}
+
+
+def music_videos(out, pages=5):
+    """Clipes: Wikimedia Commons Category:Music_videos (reviewed free licenses). MP4/MOV transcode when available."""
+    lines, cont = ["#EXTM3U"], {}
+    strip = lambda t: re.sub(r"\s+", " ", re.sub(r"<[^>]*>", "", t or "")).strip()
+    for _ in range(pages):
+        params = {"action": "query", "generator": "categorymembers", "gcmtitle": "Category:Music_videos", "gcmtype": "file", "gcmlimit": "200",
+                  "prop": "videoinfo", "viprop": "url|derivatives|mediatype|extmetadata", "viurlwidth": "240",
+                  "viextmetadatafilter": "LicenseShortName|Artist|ObjectName", "format": "json", **cont}
+        j = get_json("https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode(params))
+        for pg in (j.get("query", {}).get("pages") or {}).values():
+            vi = (pg.get("videoinfo") or [{}])[0]
+            if vi.get("mediatype") != "VIDEO": continue
+            md = vi.get("extmetadata", {})
+            mp4 = next((d["src"] for d in vi.get("derivatives", []) if "mp4" in d.get("type", "") or "quicktime" in d.get("type", "")), None)
+            name = strip(md.get("ObjectName", {}).get("value")) or pg["title"][5:]
+            artist, lic = strip(md.get("Artist", {}).get("value"))[:60], strip(md.get("LicenseShortName", {}).get("value"))
+            lines.append(entry(name, mp4 or vi["url"].split("?")[0], vi.get("thumburl", ""), "Clipes", f' tvg-license="{lic}" tvg-artist="{artist}"'))
+        if "continue" not in j: break
+        cont = j["continue"]
+    with open(os.path.join(out, "greedy-clipes-vod.m3u"), "w", encoding="utf-8") as f: f.write("\n".join(lines) + "\n")
+    return {"entries": len(lines) - 1}
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", default="playlists")
+    ap.add_argument("--films", type=int, default=300)
+    ap.add_argument("--series", type=int, default=60)
+    a = ap.parse_args()
+    os.makedirs(a.out, exist_ok=True)
+    report = {"generated_utc": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+
+    for kind, rows in (("filmes", a.films), ("series", a.series)):
+        docs = search(kind, rows)
+        lines, skipped = ["#EXTM3U"], 0
+        with cf.ThreadPoolExecutor(8) as ex:
+            for doc, files in ex.map(item_files, docs):
+                vids = videos(doc["identifier"], files)
+                if not vids:
+                    skipped += 1; continue
+                title = str(doc.get("title") or doc["identifier"]).strip()
+                yr = year_of(doc)
+                logo = tmdb_poster(title, yr, kind) or f"https://archive.org/services/img/{doc['identifier']}"
+                lic = f' tvg-license="{doc.get("licenseurl", "")}"'
+                if kind == "filmes":
+                    best = max(vids, key=lambda v: v["length"])
+                    group = f"Filmes · Anos {yr // 10 * 10}" if yr else "Filmes"
+                    lines.append(entry(f"{title} ({yr})" if yr else title, best["url"], logo, group, lic))
+                else:
+                    for v in vids:
+                        lines.append(entry(v["name"], v["url"], logo, f"Séries · {title}", lic))
+        fn = f"greedy-{kind}-vod.m3u"
+        with open(os.path.join(a.out, fn), "w", encoding="utf-8") as f:
+            f.write("\n".join(lines) + "\n")
+        report[fn] = {"items": len(docs), "entries": len(lines) - 1, "without_mp4": skipped}
+        print(f"✓ {fn}: {len(lines) - 1} entries ({skipped} items without .mp4)")
+    for name, fn in (("wikiflix", wikiflix), ("library_of_congress", library_of_congress), ("desenhos", cartoons), ("clipes", music_videos)):
+        try:
+            report[name] = fn(a.out); print(f"✓ {name}: {report[name]}")
+        except Exception as e:
+            report[name] = {"error": str(e)}; print(f"! {name}: {e}", file=sys.stderr)
+    with open(os.path.join(a.out, "vod-report.json"), "w") as f:
+        json.dump(report, f, indent=2, ensure_ascii=False)
+
+
+if __name__ == "__main__":
+    main()

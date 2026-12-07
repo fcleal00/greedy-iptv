@@ -1,0 +1,2092 @@
+#EXTM3U x-tvg-url="https://epg.kanya.io/us/guide.xml.gz"
+#EXTINF:-1 tvg-chno="1" tvg-id="PlusMaisUm.br@HD" tvg-country="BR" group-title="Filmes" tvg-categories="Geral;Entretenimento;Filmes;Música",+MaisUm
+https://stream.ichibansys.com:3230/hybrid/play.m3u8
+#EXTINF:-1 tvg-chno="2" tvg-id="AXN.br@SD" tvg-country="BR" group-title="Filmes",AXN
+http://170.83.16.50/AXN/index.m3u8
+#EXTINF:-1 tvg-chno="3" tvg-id="CINDIETV.br@HD" tvg-country="BR" group-title="Filmes",CINDIE TV
+https://cc-hqw8u5r1nshjc.akamaized.net/scheduler/scheduleMaster/352.m3u8
+#EXTINF:-1 tvg-chno="4" tvg-id="ClassiqueTV.br@SD" tvg-country="BR" group-title="Filmes",Classique TV
+https://stmv1.srvif.com/classique/classique/playlist.m3u8
+#EXTINF:-1 tvg-chno="5" tvg-id="GhostTV.br@SD" tvg-country="BR" group-title="Filmes",Ghost TV [Not 24/7]
+https://stmv.video.expressolider.com.br/ghostv/ghostv/playlist.m3u8
+#EXTINF:-1 tvg-chno="6" tvg-id="KuriakosCine.pt@SD" tvg-country="BR" group-title="Filmes",Kuriakos Cine
+https://w2.manasat.com/kcine/smil:kcine.smil/playlist.m3u8
+#EXTINF:-1 tvg-chno="7" tvg-id="SonyMovies.br@SD" tvg-country="BR" group-title="Filmes",Sony Movies
+http://45.177.114.115/SONY_MOVIES/index.m3u8
+#EXTINF:-1 tvg-chno="8" tvg-id="TelecineAction.br@SD" tvg-country="BR" group-title="Filmes",Telecine Action
+http://46.151.196.223:14326
+#EXTINF:-1 tvg-chno="9" tvg-id="TelecineCult.br@SD" tvg-country="BR" group-title="Filmes",Telecine Cult
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36
+http://45.185.15.154:9080/stream/64/index.m3u8
+#EXTINF:-1 tvg-chno="10" tvg-id="TelecineFun.br@SD" tvg-country="BR" group-title="Filmes",Telecine Fun
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36
+http://45.185.15.154:9080/stream/63/index.m3u8
+#EXTINF:-1 tvg-chno="11" tvg-id="TelecinePremium.br@SD" tvg-country="BR" group-title="Filmes",Telecine Premium
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36
+http://45.185.15.154:9080/stream/28/index.m3u8
+#EXTINF:-1 tvg-chno="12" tvg-id="TelecineTouch.br@SD" tvg-country="BR" group-title="Filmes",Telecine Touch
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36
+http://45.185.15.154:9080/stream/29/index.m3u8
+#EXTINF:-1 tvg-chno="13" tvg-id="AWTV.br@HD" tvg-country="BR" group-title="Séries" tvg-categories="Clássicos;Séries",AWTV [Geo-blocked]
+#EXTVLCOPT:http-referrer=https://awtv.com.br
+https://awtv.nuvemplay.live/hls/stream.m3u8
+#EXTINF:-1 tvg-chno="14" tvg-id="TVSeries.br@SD" tvg-country="BR" group-title="Séries",TV Series 1 As Panteras
+https://stmv1.srvif.com/tvserie/tvserie/playlist.m3u8
+#EXTINF:-1 tvg-chno="15" tvg-id="BoxKidsTV.br@SD" tvg-country="BR" group-title="Infantil",Box Kids TV
+http://170.83.49.66:8083/BOXKIDSHD/index.m3u8
+#EXTINF:-1 tvg-chno="16" tvg-id="DumDum.br@SD" tvg-country="BR" group-title="Infantil",DumDum
+http://186.219.52.187/zoomoo/index.m3u8
+#EXTINF:-1 tvg-chno="17" tvg-id="Gloob.br@SD" tvg-country="BR" group-title="Infantil",Gloob
+http://45.235.0.78/Gloob/playlist.m3u8
+#EXTINF:-1 tvg-chno="18" tvg-id="GloobWeb.br@SD" tvg-country="BR" group-title="Infantil",Gloob Web [Not 24/7]
+https://vs20.live.opencaster.com/globiosat_73a904af/index.m3u8
+#EXTINF:-1 tvg-chno="19" tvg-id="KuriakosKids.pt@SD" tvg-country="BR" group-title="Infantil" tvg-categories="Animação;Infantil;Religioso",Kuriakos Kids
+https://w2.manasat.com/kkids/smil:kkids.smil/playlist.m3u8
+#EXTINF:-1 tvg-chno="20" tvg-id="Nickelodeon.br@SD" tvg-country="BR" group-title="Infantil",Nickelodeon
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36
+https://stmv2.srvif.com/nicktoons/nicktoons/playlist.m3u8
+#EXTINF:-1 tvg-chno="21" tvg-id="NickOnlineBobEsponja.br@HD" tvg-country="BR" group-title="Infantil" tvg-categories="Animação;Infantil",NickOnline Bob Esponja [Not 24/7]
+https://bob.x1colegal.com/hls/stream.m3u8
+#EXTINF:-1 tvg-chno="22" tvg-id="NickOnline.br@HD" tvg-country="BR" group-title="Infantil" tvg-categories="Infantil;Animação",NickOnline HD
+https://x1colegal.com/hls/stream.m3u8
+#EXTINF:-1 tvg-chno="23" tvg-id="SBTKids.br@SD" tvg-country="BR" group-title="Infantil",SBT Kids [Geo-blocked]
+https://8994803e454548319ffc0775bc04e0c1.mediatailor.us-east-1.amazonaws.com/v1/master/215c0da80606fed29372070168106400a6ca7e1a/SSAI-TVZyn/index.m3u8
+#EXTINF:-1 tvg-chno="24" tvg-id="Geekdot.br@SD" tvg-country="BR" group-title="Animação",Geekdot
+https://stream.ichibantv.com:3764/hybrid/play.m3u8
+#EXTINF:-1 tvg-chno="25" tvg-id="BandSports.br@SD" tvg-country="BR" group-title="Esportes",Band Sports
+https://cdn-5.nxplay.com.br/BAND_SPORTS/index.m3u8
+#EXTINF:-1 tvg-chno="26" tvg-id="CanaldoInter.br@SD" tvg-country="BR" group-title="Esportes",Canal do Inter [Not 24/7]
+https://video01.soultv.com.br/internacional/internacional/playlist.m3u8
+#EXTINF:-1 tvg-chno="27" tvg-id="Combate.br@SD" tvg-country="BR" group-title="Esportes",Combate
+http://143.14.134.107/167/index.m3u8
+#EXTINF:-1 tvg-chno="28" tvg-id="ESPN.br@SD" tvg-country="BR" group-title="Esportes",ESPN
+http://181.78.197.59:8000/play/a07z/index.m3u8
+#EXTINF:-1 tvg-chno="29" tvg-id="ESPN3.br@SD" tvg-country="BR" group-title="Esportes",ESPN 3
+http://190.83.2.182:8090/ESPN3/index.m3u8
+#EXTINF:-1 tvg-chno="30" tvg-id="ESPN4.br@SD" tvg-country="BR" group-title="Esportes",ESPN 4
+http://181.78.197.59:8000/play/a07n/index.m3u8
+#EXTINF:-1 tvg-chno="31" tvg-id="NSports.br@SD" tvg-country="BR" group-title="Esportes",N Sports
+https://ogc-nsprt-tcl-roku-syndication.otteravision.com/ogc/nsprt/nsprt.m3u8
+#EXTINF:-1 tvg-chno="32" tvg-id="SporTV2.br@SD" tvg-country="BR" group-title="Esportes",SporTV 2
+http://195.178.110.110/sportv2/index.m3u8
+#EXTINF:-1 tvg-chno="33" tvg-id="SporTV3.br@SD" tvg-country="BR" group-title="Esportes",SporTV 3
+http://195.178.110.110/sportv3/index.m3u8
+#EXTINF:-1 tvg-chno="34" tvg-id="TVMaticFight.br@SD" tvg-country="BR" group-title="Esportes",TVMatic Fight
+http://cdn.tvmatic.net/fight.m3u8
+#EXTINF:-1 tvg-chno="35" tvg-id="AgroMais.br@SD" tvg-country="BR" group-title="Notícias",AgroMais
+http://45.177.114.115/agromais/index.m3u8
+#EXTINF:-1 tvg-chno="36" tvg-id="AratuOn.br@SD" tvg-country="BR" group-title="Notícias",Aratu On
+https://cdn.live.br1.jmvstream.com/w/LVW-9359/LVW9359_XSyReL0QVf/playlist.m3u8
+#EXTINF:-1 tvg-chno="37" tvg-id="BandNews.br@SD" tvg-country="BR" group-title="Notícias",BandNews
+https://cdn-5.nxplay.com.br/BAND_NEWS/index.m3u8
+#EXTINF:-1 tvg-chno="38" tvg-id="BR8TV.br@SD" tvg-country="BR" group-title="Notícias",BR8 TV
+https://cdn.live.br1.jmvstream.com/w/LVW-11668/ngrp:LVW11668_wiJpjbMrks_all/playlist.m3u8
+#EXTINF:-1 tvg-chno="39" tvg-id="Canal38.br@SD" tvg-country="BR" group-title="Notícias",Canal 38
+https://cdn.jmvstream.com/w/LVW-8503/LVW8503_d0V5oduFlK/playlist.m3u8
+#EXTINF:-1 tvg-chno="40" tvg-id="CanalMetropolitanodeNoticias.br@SD" tvg-country="BR" group-title="Notícias",Canal Metropolitano de Noticias
+https://stmv5.samcast.com.br/claudio8701/claudio8701/playlist.m3u8
+#EXTINF:-1 tvg-chno="41" tvg-id="CNNBrasil.br@SD" tvg-country="BR" group-title="Notícias",CNN Brasil
+https://d25usgadhphvwi.cloudfront.net/hls/main.m3u8
+#EXTINF:-1 tvg-chno="42" tvg-id="GloboNews.br@SD" tvg-country="BR" group-title="Notícias",GloboNews
+http://79.127.238.228:14093
+#EXTINF:-1 tvg-chno="43" tvg-id="GNT.br@SD" tvg-country="BR" group-title="Notícias",GNT
+http://170.82.202.31/GNT/index.m3u8
+#EXTINF:-1 tvg-chno="44" tvg-id="J3NEWSTV.br@SD" tvg-country="BR" group-title="Notícias",J3NEWS TV
+https://video01.brascast.com/d92ebb4f/d92ebb4f/playlist.m3u8
+#EXTINF:-1 tvg-chno="45" tvg-id="JovemPanNews.br@SD" tvg-country="BR" group-title="Notícias",Jovem Pan News
+http://170.83.49.66:8083/JOVEMPANNEWSHD/index.m3u8
+#EXTINF:-1 tvg-chno="46" tvg-id="PlenaTV.br@SD" tvg-country="BR" group-title="Notícias",Plena TV
+https://cdn.jmvstream.com/w/LVW-9591/LVW9591_PmXtgATnaS/playlist.m3u8
+#EXTINF:-1 tvg-chno="47" tvg-id="RecordNews.br" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/4/46/Record_News_logo_2023.svg" tvg-country="BR" group-title="Notícias",Record News
+https://rnw-rn.otteravision.com/rnw/rn/rnw_rn.m3u8
+#EXTINF:-1 tvg-chno="48" tvg-id="SBTNews.br@SD" tvg-country="BR" group-title="Notícias",SBT News
+https://dai.google.com/linear/hls/event/1XSOdtQ0SH2G8OEmEfGgjQ/master.m3u8
+#EXTINF:-1 tvg-chno="49" tvg-id="STZTV.br@SD" tvg-country="BR" group-title="Notícias" tvg-categories="Notícias;Cultura",STZ TV
+https://cdn.live.br1.jmvstream.com/webtv/AVJ-12952/playlist/playlist.m3u8
+#EXTINF:-1 tvg-chno="50" tvg-id="TCM10HD.br@SD" tvg-country="BR" group-title="Notícias",TCM 10 HD
+https://live.tcm10.com.br/tcm10hd/stream.m3u8
+#EXTINF:-1 tvg-chno="51" tvg-id="TimesBrasil.br@SD" tvg-country="BR" group-title="Notícias",Times Brasil
+https://ssai2-ads.api.leiniao.com/global-adinsertion-api/hls/live/v2/21fdb6dd7491406bba86497a24390a25/playlist.m3u8
+#EXTINF:-1 tvg-chno="52" tvg-id="TVAFolha.br@SD" tvg-country="BR" group-title="Notícias",TV A Folha
+https://video01.logicahost.com.br/tvafolha/tvafolha/playlist.m3u8
+#EXTINF:-1 tvg-chno="53" tvg-id="TVBrusque.br@SD" tvg-country="BR" group-title="Notícias",TV Brusque
+https://5ad482a77183d.streamlock.net/rodrigotvbrusque.com.br/5d880199c902eb4a1e8df00d/playlist.m3u8
+#EXTINF:-1 tvg-chno="54" tvg-id="TVNatal.br@SD" tvg-country="BR" group-title="Notícias" tvg-categories="Geral;Notícias;Entretenimento",TV Natal
+http://185.228.163.146:8000/play/a01y/index.m3u8
+#EXTINF:-1 tvg-chno="55" tvg-id="TVParaense.br@HD" tvg-country="BR" group-title="Notícias" tvg-categories="Geral;Família;Entretenimento;Notícias",TV Paraense
+https://video09.logicahost.com.br/tvparaense/tvparaense/playlist.m3u
+#EXTINF:-1 tvg-chno="56" tvg-id="TVSimCachoeiro.br@SD" tvg-country="BR" group-title="Notícias",TV Sim Cachoeiro
+https://5cf4a2c2512a2.streamlock.net/8104/8104/playlist.m3u8
+#EXTINF:-1 tvg-chno="57" tvg-id="TVSimSaoMateus.br@SD" tvg-country="BR" group-title="Notícias",TV Sim São Mateus
+https://5cf4a2c2512a2.streamlock.net/8236/8236/playlist.m3u8
+#EXTINF:-1 tvg-chno="58" tvg-id="TVZoom.br@SD" tvg-country="BR" group-title="Notícias" tvg-categories="Entretenimento;Notícias",TV Zoom
+https://cdn.jmvstream.com/w/LVW-9730/LVW9730_LmUwslM8jt/playlist.m3u8
+#EXTINF:-1 tvg-chno="59" tvg-id="TVideoNews.br@SD" tvg-country="BR" group-title="Notícias",TVídeoNews [Not 24/7]
+https://video01.logicahost.com.br/tvideonews/tvideonews/playlist.m3u8
+#EXTINF:-1 tvg-chno="60" tvg-id="VEJAPlusTV.br@HD" tvg-country="BR" group-title="Notícias",VEJA+ TV
+https://gpa-vja.otteravision.com/gpa/vja/vja.m3u8
+#EXTINF:-1 tvg-chno="61" tvg-id="History.br@SD" tvg-country="BR" group-title="Documentários",History
+http://45.177.114.114/HISTORY/index.m3u8
+#EXTINF:-1 tvg-chno="62" tvg-id="KpopTVPlay.br@SD" tvg-country="BR" group-title="Música",KpopTV Play
+https://giatv.bozztv.com/giatv/giatv-kpoptvplay/kpoptvplay/playlist.m3u8
+#EXTINF:-1 tvg-chno="63" tvg-id="LamoreRockShowWebTV.br@SD" tvg-country="BR" group-title="Música",Lamore Rock Show WebTV
+https://a.cdni.live/rodrigo2364/rodrigo2364/playlist.m3u8
+#EXTINF:-1 tvg-chno="64" tvg-id="MusicBoxBrazil.br@SD" tvg-country="BR" group-title="Música",Music Box Brazil
+http://170.83.49.66:8083/MUSICBOXBRASILHD/index.m3u8
+#EXTINF:-1 tvg-chno="65" tvg-id="DespertarTV.br@HD" tvg-country="BR" group-title="Religioso",Despertar TV
+https://br.conectmy.com.br/DespertarTV/index.m3u8
+#EXTINF:-1 tvg-chno="66" tvg-id="FonteTV.br@SD" tvg-country="BR" group-title="Religioso",Fonte TV
+https://59fb88a1b1108.streamlock.net/fonte/_definst_/fontetv/chunklist_w1224511652.m3u8
+#EXTINF:-1 tvg-chno="67" tvg-id="GospelCartoon.br@SD" tvg-country="BR" group-title="Religioso",Gospel Cartoon
+https://stmv1.srvif.com/gospelcartoon/gospelcartoon/playlist.m3u8
+#EXTINF:-1 tvg-chno="68" tvg-id="GospelMovieTV.br@SD" tvg-country="BR" group-title="Religioso",Gospel Movie TV
+https://stmv1.srvif.com/gospelf/gospelf/playlist.m3u8
+#EXTINF:-1 tvg-chno="69" tvg-id="IMPDTVWorldwide.br@SD" tvg-country="BR" group-title="Religioso",IMPD TV Worldwide
+#EXTVLCOPT:http-referrer=https://igrejamundial.nuvemplay.live
+https://igrejamundial.nuvemplay.live/hls/stream.m3u8
+#EXTINF:-1 tvg-chno="70" tvg-id="NovoTempo.br@SD" tvg-country="BR" group-title="Religioso",Novo Tempo
+http://186.219.52.187/novo_tempo/index.m3u8
+#EXTINF:-1 tvg-chno="71" tvg-id="NuevoTiempo.br@SD" tvg-country="BR" group-title="Religioso",Nuevo Tiempo [Not 24/7]
+https://stream.live.novotempo.com/tv/smil:tvnuevotiempo.smil/playlist.m3u8
+#EXTINF:-1 tvg-chno="72" tvg-id="PlenitudeTV.br@SD" tvg-country="BR" group-title="Religioso",Plenitude TV
+https://strv.painelvox.top/plenitude/plenitude/playlist.m3u8
+#EXTINF:-1 tvg-chno="73" tvg-id="RedeGospel.br@SD" tvg-country="BR" group-title="Religioso",Rede Gospel
+https://cdn.live.br1.jmvstream.com/w/LVW-8719/LVW8719_AcLVAxWy5J/playlist.m3u8
+#EXTINF:-1 tvg-chno="74" tvg-id="RedeImpactoGospelTV.br@HD" tvg-country="BR" group-title="Religioso",Rede Impacto Gospel TV
+https://radiosnet.site/hls/redeimpactogospeltv/redeimpactogospeltv.m3u8
+#EXTINF:-1 tvg-chno="75" tvg-id="RedeSeculo21.br@SD" tvg-country="BR" group-title="Religioso",Rede Seculo 21
+http://186.219.52.187/seculo21/index.m3u8
+#EXTINF:-1 tvg-chno="76" tvg-id="RedeVida.br@SD" tvg-country="BR" group-title="Religioso",Rede Vida
+http://46.151.196.223:14244
+#EXTINF:-1 tvg-chno="77" tvg-id="RITTV.br@SD" tvg-country="BR" group-title="Religioso",RIT TV
+https://acesso.ecast.site:3648/live/ritlive.m3u8
+#EXTINF:-1 tvg-chno="78" tvg-id="TVAparecida.br@SD" tvg-country="BR" group-title="Religioso",TV Aparecida
+http://45.177.114.115/TV_APARECIDA_HD/index.m3u8
+#EXTINF:-1 tvg-chno="79" tvg-id="TVEvangelizar.br@SD" tvg-country="BR" group-title="Religioso",TV Evangelizar
+http://170.83.16.50/TV_EVANGELIZAR/index.m3u8
+#EXTINF:-1 tvg-chno="80" tvg-id="TVGideoes.br@SD" tvg-country="BR" group-title="Religioso",TV Gideoes [Not 24/7]
+https://streaming01.zas.media/gideoes/programacao/playlist.m3u8
+#EXTINF:-1 tvg-chno="81" tvg-id="TVMaanaim.br@SD" tvg-country="BR" group-title="Religioso",TV Maanaim [Not 24/7]
+https://cpbr.appflux.com.br:2000/hls/maranatalive1/maranatalive1.m3u8
+#EXTINF:-1 tvg-chno="82" tvg-id="TVPadreCicero.br@SD" tvg-country="BR" group-title="Religioso",TV Padre Cicero
+https://video01.logicahost.com.br/tvpadrecicero/tvpadrecicero/playlist.m3u8
+#EXTINF:-1 tvg-chno="83" tvg-id="TVPaiEterno.br@SD" tvg-country="BR" group-title="Religioso",TV Pai Eterno
+http://186.219.52.187/pai_eterno/index.m3u8
+#EXTINF:-1 tvg-chno="84" tvg-id="TVTerceiroAnjo.br@SD" tvg-country="BR" group-title="Religioso",TV Terceiro Anjo
+https://streamer1.streamhost.org/salive/GMI3anjoh/playlist.m3u8
+#EXTINF:-1 tvg-chno="85" tvg-id="TVUniversal.br@SD" tvg-country="BR" group-title="Religioso",TV Universal
+https://644398c.ha.azioncdn.net/primary/tvuniversal_480p.sdp/playlist.m3u8
+#EXTINF:-1 tvg-chno="86" tvg-id="RetroCartoon.br@SD" tvg-country="BR" group-title="Clássicos",Retro Cartoon
+https://stmv1.video.brstream.com.br/retrotv/retrotv/chunklist_w1069200121.m3u8
+#EXTINF:-1 tvg-chno="87" tvg-id="ComedyCentralBrasil.br@SD" tvg-country="BR" group-title="Comédia",Comedy Central Brasil
+https://stmv2.srvif.com/gafeab/gafeab/playlist.m3u8
+#EXTINF:-1 tvg-chno="88" tvg-id="ForaTedioTV.br@SD" tvg-country="BR" group-title="Comédia",Fora Tedio TV
+#EXTVLCOPT:http-referrer=https://www.foratedio.com
+https://stmv2.srvif.com/foratedio/foratedio/playlist.m3u8
+#EXTINF:-1 tvg-chno="89" tvg-id="TVMaticComedy.br@SD" tvg-country="BR" group-title="Comédia",TVMatic Comedy
+http://cdn.tvmatic.net/comedy.m3u8
+#EXTINF:-1 tvg-chno="90" tvg-id="Blitstv.br@SD" tvg-country="BR" group-title="Entretenimento",Blitstv
+https://stmv1.transmissaodigital.com/blitstv/blitstv/playlist.m3u8
+#EXTINF:-1 tvg-chno="91" tvg-id="CaboFrioTV.br@SD" tvg-country="BR" group-title="Entretenimento",Cabo Frio TV
+https://59f2354c05961.streamlock.net:1443/ararutv/_definst_/ararutv/playlist.m3u8
+#EXTINF:-1 tvg-chno="92" tvg-id="ChromaTV.br@SD" tvg-country="BR" group-title="Entretenimento",Chroma TV
+https://5c483b9d1019c.streamlock.net/8054/8054/playlist.m3u8
+#EXTINF:-1 tvg-chno="93" tvg-id="ConectaMaisTV.br@SD" tvg-country="BR" group-title="Entretenimento",Conecta Mais TV
+https://adylnet.streampool.net/10324/live/hls/Conecta/index.m3u8
+#EXTINF:-1 tvg-chno="94" tvg-id="ElementalChannel.br@SD" tvg-country="BR" group-title="Entretenimento",Elemental Channel
+https://5d82644094cc0.streamlock.net/8116/8116/playlist.m3u8
+#EXTINF:-1 tvg-chno="95" tvg-id="ElyTV.br@SD" tvg-country="BR" group-title="Entretenimento",ElyTV
+https://stmv1.srvsite.com/ely/ely/playlist.m3u8
+#EXTINF:-1 tvg-chno="96" tvg-id="Loading.br@SD" tvg-country="BR" group-title="Entretenimento",Loading
+https://stmv1.srvif.com/loadingtv/loadingtv/playlist.m3u8
+#EXTINF:-1 tvg-chno="97" tvg-id="NTV.br@SD" tvg-country="BR" group-title="Entretenimento" tvg-categories="Geral;Entretenimento",NTV
+https://cdn.livespanel.com/nossatv/nossatv/playlist.m3u8
+#EXTINF:-1 tvg-chno="98" tvg-id="PetloversTV.br@SD" tvg-country="BR" group-title="Entretenimento",Petlovers TV
+https://video04.logicahost.com.br/petloverstv/petloverstv/playlist.m3u8
+#EXTINF:-1 tvg-chno="99" tvg-id="RedeNGT.br@SD" tvg-country="BR" group-title="Entretenimento",Rede NGT
+https://isaocorp.cloudecast.com/ngt/index.m3u8
+#EXTINF:-1 tvg-chno="100" tvg-id="ShowdoMilhao.br@SD" tvg-country="BR" group-title="Entretenimento",Show do Milhao [Geo-blocked]
+https://d38s7rrdbnh4oy.cloudfront.net/v1/master/215c0da80606fed29372070168106400a6ca7e1a/SSAI-Saudades/index.m3u8
+#EXTINF:-1 tvg-chno="101" tvg-id="TVCuruca.br@SD" tvg-country="BR" group-title="Entretenimento",TV Curuça
+https://stmv1.srvif.com/tvcurucasp/tvcurucasp/playlist.m3u8
+#EXTINF:-1 tvg-chno="102" tvg-id="TVDigitalBirigui.br@SD" tvg-country="BR" group-title="Entretenimento",TV Digital Biriguí
+http://wse01.logicahost.com.br:1935/tvdigitalbirigui/_definst_/tvdigitalbirigui/playlist.m3u8
+#EXTINF:-1 tvg-chno="103" tvg-id="TVEmpire.br@SD" tvg-country="BR" group-title="Entretenimento",TV Empire Magazine
+https://5d82644094cc0.streamlock.net/empiremagazinetv/empiremagazinetv/playlist.m3u8
+#EXTINF:-1 tvg-chno="104" tvg-id="TVGRANDENATALHDTVBRASIL.br@SD" tvg-country="BR" group-title="Entretenimento",TV Grande Natal
+http://tvgrandenatalhd.duckdns.org:8080/hls/live.m3u8
+#EXTINF:-1 tvg-chno="105" tvg-id="TVMegaBrejo.br@HD" tvg-country="BR" group-title="Entretenimento",TV Mega Brejo (1080i)
+https://video11.logicahost.com.br/megabrejo/megabrejo/playlist.m3u8
+#EXTINF:-1 tvg-chno="106" tvg-id="TVVicosa.br@SD" tvg-country="BR" group-title="Entretenimento",TV Viçosa
+http://wz4.dnip.com.br/fratevitv/fratevitv.sdp/playlist.m3u8
+#EXTINF:-1 tvg-chno="107" tvg-id="TVPlusPet.br@SD" tvg-country="BR" group-title="Entretenimento",TV+Pet
+https://stmv5.samcast.com.br/tvmaispet6354/tvmaispet6354/playlist.m3u8
+#EXTINF:-1 tvg-chno="108" tvg-id="UMATV.br@HD" tvg-country="BR" group-title="Entretenimento",UMA TV
+https://umatv.nuvemplay.live/hls/stream.m3u8
+#EXTINF:-1 tvg-chno="109" tvg-id="VRTChannel.br@SD" tvg-country="BR" group-title="Entretenimento",VRT Channel
+https://sistemavrt.vrtchannel.tv.br:3473/stream/play.m3u8
+#EXTINF:-1 tvg-chno="110" tvg-id="CanalSaude.br@SD" tvg-country="BR" group-title="Estilo de vida" tvg-categories="Educação;Estilo de vida",Canal Saude
+https://eitv7.cdn.broadpeak.io/account351-i1495/event/canalsaude/format720p.m3u8
+#EXTINF:-1 tvg-chno="111" tvg-id="AgroCanal.br@SD" tvg-country="BR" group-title="Educação" tvg-categories="Educação;Ar livre",AgroCanal
+http://170.83.49.66:8083/AGROCANALHD/index.m3u8
+#EXTINF:-1 tvg-chno="112" tvg-id="BemMaisTV.br@HD" tvg-country="BR" group-title="Educação" tvg-categories="Cultura;Educação",Bem Mais TV
+#EXTVLCOPT:http-referrer=https://bemmaistv.com.br/
+https://video09.logicahost.com.br/bemmaistv01/bemmaistv01/playlist.m3u8
+#EXTINF:-1 tvg-chno="113" tvg-id="CanalEducacao.br@SD" tvg-country="BR" group-title="Educação",Canal Educacao
+http://45.177.114.115/CANAL_EDUCACAO/index.m3u8
+#EXTINF:-1 tvg-chno="114" tvg-id="CanalFDR.br@SD" tvg-country="BR" group-title="Educação" tvg-categories="Geral;Educação",Canal FDR
+https://v-us-01.wisestream.io/memfs/e4ade538-7924-4359-81ef-b9d4dd229e91.m3u8
+#EXTINF:-1 tvg-chno="115" tvg-id="CanalFutura.br" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/c/ce/Canal_Futura_2022.svg" tvg-country="BR" group-title="Educação",Futura
+http://168.197.104.22/FUTURA/index.m3u8
+#EXTINF:-1 tvg-chno="116" tvg-id="Futura.br@SD" tvg-country="BR" group-title="Educação",Futura
+http://170.83.49.66:8083/FUTURAHD/index.m3u8
+#EXTINF:-1 tvg-chno="117" tvg-id="ISTV.br@SD" tvg-country="BR" group-title="Educação",ISTV [Not 24/7]
+https://stmv1.srvstm.com/sistema7933/sistema7933/playlist.m3u8
+#EXTINF:-1 tvg-chno="118" tvg-id="RedeMinas.br@SD" tvg-country="BR" group-title="Educação",Rede Minas
+https://8hzcavccys.zoeweb.tv/redeminas/ngrp:redeminas_all/playlist.m3u8
+#EXTINF:-1 tvg-chno="119" tvg-id="SantaCeciliaTV.br@SD" tvg-country="BR" group-title="Educação",Santa Cecilia TV
+https://5fb29de4928ea.streamlock.net/2063/2063/playlist.m3u8
+#EXTINF:-1 tvg-chno="120" tvg-id="TVMackenzie.br@SD" tvg-country="BR" group-title="Educação",TV Mackenzie
+https://player.internetaovivo.com:8443/live_tvmackenzieabr/tvmackenzieabr/playlist.m3u8
+#EXTINF:-1 tvg-chno="121" tvg-id="TVUFG.br@SD" tvg-country="BR" group-title="Educação",TV UFG [Not 24/7]
+http://flash.softhost.com.br:1935/ufg/tvufgweb/playlist.m3u8
+#EXTINF:-1 tvg-chno="122" tvg-id="TVUFOP.br@HD" tvg-country="BR" group-title="Educação" tvg-categories="Público;Educação;Cultura",TV UFOP
+https://app.tvufop.com.br/hls/tvufop.m3u8
+#EXTINF:-1 tvg-chno="123" tvg-id="TVERS.br" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/c/c2/Logotipo_da_TVE_RS.png" tvg-country="BR" group-title="Educação" tvg-categories="Cultura;Educação",TVE RS
+http://streaming.procergs.com.br:1935/tve/stve/playlist.m3u8
+#EXTINF:-1 tvg-chno="124" tvg-id="UnisulTV.br@SD" tvg-country="BR" group-title="Educação" tvg-categories="Educação;Cultura",UNISUL TV
+https://sitetv.brasilstream.com.br/hls/sitetv/index.m3u8?token=
+#EXTINF:-1 tvg-chno="125" tvg-id="UniTVPortoAlegre.br@SD" tvg-country="BR" group-title="Educação",UniTV Porto Alegre
+http://unitvaovivo.ufrgs.br:8080/live.ogg
+#EXTINF:-1 tvg-chno="126" tvg-id="TravelBoxBrazil.br@SD" tvg-country="BR" group-title="Viagem",Travel Box Brazil
+http://170.83.49.66:8083/TRAVELBOXHD/index.m3u8
+#EXTINF:-1 tvg-chno="127" tvg-id="TVParanaTurismo.br@SD" tvg-country="BR" group-title="Viagem",TV Paraná Turismo [Not 24/7]
+http://200.189.113.201/hls/tve.m3u8
+#EXTINF:-1 tvg-chno="128" tvg-id="Arte1.br@SD" tvg-country="BR" group-title="Cultura",Arte 1
+http://45.177.114.115/ARTE1/index.m3u8
+#EXTINF:-1 tvg-chno="129" tvg-id="TVdasArtes.br@SD" tvg-country="BR" group-title="Cultura",TV das Artes
+http://tv02.logicahost.com.br:1935/tvdasartes/tvdasartes/playlist.m3u8
+#EXTINF:-1 tvg-chno="130" tvg-id="TVLifeAmerica.br@HD" tvg-country="BR" group-title="Cultura",TV Life America
+https://streaming.cloudecast.com/hls/tvlifeamerica/index.m3u8
+#EXTINF:-1 tvg-chno="131" tvg-id="LaboralTV.br@SD" tvg-country="BR" group-title="Negócios",Laboral TV
+https://tv.laboralsst.com.br/hls/stream.m3u8
+#EXTINF:-1 tvg-chno="132" tvg-id="1001Noites.br@SD" tvg-country="BR" group-title="Compras",1001 Noites
+https://cpbr.appflux.com.br:2000/hls/1001noites/1001noites.m3u8
+#EXTINF:-1 tvg-chno="133" tvg-id="CanalGov.br@SD" tvg-country="BR" group-title="Legislativo",Canal Gov
+http://45.177.114.115/TV_BRASIL_2/index.m3u8
+#EXTINF:-1 tvg-chno="134" tvg-id="TVAssembleiaPiaui.br@SD" tvg-country="BR" group-title="Legislativo",TV Assembleia Piaui
+https://stmv1.srvstm.com/piaui8071/piaui8071/playlist.m3u8
+#EXTINF:-1 tvg-chno="135" tvg-id="TVAssembleiaCeara.br@SD" tvg-country="BR" group-title="Legislativo",TV Assembléia Ceará
+https://jjn5dkk9bd.zoeweb.tv/z404-live/stream/playlist.m3u8
+#EXTINF:-1 tvg-chno="136" tvg-id="TVCamara.br" tvg-logo="https://i.imgur.com/UpV2PRk.png" tvg-country="BR" group-title="Legislativo",TV Câmara
+https://stream3.camara.gov.br/tv1/manifest.m3u8
+#EXTINF:-1 tvg-chno="137" tvg-id="TVCamara2.br@SD" tvg-country="BR" group-title="Legislativo",TV Câmara 2 [Not 24/7]
+https://stream3.camara.gov.br/tv2/manifest.m3u8
+#EXTINF:-1 tvg-chno="138" tvg-id="TVCamaraSalvador.br@SD" tvg-country="BR" group-title="Legislativo",TV Câmara Salvador [Not 24/7]
+https://596639ebdd89b.streamlock.net/8114/8114/playlist.m3u8
+#EXTINF:-1 tvg-chno="139" tvg-id="AgroBrasilTV.br" tvg-logo="https://upload.wikimedia.org/wikipedia/pt/6/60/Logo_AgroBrasilTV.jpg" tvg-country="BR" group-title="Ar livre",AgroBrasil TV
+http://45.162.230.234:1935/agrobrasiltv/agrobrasiltv/playlist.m3u8
+#EXTINF:-1 tvg-chno="140" tvg-id="CanaldoCriador.br@SD" tvg-country="BR" group-title="Ar livre",Canal do Criador
+https://607d2a1a47b1f.streamlock.net/crur/smil:canaldocriador.smil/playlist.m3u8
+#EXTINF:-1 tvg-chno="141" tvg-id="CanalRural.br@SD" tvg-country="BR" group-title="Ar livre",Canal Rural
+http://170.83.49.66:8083/CANALRURALHD/index.m3u8
+#EXTINF:-1 tvg-chno="142" tvg-id="FishTV.br@SD" tvg-country="BR" group-title="Ar livre",Fish TV
+http://190.128.214.97:64333/play/a006/index.m3u8
+#EXTINF:-1 tvg-chno="143" tvg-id="TerraViva.br@SD" tvg-country="BR" group-title="Ar livre",Terra Viva
+http://45.177.114.115/TERRAVIVA/index.m3u8
+#EXTINF:-1 tvg-chno="144" tvg-id="AdessoTV.br@SD" tvg-country="BR" group-title="Geral",Adesso TV
+https://cdn.jmvstream.com/w/LVW-9715/LVW9715_12B26T62tm/playlist.m3u8
+#EXTINF:-1 tvg-chno="145" tvg-id="AlphaChannel.br@SD" tvg-country="BR" group-title="Geral",Alpha Channel
+https://5b01a3d32b65c.streamlock.net:1936/tvalpha/tvalpha/playlist.m3u8
+#EXTINF:-1 tvg-chno="146" tvg-id="AmazonSat.br@SD" tvg-country="BR" group-title="Geral",Amazon Sat
+https://amazonsat.brasilstream.com.br/hls/amazonsat/index.m3u8
+#EXTINF:-1 tvg-chno="147" tvg-id="ArarunaTV.br@SD" tvg-country="BR" group-title="Geral",Araruna TV
+https://video05.logicahost.com.br/ararunatv/ararunatv/playlist.m3u8
+#EXTINF:-1 tvg-chno="148" tvg-id="Band.br@SD" tvg-country="BR" group-title="Geral",Band
+http://170.84.165.204/BAND_HD/index.m3u8
+#EXTINF:-1 tvg-chno="149" tvg-id="BoasNovas.br@SD" tvg-country="BR" group-title="Geral",Boas Novas
+https://cdn.jmvstream.com/w/LVW-9375/LVW9375_6i0wPBCHYc/playlist.m3u8
+#EXTINF:-1 tvg-chno="150" tvg-id="Canal25Jundiai.br@SD" tvg-country="BR" group-title="Geral",Canal 25 Jundiaí [Not 24/7]
+https://stream01.msolutionbrasil.com.br/hls/canal25/live.m3u8
+#EXTINF:-1 tvg-chno="151" tvg-id="CanaldoBoi.br@SD" tvg-country="BR" group-title="Geral",Canal do Boi
+http://170.83.16.50/CANAL_DO_BOI/index.m3u8
+#EXTINF:-1 tvg-chno="152" tvg-id="CanalLibras.br@SD" tvg-country="BR" group-title="Geral",Canal Libras
+https://canallibras-stream.ebc.com.br/mux_video_ts/index-1.m3u8
+#EXTINF:-1 tvg-chno="153" tvg-id="CanalRicos.br@SD" tvg-country="BR" group-title="Geral",Canal Ricos
+https://5d82644094cc0.streamlock.net/ricostv/ricostv/playlist.m3u8
+#EXTINF:-1 tvg-chno="154" tvg-id="CanalSete.br@SD" tvg-country="BR" group-title="Geral",Canal Sete
+http://play.canalsete.com.br:1935/canalsete/xpl-c7_source/playlist.m3u8
+#EXTINF:-1 tvg-chno="155" tvg-id="CanalUOL.br@SD" tvg-country="BR" group-title="Geral",Canal UOL
+https://video24.mais.uol.com.br/live/6146.m3u8
+#EXTINF:-1 tvg-chno="156" tvg-id="CatveFM.br@SD" tvg-country="BR" group-title="Geral",Catve FM [Not 24/7]
+https://5b33b873179a2.streamlock.net:1443/radiocamera/livestream/playlist.m3u8
+#EXTINF:-1 tvg-chno="157" tvg-id="CatveMasterTV.br@SD" tvg-country="BR" group-title="Geral",Catve Master TV [Not 24/7]
+https://5b33b873179a2.streamlock.net:1443/mastertv/livestream/playlist.m3u8
+#EXTINF:-1 tvg-chno="158" tvg-id="Catve2.br@SD" tvg-country="BR" group-title="Geral",Catve2
+https://5b33b873179a2.streamlock.net:1443/catve2/catve2/playlist.m3u8
+#EXTINF:-1 tvg-chno="159" tvg-id="CinturaoVerde.br@SD" tvg-country="BR" group-title="Geral",Cinturao Verde
+https://play.redecinturaoverde.com.br/playlist.m3u8
+#EXTINF:-1 tvg-chno="160" tvg-id="COMBrasil.br" tvg-logo="https://i.imgur.com/c8ztQnF.png" tvg-country="BR" group-title="Geral",COM Brasil
+https://br5093.streamingdevideo.com.br/abc/abc/playlist.m3u8
+#EXTINF:-1 tvg-chno="161" tvg-id="ConecTVBrasil.br@SD" tvg-country="BR" group-title="Geral",ConecTV Brasil
+https://stream01.msolutionbrasil.com.br/hls/conectv/live.m3u8
+#EXTINF:-1 tvg-chno="162" tvg-id="ConexaoTV.br@SD" tvg-country="BR" group-title="Geral",Conexão TV
+https://5a57bda70564a.streamlock.net/conexaotv/conexaotv.sdp/playlist.m3u8
+#EXTINF:-1 tvg-chno="163" tvg-id="CulturaFast.br@SD" tvg-country="BR" group-title="Geral",Cultura Fast
+https://fpa-gateway.tvcultura.com.br:8181/memfs/606caef0-a290-413d-9f1f-8fcdb3a73831.m3u8
+#EXTINF:-1 tvg-chno="164" tvg-id="CulturaPara.br@SD" tvg-country="BR" group-title="Geral",Cultura Para
+http://170.84.165.204/CANAL_21_HD/index.m3u8
+#EXTINF:-1 tvg-chno="165" tvg-id="DemaisTV.br@SD" tvg-country="BR" group-title="Geral",Demais TV
+https://stmv1.samcast.com.br/demaistv6503/demaistv6503/playlist.m3u8
+#EXTINF:-1 tvg-chno="166" tvg-id="EUTV.br@SD" tvg-country="BR" group-title="Geral",EUTV
+https://cdn.jmvstream.com/w/LVW-8719/LVW8719_AcLVAxWy5J/playlist.m3u8
+#EXTINF:-1 tvg-chno="167" tvg-id="FalaLitoral.br@SD" tvg-country="BR" group-title="Geral",Fala Litoral
+https://5c483b9d1019c.streamlock.net/falalitoraltv/falalitoraltv/playlist.m3u8
+#EXTINF:-1 tvg-chno="168" tvg-country="BR" group-title="Geral",ge Fast
+https://amg00716-globo-amg00716c1-tcl-br-9495.playouts.now.amagi.tv/playlist.m3u8
+#EXTINF:-1 tvg-chno="169" tvg-id="GloboplayNovelas.br@SD" tvg-country="BR" group-title="Geral",Globoplay Novelas
+http://79.127.238.228:14455
+#EXTINF:-1 tvg-chno="170" tvg-id="ISTVHD.br" tvg-logo="https://upload.wikimedia.org/wikipedia/pt/b/b5/Logotipo_da_ISTV.png" tvg-country="BR" group-title="Geral",ISTV
+https://video08.logicahost.com.br/istvnacional/srt.stream/istvnacional.m3u8
+#EXTINF:-1 tvg-chno="171" tvg-id="Lke.br@SD" tvg-country="BR" group-title="Geral",L!ke
+https://cnl-cl.otteravision.com/cnl/cl_h265/cl_h265.m3u8
+#EXTINF:-1 tvg-chno="172" tvg-id="MBCBrasilTV.br@SD" tvg-country="BR" group-title="Geral",MBC Brasil TV
+https://play.mbcbrasil.tv.br/playlist.m3u8
+#EXTINF:-1 tvg-chno="173" tvg-id="MKKWebTV.br@SD" tvg-country="BR" group-title="Geral",MKK Web TV [Not 24/7]
+https://video01.logicahost.com.br/mkkwebtv/mkkwebtv/playlist.m3u8
+#EXTINF:-1 tvg-chno="174" tvg-id="NovaEraTV.br@SD" tvg-country="BR" group-title="Geral",Nova Era TV [Not 24/7]
+http://wz3.dnip.com.br:1935/novaeratv/novaeratv.sdp/live.m3u8
+#EXTINF:-1 tvg-chno="175" tvg-id="ODiaTV.br@SD" tvg-country="BR" group-title="Geral",O Dia TV
+https://6836041ea1117.streamlock.net/tvodia/tvodia/playlist.m3u8
+#EXTINF:-1 tvg-chno="176" tvg-id="PlayTV.br@SD" tvg-country="BR" group-title="Geral",Play TV
+http://45.177.114.115/PLAY_TV/index.m3u8
+#EXTINF:-1 tvg-chno="177" tvg-id="PrimerTV.br@SD" tvg-country="BR" group-title="Geral",Primer TV
+http://200.194.238.229:8383/live/primer/playlist.m3u8
+#EXTINF:-1 tvg-chno="178" tvg-id="RBATV.br@SD" tvg-country="BR" group-title="Geral",RBATV
+https://cdn.live.br1.jmvstream.com/w/LVW-15748/LVW15748_Yed7yzLuRC/playlist.m3u8
+#EXTINF:-1 tvg-chno="179" tvg-id="RCTVBrasil.br@SD" tvg-country="BR" group-title="Geral",RCTV Brasil
+https://stmv.webtvninjas.com.br/rctv/rctv/playlist.m3u8
+#EXTINF:-1 tvg-chno="180" tvg-id="Record.br@SD" tvg-country="BR" group-title="Geral",Record
+http://170.84.165.204/Record_HD/index.m3u8
+#EXTINF:-1 tvg-chno="181" tvg-id="RecordTVInteriorSP.br@SD" tvg-country="BR" group-title="Geral",RecordTV Interior SP
+http://200.77.176.130:8000/udp/224.0.0.4:49152
+#EXTINF:-1 tvg-chno="182" tvg-id="RedeBrasil.br" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/d/d1/Marca_rede_brasil_rgb-color.png" tvg-country="BR" group-title="Geral",Rede Brasil
+https://video09.logicahost.com.br/redebrasiloficial/redebrasiloficial/playlist.m3u8
+#EXTINF:-1 tvg-chno="183" tvg-id="RedeCNTRiodeJaneiro.br@SD" tvg-country="BR" group-title="Geral",Rede CNT Rio de Janeiro
+http://170.83.49.66:8083/REDECNTHD/index.m3u8
+#EXTINF:-1 tvg-chno="184" tvg-id="RedeCNTSalvador.br@SD" tvg-country="BR" group-title="Geral",Rede CNT Salvador (576i)
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64;rv:60.0)Gecko/20100101 Firefox/67.0
+http://168.205.87.198:8555/live/1368/123456/150.m3u8
+#EXTINF:-1 tvg-chno="185" tvg-id="RedeFamilia.br@SD" tvg-country="BR" group-title="Geral",Rede Familia
+http://186.219.52.187/rede_familia/index.m3u8
+#EXTINF:-1 tvg-chno="186" tvg-id="RedeGlobo.br@SD" tvg-country="BR" group-title="Geral",Rede Globo
+https://cdn-sp2.satlabscloud.com.br/RBS_HD/index.m3u8?token=Mw3YKkujzIi9hYQJ6kAQjQvly2VdBNuGPjHOq
+#EXTINF:-1 tvg-chno="187" tvg-id="RedeMeioNorte.br@SD" tvg-country="BR" group-title="Geral",Rede Meio Norte
+https://maystreaming.cloudecast.com/redemeio/index.m3u8
+#EXTINF:-1 tvg-chno="188" tvg-id="RedeRC.br@SD" tvg-country="BR" group-title="Geral",Rede RC [Not 24/7]
+http://tv02.logicahost.com.br:1935/rederc/rederc/live.m3u8
+#EXTINF:-1 tvg-chno="189" tvg-id="RedeSPTV.br@SD" tvg-country="BR" group-title="Geral",Rede SPTV
+https://video01.logicahost.com.br/websptv/websptv/playlist.m3u8
+#EXTINF:-1 tvg-chno="190" tvg-id="RedeTV.br@SD" tvg-country="BR" group-title="Geral",Rede TV!
+http://170.83.16.50/REDE_TV/index.m3u8
+#EXTINF:-1 tvg-chno="191" tvg-id="RedeTVMais.br@SD" tvg-country="BR" group-title="Geral",Rede TV! Mais
+https://cdn.live.br1.jmvstream.com/webtv/AVJ-15235/playlist/playlist.m3u8
+#EXTINF:-1 tvg-chno="192" tvg-id="RedeTVParana.br@SD" tvg-country="BR" group-title="Geral",RedeTV! Parana
+https://tv01.zas.media:1936/redetvparana/redetvparana/playlist.m3u8
+#EXTINF:-1 tvg-chno="193" tvg-id="SBTCuiaba.br@SD" tvg-country="BR" group-title="Geral",SBT Cuiaba
+https://video09.logicahost.com.br/sbtcuiaba/sbtcuiaba/playlist.m3u8
+#EXTINF:-1 tvg-chno="194" tvg-id="SBTInterior.br@SD" tvg-country="BR" group-title="Geral",SBT Interior
+https://cdn.jmvstream.com/w/LVW-10801/LVW10801_Xvg4R0u57n/playlist.m3u8
+#EXTINF:-1 tvg-chno="195" tvg-id="SBTNacional.br@SD" tvg-country="BR" group-title="Geral",SBT Nacional
+https://cdn.live.br1.jmvstream.com/w/LVW-10801/LVW10801_Xvg4R0u57n/chunklist.m3u8
+#EXTINF:-1 tvg-chno="196" tvg-id="SBTNovaMutum.br@SD" tvg-country="BR" group-title="Geral",SBT Nova Mutum
+https://video09.logicahost.com.br/sbtmutum/sbtmutum/playlist.m3u8
+#EXTINF:-1 tvg-chno="197" tvg-id="SBTRondonopolis.br@SD" tvg-country="BR" group-title="Geral",SBT Rondonopolis
+https://video09.logicahost.com.br/sbtroo/sbtroo/playlist.m3u8
+#EXTINF:-1 tvg-chno="198" tvg-id="SertaoTV.br@SD" tvg-country="BR" group-title="Geral",Sertão TV
+http://wz4.dnip.com.br/sertaotv/sertaotv.sdp/playlist.m3u8
+#EXTINF:-1 tvg-chno="199" tvg-id="SESCTV.br@SD" tvg-country="BR" group-title="Geral",SESC TV
+https://slbps-ml-sambatech.akamaized.net/samba-live/2472/7424/8a00fe7cc36ac263b2c3e9324497d5ff/video/93a9920d-1b24-4c5e-a7d2-63d5489f59b5_index.m3u8
+#EXTINF:-1 tvg-chno="200" tvg-id="SICTV.br@SD" tvg-country="BR" group-title="Geral",SIC TV
+https://parecisfmlive.brasilstream.com.br/hls/parecisfmlive/index.m3u8
+#EXTINF:-1 tvg-chno="201" tvg-country="BR" group-title="Geral",Slime [Not 24/7]
+https://slime.x1co.com.br/hls/stream.m3u8
+#EXTINF:-1 tvg-chno="202" tvg-id="SonyChannel.br@SD" tvg-country="BR" group-title="Geral",Sony Channel
+http://170.83.16.50/SONY_CHANNEL/index.m3u8
+#EXTINF:-1 tvg-chno="203" tvg-id="SOUTV.br@SD" tvg-country="BR" group-title="Geral",SOU TV
+https://video10.logicahost.com.br/soutv/soutv/playlist.m3u8
+#EXTINF:-1 tvg-chno="204" tvg-id="TV3Curitiba.br@SD" tvg-country="BR" group-title="Geral",TV 3 Curitiba
+https://stmv.webtvninjas.com.br/tv3/tv3/playlist.m3u8
+#EXTINF:-1 tvg-chno="205" tvg-id="TVACritica.br@SD" tvg-country="BR" group-title="Geral",TV A Critica
+https://cdn.live.br1.jmvstream.com/w/LVW-20715/LVW20715_50E3x2MCm2/playlist.m3u8
+#EXTINF:-1 tvg-chno="206" tvg-id="TVAldeia.br@SD" tvg-country="BR" group-title="Geral",TV Aldeia
+https://stmv1.samcast.com.br/giovane7843/giovane7843/playlist.m3u8
+#EXTINF:-1 tvg-chno="207" tvg-id="TVAliancaCatarinense.br@SD" tvg-country="BR" group-title="Geral",TV Aliança Catarinense
+https://video01.logicahost.com.br/tvalianca/tvalianca/playlist.m3u8
+#EXTINF:-1 tvg-chno="208" tvg-id="TVAlternativa.br@SD" tvg-country="BR" group-title="Geral",TV Alternativa
+https://stmv5.samcast.com.br/wagner7919/wagner7919/playlist.m3u8
+#EXTINF:-1 tvg-chno="209" tvg-id="TVArapuan.br@SD" tvg-country="BR" group-title="Geral",TV Arapuan
+https://5b7f3c45ab7c2.streamlock.net/arapuan/ngrp:arapuan_all/playlist.m3u8
+#EXTINF:-1 tvg-chno="210" tvg-id="TVBahia.br@HD" tvg-country="BR" group-title="Geral",TV Bahia (1080i)
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129.0.0.0 Safari/537.36
+http://hls1.sua.tv/live/globotvbahiafhdbr2/s.m3u8
+#EXTINF:-1 tvg-chno="211" tvg-id="TVBirigui.br@SD" tvg-country="BR" group-title="Geral",TV Birigui
+https://59f2354c05961.streamlock.net:1443/tvdigitalbirigui/_definst_/tvdigitalbirigui/playlist.m3u8
+#EXTINF:-1 tvg-chno="212" tvg-id="TVBrasil.br@SD" tvg-country="BR" group-title="Geral",TV Brasil
+http://45.177.114.115/TV_BRASIL/index.m3u8
+#EXTINF:-1 tvg-chno="213" tvg-id="TVBrasilOeste.br@SD" tvg-country="BR" group-title="Geral",TV Brasil Oeste
+https://5ad482a77183d.streamlock.net/operacaotbomt.com/operacaotbomt.com/playlist.m3u8
+#EXTINF:-1 tvg-chno="214" tvg-id="TVCAJUIWEB.br@HD" tvg-country="BR" group-title="Geral",TV CAJUI WEB
+https://cdn.live.br1.jmvstream.com/webtv/tvcajui/playlist/playlist.m3u8
+#EXTINF:-1 tvg-chno="215" tvg-id="TVCancaoNova.br@SD" tvg-country="BR" group-title="Geral",TV Cancao Nova
+http://170.83.16.50/CANCAO_NOVA/index.m3u8
+#EXTINF:-1 tvg-chno="216" tvg-id="TVCaravelas.br@SD" tvg-country="BR" group-title="Geral",TV Caravelas
+https://video09.logicahost.com.br/tvcaravelas/tvcaravelas/playlist.m3u8
+#EXTINF:-1 tvg-chno="217" tvg-id="TVCidadedePetropolis.br@SD" tvg-country="BR" group-title="Geral",TV Cidade de Petrópolis [Not 24/7]
+https://video01.kshost.com.br:4443/inside2133/inside2133/playlist.m3u8
+#EXTINF:-1 tvg-chno="218" tvg-id="TVCidadeVerdeCuiaba.br@SD" tvg-country="BR" group-title="Geral",TV Cidade Verde Cuiaba
+#EXTVLCOPT:http-referrer=https://www.tvcidadeverde.com.br
+https://televisaocidadeverde.brasilstream.com.br/hls/televisaocidadeverde/index.m3u8
+#EXTINF:-1 tvg-chno="219" tvg-id="TVClube.br@SD" tvg-country="BR" group-title="Geral",TV Clube
+https://5c483b9d1019c.streamlock.net/8186/8186/playlist.m3u8
+#EXTINF:-1 tvg-chno="220" tvg-id="TVCultura.br" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/8/82/Cultura_logo_2013.svg" tvg-country="BR" group-title="Geral",TV Cultura
+https://player-tvcultura.stream.uol.com.br/live/tvcultura.m3u8
+#EXTINF:-1 tvg-chno="221" tvg-id="TVDestak.br@SD" tvg-country="BR" group-title="Geral",TV Destak
+http://tv02.logicahost.com.br:1935/pascoal/pascoal/live.m3u8
+#EXTINF:-1 tvg-chno="222" tvg-id="TVDifusao.br@SD" tvg-country="BR" group-title="Geral",TV Difusao
+https://tvdsoultv.acessaradios.com.br/tvdsoultv/tvdsoultv.stream/playlist.m3u8
+#EXTINF:-1 tvg-chno="223" tvg-id="TVDifusoraLeste.br@SD" tvg-country="BR" group-title="Geral",TV Difusora Leste
+https://stream.amsolution.net.br:8443/live/60d0a8ea6b884/index.m3u8
+#EXTINF:-1 tvg-chno="224" tvg-id="TVDiarioMacapa.br@SD" tvg-country="BR" group-title="Geral",TV Diário Macapá [Not 24/7]
+https://5ad482a77183d.streamlock.net/marliomelohotmail.com/marliomelohotmail.com/playlist.m3u8
+#EXTINF:-1 tvg-chno="225" tvg-id="TVEncontrodasAguas.br@SD" tvg-country="BR" group-title="Geral",TV Encontro das Aguas
+https://stmv7.samcast.com.br/sistemaencontrodasaguas/sistemaencontrodasaguas/playlist.m3u8
+#EXTINF:-1 tvg-chno="226" tvg-id="TVFronteira.br@SD" tvg-country="BR" group-title="Geral",TV Fronteira (480i)
+https://tvfronteira.brasilstream.com.br/hls/tvfronteira/index.m3u8
+#EXTINF:-1 tvg-chno="227" tvg-id="TVFuturo.br@SD" tvg-country="BR" group-title="Geral",TV Futuro
+https://tv02.zas.media:1936/tvfuturo/tvfuturo/playlist.m3u8
+#EXTINF:-1 tvg-chno="228" tvg-id="TVGazeta.br@SD" tvg-country="BR" group-title="Geral",TV Gazeta
+http://186.219.52.187/gazeta/index.m3u8
+#EXTINF:-1 tvg-chno="229" tvg-id="TVGloboBrasilia.br@SD" tvg-country="BR" group-title="Geral",TV Globo Brasilia
+http://79.127.238.228:14173
+#EXTINF:-1 tvg-chno="230" tvg-id="TVGloboSaoPaulo.br@SD" tvg-country="BR" group-title="Geral",TV Globo Sao Paulo
+http://170.84.165.204/Globo_HD/index.m3u8
+#EXTINF:-1 tvg-chno="231" tvg-id="TVGraoPara.br@SD" tvg-country="BR" group-title="Geral",TV Grao Pará
+https://video01.kshost.com.br:4443/moises3834/moises3834/playlist.m3u8
+#EXTINF:-1 tvg-chno="232" tvg-id="TVGuarapari.br@SD" tvg-country="BR" group-title="Geral",TV Guarapari
+#EXTVLCOPT:http-referrer=https://tvguarapari.com/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Safari/537.36
+https://video.welltecnologia.com.br/tvguarapari/tvguarapari/playlist.m3u8
+#EXTINF:-1 tvg-chno="233" tvg-id="TVGuara.br@SD" tvg-country="BR" group-title="Geral",TV Guará [Not 24/7]
+https://video02.logicahost.com.br/tvguara23/tvguara23/playlist.m3u8
+#EXTINF:-1 tvg-chno="234" tvg-id="TVInterlagos.br@SD" tvg-country="BR" group-title="Geral",TV Interlagos
+https://v8.ciclano.io:1443/tvinterlagos/_definst_/tvinterlagos/playlist.m3u8
+#EXTINF:-1 tvg-chno="235" tvg-id="TVJustica.br@SD" tvg-country="BR" group-title="Geral",TV Justica
+http://170.83.16.50/TV_JUSTICA/index.m3u8
+#EXTINF:-1 tvg-chno="236" tvg-id="TVLiberdade.br@SD" tvg-country="BR" group-title="Geral",TV Liberdade [Not 24/7]
+https://srv1.paineldevideo.com/liberdaderadioetv/liberdaderadioetv/playlist.m3u8
+#EXTINF:-1 tvg-chno="237" tvg-id="TVLitoralRN.br@SD" tvg-country="BR" group-title="Geral",TV Litoral RN
+https://5ad482a77183d.streamlock.net/tvnordesteegmail.com/tvnordesteegmail.com/playlist.m3u8
+#EXTINF:-1 tvg-chno="238" tvg-id="TVMaisMarica.br@SD" tvg-country="BR" group-title="Geral",TV Mais Maricá
+https://5cf4a2c2512a2.streamlock.net/tvmaismarica/tvmaismarica/playlist.m3u8
+#EXTINF:-1 tvg-chno="239" tvg-id="TVMarajoara.br@SD" tvg-country="BR" group-title="Geral",TV Marajoara
+https://tv02.zas.media:1936/tvmarajoara/tvmarajoara/playlist.m3u8
+#EXTINF:-1 tvg-chno="240" tvg-id="TVMetropole.br@SD" tvg-country="BR" group-title="Geral",TV Metropole [Not 24/7]
+https://cdn-fundacao-2110.ciclano.io:1443/fundacao-2110/fundacao-2110/playlist.m3u8
+#EXTINF:-1 tvg-chno="241" tvg-id="TVPantanalMS.br@SD" tvg-country="BR" group-title="Geral",TV Pantanal MS [Not 24/7]
+https://5a2b083e9f360.streamlock.net/tvpantanal/tvpantanal.sdp/playlist.m3u8
+#EXTINF:-1 tvg-chno="242" tvg-id="TVPassoFundo.br@SD" tvg-country="BR" group-title="Geral",TV Passo Fundo
+https://5a57bda70564a.streamlock.net/tvpasso/tvpasso.sdp/playlist.m3u8
+#EXTINF:-1 tvg-chno="243" tvg-id="TVPetropolis.br@SD" tvg-country="BR" group-title="Geral",TV Petropolis
+https://video02.logicahost.com.br/tvpetropolis/tvpetropolis/playlist.m3u8
+#EXTINF:-1 tvg-chno="244" tvg-id="TVProfissao.br@SD" tvg-country="BR" group-title="Geral",TV Profissao
+https://stmv.webtvninjas.com.br/tvprofissao/tvprofissao/playlist.m3u8
+#EXTINF:-1 tvg-chno="245" tvg-id="TVRaTimBum.br@SD" tvg-country="BR" group-title="Geral",TV Ra Tim Bum
+http://45.177.114.115/TV_RA_TIM_BUM/index.m3u8
+#EXTINF:-1 tvg-chno="246" tvg-id="TVSenado.br@SD" tvg-country="BR" group-title="Geral",TV Senado
+http://170.83.16.50/TV_SENADO/index.m3u8
+#EXTINF:-1 tvg-chno="247" tvg-id="TVShowFortaleza.br@SD" tvg-country="BR" group-title="Geral",TV Show Fortaleza
+https://stmv8.samcast.com.br/raimundoanselmolimamororo1908/raimundoanselmolimamororo1908/playlist.m3u8
+#EXTINF:-1 tvg-chno="248" tvg-id="TVSolComunidade.br@SD" tvg-country="BR" group-title="Geral",TV Sol Comunidade [Not 24/7]
+http://streaming03.zas.media:1935/tvsol/tvsol/playlist.m3u8
+#EXTINF:-1 tvg-chno="249" tvg-id="TVSulBahia.br@SD" tvg-country="BR" group-title="Geral",TV Sul Bahia
+https://live.cdn.upx.com/00046/myStream.sdp/playlist.m3u8
+#EXTINF:-1 tvg-chno="250" tvg-id="TVSuldeMinas.br@SD" tvg-country="BR" group-title="Geral",TV Sul de Minas
+https://5cf4a2c2512a2.streamlock.net/tvsuldeminas/tvsuldeminas/playlist.m3u8
+#EXTINF:-1 tvg-chno="251" tvg-id="TVSaoRaimundo.br@SD" tvg-country="BR" group-title="Geral",TV São Raimundo
+https://stmv1.voxtvhd.com.br/9030/9030/playlist.m3u8
+#EXTINF:-1 tvg-chno="252" tvg-id="TVThathi.br@SD" tvg-country="BR" group-title="Geral",TV Thathi [Not 24/7]
+https://cdn-grupo-10049.ciclano.io:1443/grupo-10049/grupo-10049/playlist.m3u8
+#EXTINF:-1 tvg-chno="253" tvg-id="TVVilaReal.br@SD" tvg-country="BR" group-title="Geral",TV Vila Real
+https://cdn.jmvstream.com/w/LVW-10841/LVW10841_mT77z9o2cP/playlist.m3u8
+#EXTINF:-1 tvg-chno="254" tvg-id="TVCRio.br@SD" tvg-country="BR" group-title="Geral",TVC-Rio
+https://video05.logicahost.com.br/comunitariario/comunitariario/playlist.m3u8
+#EXTINF:-1 tvg-chno="255" tvg-id="TVComunitaria.br@SD" tvg-country="BR" group-title="Geral",TVCOM DF
+https://5b7f3c45ab7c2.streamlock.net/8008/smil:8008.smil/playlist.m3u8?DVR=
+#EXTINF:-1 tvg-chno="256" tvg-id="TVCOMMaceio.br@SD" tvg-country="BR" group-title="Geral",TVCOM Maceió
+https://srv5.zcast.com.br/tvcommaceio/tvcommaceio/playlist.m3u8
+#EXTINF:-1 tvg-chno="257" tvg-id="TVEBahia.br@SD" tvg-country="BR" group-title="Geral",TVE RS [Not 24/7]
+http://selpro1348.procergs.com.br:1935/tve/stve/playlist.m3u8
+#EXTINF:-1 tvg-chno="258" tvg-id="TVitape.br@SD" tvg-country="BR" group-title="Geral",TVitapé
+https://stream01.msolutionbrasil.com.br/hls/tvitape/live.m3u8
+#EXTINF:-1 tvg-chno="259" tvg-id="TVLatinaSat.br@HD" tvg-country="BR" group-title="Geral",TVLatinaSat
+https://www.latinasat.com.br/hls/live/stream/index.m3u8
+#EXTINF:-1 tvg-chno="260" tvg-id="TVMaticCrafts.br@SD" tvg-country="BR" group-title="Geral",TVMatic Crafts
+http://cdn.tvmatic.net/crafts.m3u8
+#EXTINF:-1 tvg-chno="261" tvg-id="TVMaticFacebook.br@SD" tvg-country="BR" group-title="Geral",TVMatic Facebook
+http://cdn.tvmatic.net/facebook.m3u8
+#EXTINF:-1 tvg-chno="262" tvg-id="TVMaticFunny.br@SD" tvg-country="BR" group-title="Geral",TVMatic Funny
+http://cdn.tvmatic.net/funny.m3u8
+#EXTINF:-1 tvg-chno="263" tvg-id="TVMaticTikTok.br@SD" tvg-country="BR" group-title="Geral",TVMatic TikTok
+http://cdn.tvmatic.net/tiktok.m3u8
+#EXTINF:-1 tvg-chno="264" tvg-id="TVNBN.br@SD" tvg-country="BR" group-title="Geral",TVNBN
+https://cdn.jmvstream.com/w/LVW-8410/LVW8410_uiZOVm6vz1/playlist.m3u8
+#EXTINF:-1 tvg-chno="265" tvg-id="WooHoo.br@SD" tvg-country="BR" group-title="Geral",WooHoo
+http://170.83.16.50/WOOHOO/index.m3u8
+#EXTINF:-1 tvg-chno="266" tvg-id="ABNBibleMoviesChannel.us@SD" tvg-country="US" group-title="Filmes" tvg-categories="Religioso;Filmes",ABN Bible Movies
+https://mediaserver.abnvideos.com/streams/abnbiblemovies.m3u8
+#EXTINF:-1 tvg-chno="267" tvg-id="AMCLatinAmerica.us@Panregional" tvg-country="US" group-title="Filmes",AMC Latin America
+http://15.204.246.24:8080/AMCHD/index.m3u8
+#EXTINF:-1 tvg-chno="268" tvg-id="AmericanHorrors.us@SD" tvg-country="US" group-title="Filmes",American Horrors
+http://107.167.7.162:8081/playlist/amhor/playlist.m3u8
+#EXTINF:-1 tvg-chno="269" tvg-id="AneflixLive.us@HD" tvg-country="US" group-title="Filmes",Aneflix Live
+#EXTVLCOPT:http-referrer=https://vaughn.live/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/83.0.4103.97 Safari/537.36
+https://stream-cdn-iad.vaughnsoft.net/play/live_a_neflix01.flv
+#EXTINF:-1 tvg-chno="270" tvg-id="AVIRewind.us@SD" tvg-country="US" group-title="Filmes",AVI Rewind
+http://45.70.201.81:8000/play/a010/index.m3u8
+#EXTINF:-1 tvg-chno="271" tvg-id="AXNBlack.us@Bulgary" tvg-country="US" group-title="Filmes",AXN Black
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.3
+http://85.14.32.26:8800/udp/239.100.10.17:5000
+#EXTINF:-1 tvg-chno="272" tvg-id="AXNLatinAmerica.us@Panregional" tvg-country="US" group-title="Filmes",AXN Latin America
+http://15.204.246.24:8080/AXNHD/index.m3u8
+#EXTINF:-1 tvg-chno="273" tvg-id="Charge.us@SD" tvg-country="US" group-title="Filmes",Charge!
+https://fast-channels.sinclairstoryline.com/CHARGE/index.m3u8
+#EXTINF:-1 tvg-chno="274" tvg-id="CineFamiliar.us@SD" tvg-country="US" group-title="Filmes",Cine Familiar
+http://bantel-cdn1.iptvperu.tv:1935/btnscrtn/cinefamiliar.stream/playlist.m3u8
+#EXTINF:-1 tvg-chno="275" tvg-id="CineHispano.us@SD" tvg-country="US" group-title="Filmes",Cine Hispano
+http://bantel-cdn1.iptvperu.tv:1935/btnscrtn/cinehispano.stream/playlist.m3u8
+#EXTINF:-1 tvg-chno="276" tvg-id="CinePremium.us@SD" tvg-country="US" group-title="Filmes",Cine Premium
+http://bantel-cdn1.iptvperu.tv:1935/btnscrtn/cinepremium.stream/playlist.m3u8
+#EXTINF:-1 tvg-chno="277" tvg-id="CineSony.us@SD" tvg-country="US" group-title="Filmes",Cine Sony
+http://186.148.196.82:8001/play/a0a4
+#EXTINF:-1 tvg-chno="278" tvg-id="Cinecanal.us@Panregional" tvg-country="US" group-title="Filmes",Cinecanal
+http://15.204.246.24:8080/CinecanalHD/index.m3u8
+#EXTINF:-1 tvg-chno="279" tvg-id="CinemaxClassics.us@East" tvg-country="US" group-title="Filmes",Cinemax Classics
+http://23.237.104.106:8080/USA_5STARMAX/index.m3u8
+#EXTINF:-1 tvg-chno="280" tvg-id="CinemaxHits.us@East" tvg-country="US" group-title="Filmes",Cinemax Hits
+http://23.237.104.106:8080/USA_MOREMAX/index.m3u8
+#EXTINF:-1 tvg-chno="281" tvg-id="CinemaxLatinAmerica.us@SD" tvg-country="US" group-title="Filmes",Cinemax Latin America
+https://streaming.onnethn.com/CINEMAX/playlist.m3u8
+#EXTINF:-1 tvg-chno="282" tvg-id="Cinemax.us@West" tvg-country="US" group-title="Filmes",Cinemax West
+http://23.237.104.106:8080/USA_CINEMAX_WEST/index.m3u8
+#EXTINF:-1 tvg-chno="283" tvg-id="ClassicCinema.us@SD" tvg-country="US" group-title="Filmes",Classic Cinema [Not 24/7]
+https://rpn.bozztv.com/gusa/gusa-classiccinema/index.m3u8
+#EXTINF:-1 tvg-chno="284" tvg-id="DePeliculaUS.us@SD" tvg-country="US" group-title="Filmes",De Pelicula US
+http://138.121.15.230:9002/DEPELICULA/index.m3u8
+#EXTINF:-1 tvg-chno="285" tvg-id="FMHMovies.us@SD" tvg-country="US" group-title="Filmes",FMH Movies
+http://45.186.254.75:8000/play/a07j/index.m3u8
+#EXTINF:-1 tvg-chno="286" tvg-id="HallmarkMoviesMore.us@SD" tvg-country="US" group-title="Filmes",Hallmark Movies & More
+https://dbrb49pjoymg4.cloudfront.net/v1/master/3fec3e5cac39a52b2132f9c66c83dae043dc17d4/prod_default_xumo-ams-aws/master.m3u8?ads.xumo_channelId=99991709
+#EXTINF:-1 tvg-chno="287" tvg-id="HallmarkMystery.us@East" tvg-country="US" group-title="Filmes" tvg-categories="Filmes;Séries",Hallmark Mystery [Geo-blocked]
+http://41.205.93.154/HALLMARK/index.m3u8
+#EXTINF:-1 tvg-chno="288" tvg-id="HBO.us@East" tvg-country="US" group-title="Filmes" tvg-categories="Filmes;Séries",HBO
+http://tvsen7.aynascope.net/hbo/index.m3u8
+#EXTINF:-1 tvg-chno="289" tvg-id="HBO2LatinAmerica.us@HD" tvg-country="US" group-title="Filmes" tvg-categories="Filmes;Séries",HBO 2 Latin America HD
+http://45.171.64.30:6060/play/a00i/index.m3u8
+#EXTINF:-1 tvg-chno="290" tvg-id="HBOHits.us@East" tvg-country="US" group-title="Filmes" tvg-categories="Filmes;Séries",HBO Hits
+http://tvsen7.aynascope.net/hbo2/index.m3u8
+#EXTINF:-1 tvg-chno="291" tvg-id="HBOMundiLatinAmerica.us@SD" tvg-country="US" group-title="Filmes",HBO Mundi Latin America
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Safari/537.36 VLC/3.0.18 LibVLC/3.0.18
+https://bantel-cdn1.iptvperu.tv:1936/btnscrtn/cinemax.stream/chunks.m3u8
+#EXTINF:-1 tvg-chno="292" tvg-id="HBOXtremeLatinAmerica.us@SD" tvg-country="US" group-title="Filmes" tvg-categories="Filmes;Séries",HBO Xtreme Latin America
+http://181.78.61.202:8000/play/a02a
+#EXTINF:-1 tvg-chno="293" tvg-id="IFC.us@East" tvg-country="US" group-title="Filmes",IFC
+http://23.237.104.106:8080/USA_IFC/index.m3u8
+#EXTINF:-1 tvg-chno="294" tvg-id="MagnificentMoviesNetwork.us@SD" tvg-country="US" group-title="Filmes" tvg-categories="Filmes;Compras",Magnificent Movies Network
+https://mmn1.b-cdn.net/hls/MMN-HLS.m3u8
+#EXTINF:-1 tvg-chno="295" tvg-id="Maxcine.us@HD" tvg-country="US" group-title="Filmes",Maxcine
+https://183.giatvcdn.com/giatvplayout7/giatv-208138/playlist.m3u8
+#EXTINF:-1 tvg-chno="296" tvg-id="Maxcine2.us@HD" tvg-country="US" group-title="Filmes",Maxcine 2
+https://183.giatvcdn.com/giatvplayout7/giatv-209163/playlist.m3u8
+#EXTINF:-1 tvg-chno="297" tvg-id="MaxcineComedy.us@HD" tvg-country="US" group-title="Filmes",Maxcine Comedy
+https://183.giatvcdn.com/giatvplayout7/giatv-208730/playlist.m3u8
+#EXTINF:-1 tvg-chno="298" tvg-id="MaxcineFamily.us@HD" tvg-country="US" group-title="Filmes",Maxcine Family
+https://183.giatvcdn.com/giatvplayout7/giatv-208817/playlist.m3u8
+#EXTINF:-1 tvg-chno="299" tvg-id="MaxcineKids.us@HD" tvg-country="US" group-title="Filmes",Maxcine Kids
+https://183.giatvcdn.com/giatvplayout7/giatv-209909/playlist.m3u8
+#EXTINF:-1 tvg-chno="300" tvg-id="MegaExtrenoHD.us@HD" tvg-country="US" group-title="Filmes",Mega Extreno HD
+#EXTVLCOPT:http-referrer=https://vaughn.live/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/83.0.4103.97 Safari/537.36
+https://stream-cdn-iad3.vaughnsoft.net/play/live_mega_extremo.flv
+#EXTINF:-1 tvg-chno="301" tvg-id="Movies.us@SD" tvg-country="US" group-title="Filmes",Movies!
+https://bozztv.com/dvrfl03/hdirect/hdirect-ovair1-movies!/index.m3u8
+#EXTINF:-1 tvg-chno="302" tvg-id="ParamountNetwork.us@East" tvg-country="US" group-title="Filmes" tvg-categories="Séries;Filmes",Paramount Network
+http://23.237.104.106:8080/USA_PARAMOUNT_NETWORK/index.m3u8
+#EXTINF:-1 tvg-chno="303" tvg-id="ScaresbyShudder.us@SD" tvg-country="US" group-title="Filmes",Scares by Shudder
+https://aka-live1050.delivery.roku.com/bf4fff9b-e81f-4dcb-baaf-71b75e091599/t2-origin/out/v1/live.m3u8
+#EXTINF:-1 tvg-chno="304" tvg-id="SonyMoviesLatinAmerica.us@SD" tvg-country="US" group-title="Filmes",Sony Movies Latin America
+http://15.204.246.24:8080/SonyMoviesHD/index.m3u8
+#EXTINF:-1 tvg-chno="305" tvg-id="StarAction.us@SD" tvg-country="US" group-title="Filmes",Star Action
+http://85.237.89.159:3342/ar-s/STAR-Action-HD/index.m3u8
+#EXTINF:-1 tvg-chno="306" tvg-id="StarChannelLatinAmerica.us@Panregional" tvg-country="US" group-title="Filmes" tvg-categories="Filmes;Séries",Star Channel Latin America
+http://15.204.246.24:8080/STARCHANNELHD/index.m3u8
+#EXTINF:-1 tvg-chno="307" tvg-id="SYFY.us@East" tvg-country="US" group-title="Filmes" tvg-categories="Filmes;Séries",SYFY
+http://23.237.104.106:8080/USA_SYFY/index.m3u8
+#EXTINF:-1 tvg-chno="308" tvg-id="TCM.us@East" tvg-country="US" group-title="Filmes" tvg-categories="Clássicos;Filmes",TCM [Geo-blocked]
+https://turnerlive.warnermediacdn.com/hls/live/2023186/tcmeast/noslate/VIDEO_1_5128000.m3u8
+#EXTINF:-1 tvg-chno="309" tvg-country="US" group-title="Filmes",Toonami Aftermath Movies
+http://api.toonamiaftermath.com:3000/movies/playlist.m3u8
+#EXTINF:-1 tvg-chno="310" tvg-id="TVSDriveInMovie.us@SD" tvg-country="US" group-title="Filmes",TVS Drive In Movie
+https://rpn.bozztv.com/gusa/gusa-tvsdriveinmovie/index.m3u8
+#EXTINF:-1 tvg-chno="311" tvg-id="TVSFilmNoirNetwork.us@SD" tvg-country="US" group-title="Filmes",TVS Film Noir Network
+https://rpn.bozztv.com/trn01/gusa-TVSFilmNoir/index.m3u8
+#EXTINF:-1 tvg-chno="312" tvg-id="UniversalCinema.us@SD" tvg-country="US" group-title="Filmes",Universal Cinema
+http://45.167.1.138:8000/play/a06m
+#EXTINF:-1 tvg-chno="313" tvg-id="UniversalComedy.us@SD" tvg-country="US" group-title="Filmes" tvg-categories="Filmes;Comédia;Séries",Universal Comedy
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36
+http://bantel-cdn1.iptvperu.tv:1935/btnscrtn/universalcomedy/playlist.m3u8
+#EXTINF:-1 tvg-chno="314" tvg-id="USANetwork.us@East" tvg-country="US" group-title="Filmes" tvg-categories="Filmes;Séries;Esportes;Comédia",USA Network
+http://200.32.231.178/USA_NETWORK/index.m3u8
+#EXTINF:-1 tvg-chno="315" tvg-id="WarnerChannel.us@Panregional" tvg-country="US" group-title="Filmes",Warner Channel
+http://181.78.197.59:8000/play/a07s/index.m3u8
+#EXTINF:-1 tvg-chno="316" tvg-id="WarnerTVAsia.us@SD" tvg-country="US" group-title="Filmes",Warner TV Asia
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36
+https://cdn4.skygo.mn/live/disk1/Warner/HLSv3-FTA/Warner.m3u8
+#EXTINF:-1 tvg-chno="317" tvg-id="MovieSphereGold.us@WFXT" tvg-country="US" group-title="Filmes",WFXT-DT2
+https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg01438-ewscrippscompan-ionmystery-tablo/playlist.m3u8
+#EXTINF:-1 tvg-chno="318" tvg-id="WhiplashCinema.us@SD" tvg-country="US" group-title="Filmes",Whiplash Cinema
+https://cdn.whiplash.cc/whiplash-cinema/index.m3u8
+#EXTINF:-1 tvg-chno="319" tvg-id="WuTangCollection.us@SD" tvg-country="US" group-title="Filmes",Wu Tang Collection
+https://dbrb49pjoymg4.cloudfront.net/10001/99991745/hls/master.m3u8?ads.xumo_channelId=99991745
+#EXTINF:-1 tvg-chno="320" tvg-id="48Hours.us@US" tvg-country="US" group-title="Séries",48 Hours
+https://dai.google.com/linear/hls/event/JUr94WL2QAiVpGNHY5n5dA/master.m3u8
+#EXTINF:-1 tvg-chno="321" tvg-id="AdultSwimBlackJesus.us@SD" tvg-country="US" group-title="Séries",Adult Swim Black Jesus (1080p) [Not 24/7;Geo-blocked]
+https://adultswim-vodlive.cdn.turner.com/live/black-jesus/stream.m3u8
+#EXTINF:-1 tvg-chno="322" tvg-id="AdultSwimTheEricAndreShow.us@SD" tvg-country="US" group-title="Séries",Adult Swim The Eric Andre Show (1080p) [Not 24/7;Geo-blocked]
+https://adultswim-vodlive.cdn.turner.com/live/eric-andre/stream.m3u8
+#EXTINF:-1 tvg-chno="323" tvg-id="AdultSwimYourPrettyFaceIsGoingToHell.us@SD" tvg-country="US" group-title="Séries",Adult Swim Your Pretty Face Is Going To Hell [Geo-blocked]
+https://adultswim-vodlive.cdn.turner.com/live/ypf/stream.m3u8
+#EXTINF:-1 tvg-chno="324" tvg-id="AMCSeriesLatinAmerica.us@Panregional" tvg-country="US" group-title="Séries",AMC Series Latin America
+http://45.171.64.30:6060/play/a005/index.m3u8
+#EXTINF:-1 tvg-chno="325" tvg-id="LaRosadeGuadalupe.us@SD" tvg-country="US" group-title="Séries",La Rosa de Guadalupe
+https://app.viloud.tv/hls/channel/9c88161fe675b59d4b008c776f033960.m3u8
+#EXTINF:-1 tvg-chno="326" tvg-id="MBCDramaUSA.us@SD" tvg-country="US" group-title="Séries",MBC Drama USA
+https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-drama-usa/ea2f5db904aff224b7066e59c7f585a2/index.m3u8
+#EXTINF:-1 tvg-chno="327" tvg-id="Novelisima.us@SD" tvg-country="US" group-title="Séries",Novelisima
+http://138.59.177.78:9999/play/a0gg/index.m3u8
+#EXTINF:-1 tvg-chno="328" tvg-id="REVNAction.us@SD" tvg-country="US" group-title="Séries" tvg-categories="Automóveis;Esportes;Ar livre;Séries",Rev'n Action [Geo-blocked]
+https://freecast-lukentvlive.vgcdn.net/out/v1/a4f31f297fc5440f814bd2cffd77e689/index.m3u8
+#EXTINF:-1 tvg-chno="329" tvg-id="Telecyan.us@HD" tvg-country="US" group-title="Séries" tvg-categories="Séries;Comédia",Telecyan
+https://183.giatvcdn.com/giatvplayout7/giatv-211227/playlist.m3u8
+#EXTINF:-1 tvg-chno="330" tvg-id="TheDoctors.us@HD" tvg-country="US" group-title="Séries",The Doctors [Geo-blocked]
+https://lukentvlive.vgcdn.net/v1/master/cef183924f24adfa3d5d7601c3a17769082c0c2b/Doctors/index.m3u8
+#EXTINF:-1 tvg-chno="331" tvg-id="TheLoop.us@SD" tvg-country="US" group-title="Séries" tvg-categories="Clássicos;Séries",The Loop
+https://tgn.bozztv.com/watc57/watc57-theloop/watc57-theloop/index.m3u8
+#EXTINF:-1 tvg-chno="332" tvg-id="TNTNovelas.us@Panregional" tvg-country="US" group-title="Séries",TNT Novelas
+http://158.172.155.130:8000/play/a0at/index.m3u8
+#EXTINF:-1 tvg-chno="333" tvg-id="TNTSeriesLatinAmerica.us@Panregional" tvg-country="US" group-title="Séries",TNT Series Latin America
+http://168.196.127.137:6001/play/a095/index.m3u8
+#EXTINF:-1 tvg-chno="334" tvg-id="UniversalCrime.us@East" tvg-country="US" group-title="Séries",Universal Crime
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36
+http://bantel-cdn1.iptvperu.tv:1935/btnscrtn/universalcrime/playlist.m3u8
+#EXTINF:-1 tvg-chno="335" tvg-id="UnivisionTlnovelas.us@SD" tvg-country="US" group-title="Séries",Univision Tlnovelas
+http://45.6.4.35/TELENOVELAS/index.m3u8
+#EXTINF:-1 tvg-chno="336" tvg-id="WeTV.us@East" tvg-country="US" group-title="Séries",We TV
+http://23.237.104.106:8080/USA_WE_TV/index.m3u8
+#EXTINF:-1 tvg-chno="337" tvg-id="BabyFirst.us@US" tvg-country="US" group-title="Infantil",BabyFirst
+https://cdn.fast.jwp.services/v1/channel/1_jB6940Ei_TvhvIHDL/manifest.m3u8
+#EXTINF:-1 tvg-chno="338" tvg-id="Boomerang.us@SD" tvg-country="US" group-title="Infantil",Boomerang
+http://23.237.104.106:8080/USA_BOOMERANG/index.m3u8
+#EXTINF:-1 tvg-chno="339" tvg-id="BotflixKids.us@HD" tvg-country="US" group-title="Infantil" tvg-categories="Infantil;Animação",Botflix Kids
+https://hls.botflix.tv/kids/index.m3u8
+#EXTINF:-1 tvg-chno="340" tvg-id="BratTV.us@SD" tvg-country="US" group-title="Infantil",Brat TV
+https://streams2.sofast.tv/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/04072b68-dc6a-4d5e-98af-f356ba8d5063/playlist.m3u8
+#EXTINF:-1 tvg-chno="341" tvg-id="CanalInfantil.us@SD" tvg-country="US" group-title="Infantil",Canal Infantil
+http://179.1.196.222:9000/play/a02y/index.m3u8
+#EXTINF:-1 tvg-chno="342" tvg-id="CartoonCartoons.us@SD" tvg-country="US" group-title="Infantil" tvg-categories="Animação;Infantil",Cartoon Cartoons
+https://cartooncartoons.thatsoretro.com/hls/stream.m3u8
+#EXTINF:-1 tvg-chno="343" tvg-id="CartoonNetwork.us@East" tvg-country="US" group-title="Infantil" tvg-categories="Animação;Infantil",Cartoon Network [Not 24/7;Geo-blocked]
+https://turnerlive.warnermediacdn.com/hls/live/2023160/tooneast/noslate/VIDEO_3_1928000.m3u8
+#EXTINF:-1 tvg-chno="344" tvg-id="CartoonNetworkLatinAmerica.us@SouthAtlanticHD" tvg-country="US" group-title="Infantil" tvg-categories="Animação;Infantil",Cartoon Network Latin America
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Safari/537.36 VLC/3.0.18 LibVLC/3.0.18
+https://bantel-cdn1.iptvperu.tv:1936/btnscrtn/cartoonnetwork.stream/chunks.m3u8
+#EXTINF:-1 tvg-chno="345" tvg-id="CartoonitoLatinAmerica.us@SD" tvg-country="US" group-title="Infantil" tvg-categories="Animação;Infantil",Cartoonito Latin America
+http://45.173.12.70:8000/play/a0hh
+#EXTINF:-1 tvg-chno="346" tvg-id="ChristianYouthChannelCYC.us@SD" tvg-country="US" group-title="Infantil" tvg-categories="Religioso;Infantil",Christian Youth Channel (CYC)
+http://media3.smc-host.com:1935/cycnow.com/smil:cyc.smil/playlist.m3u8
+#EXTINF:-1 tvg-chno="347" tvg-id="DiscoveryKidsLatinAmerica.us@Panregional" tvg-country="US" group-title="Infantil",Discovery Kids Latin America
+http://181.224.200.5:2277/play/a00o/index.m3u8
+#EXTINF:-1 tvg-chno="348" tvg-id="DisneyChannel.us@East" tvg-country="US" group-title="Infantil",Disney Channel
+http://4.30.180.36:8420/disneychannel/index.m3u8?token=test
+#EXTINF:-1 tvg-chno="349" tvg-id="DisneyChannelLatinAmerica.ar@Panregional" tvg-country="US" group-title="Infantil" tvg-categories="Animação;Infantil",Disney Channel Latin America
+http://190.14.10.19:16000/play/a06z/index.m3u8
+#EXTINF:-1 tvg-chno="350" tvg-id="DisneyJrLatinAmerica.ar@North" tvg-country="US" group-title="Infantil" tvg-categories="Animação;Infantil",Disney Jr. Latin America
+http://190.14.10.19:16000/play/a02d/index.m3u8
+#EXTINF:-1 tvg-chno="351" tvg-id="DisneyJunior.us@East" tvg-country="US" group-title="Infantil",Disney Junior
+http://tvsen5.aynascope.net/disney/index.m3u8
+#EXTINF:-1 tvg-chno="352" tvg-id="FMHKids.us@SD" tvg-country="US" group-title="Infantil",FMH Kids
+http://38.87.224.19:2220/play/a03u/index.m3u8
+#EXTINF:-1 tvg-chno="353" tvg-id="GiggleMug.us@SD" tvg-country="US" group-title="Infantil",Giggle Mug
+https://tvsen3.aynaott.com/uYpFg3RV/index.m3u8
+#EXTINF:-1 tvg-chno="354" tvg-id="HappyKids.us@SD" tvg-country="US" group-title="Infantil",HappyKids
+https://mumbai-edge.smartplaytv.in/HappyKids/index.m3u8
+#EXTINF:-1 tvg-chno="355" tvg-id="HasbroLegends.us@SD" tvg-country="US" group-title="Infantil" tvg-categories="Animação;Infantil",Hasbro Legends [Geo-blocked]
+https://amg02713-amg02713c11-amgplt0852.playout.now3.amagi.tv/ts-us-e2-n2/playlist/amg02713-amg02713c11-amgplt0852/playlist.m3u8
+#EXTINF:-1 tvg-chno="356" tvg-id="KartoonChannel.us@SD" tvg-country="US" group-title="Infantil",Kartoon Channel!
+https://hlspackager.akamaized.net/live/DB/KARTOON_CHANNEL/HLS/KARTOON_CHANNEL.m3u8
+#EXTINF:-1 tvg-chno="357" tvg-id="KidOO.us@SD" tvg-country="US" group-title="Infantil" tvg-categories="Animação;Infantil",KidOO [Geo-blocked]
+http://15.204.246.24:8080/KidooHD/index.m3u8
+#EXTINF:-1 tvg-chno="358" tvg-country="US" group-title="Infantil",Kids Street
+http://181.78.121.15:8000/play/a00a/index.m3u8
+#EXTINF:-1 tvg-chno="359" tvg-id="LucasFriends.us@SD" tvg-country="US" group-title="Infantil",Lucas & Friends
+https://app.viloud.tv/hls/channel/01e3b17a3605b7c0389411ae3d5dfd6e.m3u8
+#EXTINF:-1 tvg-chno="360" tvg-id="MBC3USA.us@SD" tvg-country="US" group-title="Infantil",MBC 3 USA [Geo-blocked]
+https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-3-usa/5d58265a862a476dc7f97694addb5ded/index.m3u8
+#EXTINF:-1 tvg-chno="361" tvg-id="MeTVToons.us@SD" tvg-country="US" group-title="Infantil" tvg-categories="Animação;Infantil",MeTV Toons
+https://sr-live-weigel1.akamaized.net/out/v1/0d1dbf29e64e47bc991796cc24fbeb97/index_2.m3u8
+#EXTINF:-1 tvg-chno="362" tvg-id="NickJr.us@East" tvg-country="US" group-title="Infantil",Nick Jr.
+http://212.5.144.156:8080/nickjr/index.m3u8
+#EXTINF:-1 tvg-chno="363" tvg-id="NickJrLatinAmerica.us@Panregional" tvg-country="US" group-title="Infantil",Nick Jr. Latin America
+https://streaming.onnethn.com/NICK_JR/playlist.m3u8
+#EXTINF:-1 tvg-chno="364" tvg-id="Nickelodeon.us@East" tvg-country="US" group-title="Infantil",Nickelodeon
+#EXTVLCOPT:http-referrer=https://tvnow.st/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36
+https://cache0.wonvt.st/live/1ewxgzu023dos60vlh62k/master.m3u8
+#EXTINF:-1 tvg-chno="365" tvg-id="NickelodeonLatinAmerica.us@Panregional" tvg-country="US" group-title="Infantil",Nickelodeon Latin America
+http://181.78.79.131:8000/play/a0qm
+#EXTINF:-1 tvg-chno="366" tvg-id="Nicktoons.us@East" tvg-country="US" group-title="Infantil",Nicktoons
+http://41.205.93.154/NICKTOONS/index.m3u8
+#EXTINF:-1 tvg-chno="367" tvg-id="PBSKids.us@SD" tvg-country="US" group-title="Infantil" tvg-categories="Educação;Infantil",PBS Kids
+https://livestream.pbskids.org/out/v1/14507d931bbe48a69287e4850e53443c/est.m3u8
+#EXTINF:-1 tvg-chno="368" tvg-id="PBSKidsHawaii.us@SD" tvg-country="US" group-title="Infantil" tvg-categories="Educação;Infantil",PBS Kids Hawaii
+https://livestream.pbskids.org/out/v1/aa31792fee094b24b09045483f04d150/hast.m3u8
+#EXTINF:-1 tvg-chno="369" tvg-id="Shinchan.us@SD" tvg-country="US" group-title="Infantil" tvg-categories="Animação;Infantil",Shin-chan
+https://live20.bozztv.com/giatvplayout7/giatv-210780/index.m3u8
+#EXTINF:-1 tvg-chno="370" tvg-id="StarzKidsFamily.us@East" tvg-country="US" group-title="Infantil",Starz Kids & Family
+http://23.237.104.106:8080/USA_STARZ_FAMILY/index.m3u8
+#EXTINF:-1 tvg-chno="371" tvg-id="TeenNick.us@East" tvg-country="US" group-title="Infantil",TeenNick
+http://tvsen7.aynascope.net/teennick/index.m3u8
+#EXTINF:-1 tvg-chno="372" tvg-id="Tooncast.us@Panregional" tvg-country="US" group-title="Infantil" tvg-categories="Animação;Infantil",Tooncast
+http://45.184.109.10/live/69393EAE6ADBC65A68F942022362A202/69.m3u8
+#EXTINF:-1 tvg-chno="373" tvg-id="ToonGoggles.us@SD" tvg-country="US" group-title="Infantil",ToonGoggles
+https://d1eg24xrsfr6kv.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-b4b1bzxkt1uzo-prod/tg/tg/tg.m3u8
+#EXTINF:-1 tvg-chno="374" tvg-id="TVSHiTops.us@SD" tvg-country="US" group-title="Infantil",TVS Hi Tops
+https://rpn.bozztv.com/gusa/gusa-hitops/index.m3u8
+#EXTINF:-1 tvg-chno="375" tvg-id="TVSPinballNetwork.us@SD" tvg-country="US" group-title="Infantil",TVS Pinball Network
+https://rpn.bozztv.com/gusa/gusa-TVSCartoonNetwork/index.m3u8
+#EXTINF:-1 tvg-chno="376" tvg-id="AdultSwimAquaTeenHungerForce.us@SD" tvg-country="US" group-title="Animação",Adult Swim Aqua Teen Hunger Force [Geo-blocked]
+https://adultswim-vodlive.cdn.turner.com/live/aqua-teen/stream.m3u8
+#EXTINF:-1 tvg-chno="377" tvg-id="AdultSwimPrimal.us@SD" tvg-country="US" group-title="Animação",Adult Swim Primal [Not 24/7]
+https://adultswim-vodlive.cdn.turner.com/live/primal/stream.m3u8
+#EXTINF:-1 tvg-chno="378" tvg-id="AdultSwimRickandMorty.us@SD" tvg-country="US" group-title="Animação",Adult Swim Rick and Morty [Geo-blocked]
+https://adultswim-vodlive.cdn.turner.com/live/rick-and-morty/stream.m3u8
+#EXTINF:-1 tvg-chno="379" tvg-id="AdultSwimRobotChicken.us@SD" tvg-country="US" group-title="Animação",Adult Swim Robot Chicken [Geo-blocked]
+https://adultswim-vodlive.cdn.turner.com/live/robot-chicken/stream.m3u8
+#EXTINF:-1 tvg-chno="380" tvg-id="AdultSwimSamuraiJack.us@SD" tvg-country="US" group-title="Animação",Adult Swim Samurai Jack [Geo-blocked]
+https://adultswim-vodlive.cdn.turner.com/live/samurai-jack/stream.m3u8
+#EXTINF:-1 tvg-chno="381" tvg-id="AdultSwimTheVentureBros.us@SD" tvg-country="US" group-title="Animação",Adult Swim The Venture Bros [Geo-blocked]
+https://adultswim-vodlive.cdn.turner.com/live/venture-bros/stream.m3u8
+#EXTINF:-1 tvg-chno="382" tvg-id="DreamWorksChannelAsia.us@SD" tvg-country="US" group-title="Animação",DreamWorks Channel Asia
+https://cdn12.178.indevs.in/163189/dreamworks
+#EXTINF:-1 tvg-chno="383" tvg-id="DreamWorksChannelLatinAmerica.us@SD" tvg-country="US" group-title="Animação",DreamWorks Channel Latin America
+http://138.121.15.230:9002/DREAMWORKS/index.m3u8
+#EXTINF:-1 tvg-chno="384" tvg-id="FreeStuff.us@SD" tvg-country="US" group-title="Animação",Free Stuff [Not 24/7]
+https://31u.duckdns.org/hls/stream.m3u8
+#EXTINF:-1 tvg-chno="385" tvg-id="LostCartoonTreasures.us@SD" tvg-country="US" group-title="Animação",Lost Cartoon Treasures
+https://playout.vidiyo.com/api/v1/streams/5102dc262c0f002feeae12cb460b930e92c05996e6aab9a08d48a72b103759df/playlist/480p.m3u8
+#EXTINF:-1 tvg-chno="386" tvg-id="Placid.us@EastHD" tvg-country="US" group-title="Animação",Placid [Not 24/7]
+https://toy.vcdn.fyi/placid/index.m3u8
+#EXTINF:-1 tvg-chno="387" tvg-id="ToonTime.us@SD" tvg-country="US" group-title="Animação",Toon Time
+https://playout.vidiyo.com/api/v1/streams/m9a4ueygv2dtetpxmjicauwey8mn3e0c/playlist/1080p.m3u8
+#EXTINF:-1 tvg-chno="388" tvg-id="ToonamiAftermath.us@East" tvg-country="US" group-title="Animação",Toonami Aftermath East
+http://api.toonamiaftermath.com:3000/est/playlist.m3u8
+#EXTINF:-1 tvg-chno="389" tvg-id="YuGiOh.us@SD" tvg-country="US" group-title="Animação",Yu-Gi-Oh!
+https://amg01796-amg01796c19-rakuten-gb-7486.playouts.now.amagi.tv/playlist/amg01796-fastmediafast-yugioh2en-rakutengb/playlist.m3u8
+#EXTINF:-1 tvg-chno="390" tvg-id="ACLCornholeTV.us@SD" tvg-country="US" group-title="Esportes",ACL Cornhole TV
+https://bbb-aclco-victoryplus.otteravision.com/bbb/aclco/aclco.m3u8
+#EXTINF:-1 tvg-chno="391" tvg-id="AmericanNinjaWarrior.us@SD" tvg-country="US" group-title="Esportes",American Ninja Warrior
+https://d4whmvwm0rdvi.cloudfront.net/10007/99951318/hls/master.m3u8?ads._fw_app_bundle=web.xumo.com&ads._fw_app_store_url=&ads._fw_content_category=&ads._fw_content_genre=&ads._fw_content_language=en&ads._fw_content_rating=&ads._fw_coppa=0&ads._fw_deviceMake=GitHubAction&ads._fw_deviceType=3-Connected_TV&ads._fw_device_model=PythonScript&ads._fw_did=a5090924-15b1-4b7f-b6cd-2f06e2ba51e1&ads._fw_is_lat=0&ads._fw_us_privacy=&ads._fw_vcid2=512116:a5090924-15b1-4b7f-b6cd-2f06e2ba51e1&ads.afid=405342864&ads.appName=XumoPlay&ads.appVersion=1.0.0&ads.asnw=169843&ads.channelId=99951318&ads.csid=xumo_web_NBCUAmericanNinjaWarrior_ssai_cro&ads.sfid=19647852&ads.xumo_channelId=99951318&ads.xumo_contentId=4063&ads.xumo_contentName=NBCUAmericanNinjaWarrior&ads.xumo_providerId=4063&ads.xumo_providerName=NBCUAmericanNinjaWarrior
+#EXTINF:-1 tvg-chno="392" tvg-id="beINSportsUSA.us@SD" tvg-country="US" group-title="Esportes",beIN Sports USA
+https://tvsen6.aynaott.com/beinsports/index.m3u8
+#EXTINF:-1 tvg-chno="393" tvg-id="beINSPORTSXTRA.us@SD" tvg-country="US" group-title="Esportes",beIN SPORTS XTRA
+https://bein-xtra-bein.amagi.tv/playlist.m3u8
+#EXTINF:-1 tvg-chno="394" tvg-id="CBSSportsGolazoNetwork.us@SD" tvg-country="US" group-title="Esportes",CBS Sports Golazo Network
+https://dai.google.com/linear/hls/event/7f3Wv6f7QEKfQna22jHqLQ/master.m3u8
+#EXTINF:-1 tvg-chno="395" tvg-id="DraftKingsNetwork.us@SD" tvg-country="US" group-title="Esportes",DraftKings Network
+https://na.linear.zype.com/e0bd0e23-a958-4e43-8164-4f2fef8876a8/fd3614bd-90bf-4530-a277-65ae3a1720c8-zype/live.m3u8
+#EXTINF:-1 tvg-chno="396" tvg-id="DSports.us@Panregional" tvg-country="US" group-title="Esportes",DSports
+http://38.187.7.252:8000/play/a03d/index.m3u8
+#EXTINF:-1 tvg-chno="397" tvg-id="DSports2.us@Panregional" tvg-country="US" group-title="Esportes",DSports 2
+http://45.134.141.161:2200/ARG/DTV_SP2/tracks-v1a1/mono.m3u8
+#EXTINF:-1 tvg-chno="398" tvg-id="ESPN.us@SD" tvg-country="US" group-title="Esportes",ESPN
+http://tvsen7.aynascope.net/espn/index.m3u8
+#EXTINF:-1 tvg-chno="399" tvg-id="ESPN2.us@HD" tvg-country="US" group-title="Esportes",ESPN 2 HD
+http://85.237.89.160:9590/usa-s/ESPN-2-HD/index.m3u8
+#EXTINF:-1 tvg-chno="400" tvg-id="ESPN2LatinAmerica.us@Argentina" tvg-country="US" group-title="Esportes",ESPN 2 Latin America Argentina
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Safari/537.36 VLC/3.0.18 LibVLC/3.0.18
+https://bantel-cdn1.iptvperu.tv:1936/btnscrtn/espn2-mux/playlist.m3u8
+#EXTINF:-1 tvg-chno="401" tvg-id="ESPN3LatinAmerica.us@Argentina" tvg-country="US" group-title="Esportes",ESPN 3 Latin America Argentina
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Safari/537.36 VLC/3.0.18 LibVLC/3.0.18
+https://bantel-cdn1.iptvperu.tv:1936/btnscrtn/espn3-mux/playlist.m3u8
+#EXTINF:-1 tvg-chno="402" tvg-id="ESPN4LatinAmerica.us@South" tvg-country="US" group-title="Esportes",ESPN 4 Latin America
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Safari/537.36
+https://360tv-live1.boldmss.com/ESPN_4/ESPN_4.isml/ESPN_4.m3u8
+#EXTINF:-1 tvg-chno="403" tvg-id="ESPN5LatinAmerica.us@South" tvg-country="US" group-title="Esportes",ESPN 5 Latin America
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Safari/537.36 VLC/3.0.18 LibVLC/3.0.18
+https://bantel-cdn1.iptvperu.tv:1936/btnscrtn/espn5-mux/playlist.m3u8
+#EXTINF:-1 tvg-chno="404" tvg-id="ESPN6LatinAmerica.us@SD" tvg-country="US" group-title="Esportes",ESPN 6 Latin America
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Safari/537.36
+https://360tv-live1.boldmss.com/ESPN_6/ESPN_6.isml/ESPN_6.m3u8
+#EXTINF:-1 tvg-chno="405" tvg-id="ESPN7LatinAmerica.us@SD" tvg-country="US" group-title="Esportes",ESPN 7 Latin America
+https://barinaslive1.boldmss.com/ESPN_7/ESPN_7.isml/ESPN_7.m3u8
+#EXTINF:-1 tvg-chno="406" tvg-id="ESPNDeportes.us@HD" tvg-country="US" group-title="Esportes",ESPN Deportes HD
+http://168.228.44.241:9998/play/a0dz/index.m3u8
+#EXTINF:-1 tvg-chno="407" tvg-id="ESPNLatinAmerica.us@Argentina" tvg-country="US" group-title="Esportes",ESPN Latin America Argentina
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Safari/537.36 VLC/3.0.18 LibVLC/3.0.18
+https://bantel-cdn1.iptvperu.tv:1936/btnscrtn/espn-mux/chunks.m3u8
+#EXTINF:-1 tvg-chno="408" tvg-id="ESPNU.us@HD" tvg-country="US" group-title="Esportes",ESPNU HD
+http://85.237.89.160:9590/usa-s/ESPN-U-HD/index.m3u8
+#EXTINF:-1 tvg-chno="409" tvg-id="FoxSports1.us@HD" tvg-country="US" group-title="Esportes",Fox Sports 1
+http://85.237.89.160:9590/usa-s/FOX-SPORTS-1/index.m3u8
+#EXTINF:-1 tvg-chno="410" tvg-id="FoxSports2.us@HD" tvg-country="US" group-title="Esportes",Fox Sports 2
+https://tvsen7.aynascope.net/foxsports2/index.m3u8
+#EXTINF:-1 tvg-chno="411" tvg-id="FTFSports.us@SD" tvg-country="US" group-title="Esportes",FTF Sports
+https://1593604785.rsc.cdn77.org/FTF/FTF_SCTE.m3u8
+#EXTINF:-1 tvg-chno="412" tvg-id="FuboSportsNetwork.us@HD" tvg-country="US" group-title="Esportes",Fubo Sports Network HD
+http://107.167.16.138/fubosportsnetwork/index.m3u8?token=test
+#EXTINF:-1 tvg-chno="413" tvg-id="GolfChannel.us@SD" tvg-country="US" group-title="Esportes",Golf Channel
+https://tvsen6.aynaott.com/golfchannel/index.m3u8
+#EXTINF:-1 tvg-chno="414" tvg-id="GolfChannelLatinAmerica.us@SD" tvg-country="US" group-title="Esportes",Golf Channel Latin America
+http://15.204.246.24:8080/GolfChannelHD/index.m3u8
+#EXTINF:-1 tvg-chno="415" tvg-id="MarqueeSportsNetwork.us@SD" tvg-country="US" group-title="Esportes",Marquee Sports Network
+https://tvsen6.aynaott.com/MarqueeSportsNetwork/index.m3u8
+#EXTINF:-1 tvg-chno="416" tvg-id="NBATV.us@SD" tvg-country="US" group-title="Esportes",NBA TV
+http://23.237.104.106:8080/USA_NBA/index.m3u8
+#EXTINF:-1 tvg-chno="417" tvg-id="NBCSportsNOW.us@SD" tvg-country="US" group-title="Esportes",NBC Sports NOW
+https://d4whmvwm0rdvi.cloudfront.net/10007/99993008/hls/master.m3u8?ads.xumo_channelId=99993008
+#EXTINF:-1 tvg-chno="418" tvg-id="NFLNetwork.us@SD" tvg-country="US" group-title="Esportes",NFL Network
+https://tvsen6.aynaott.com/nfl/index.m3u8
+#EXTINF:-1 tvg-chno="419" tvg-id="RacerNetwork.us@SD" tvg-country="US" group-title="Esportes",Racer Network
+https://amg00378-mavtv-amg00378c3-sportstribal-emea-1325.playouts.now.amagi.tv/mavtv-smn-xm/playlist.m3u8
+#EXTINF:-1 tvg-chno="420" tvg-id="RacerSelect.us@SD" tvg-country="US" group-title="Esportes",Racer Select
+https://amg00378-amg00378c4-freelivesports-emea-5637.playouts.now.amagi.tv/playlist.m3u8
+#EXTINF:-1 tvg-chno="421" tvg-id="RallyTV.us@SD" tvg-country="US" group-title="Esportes",Rally TV
+https://rally-tv-live.akamaized.net/hls/live/2117704/RallyTV-Pri/master.m3u8
+#EXTINF:-1 tvg-chno="422" tvg-id="SportsFirstTV.us@SD" tvg-country="US" group-title="Esportes",Sports First TV
+https://do5w74cshknmq.cloudfront.net/scheduler/scheduleMaster/442.m3u8
+#EXTINF:-1 tvg-chno="423" tvg-id="Stadium.us" tvg-logo="https://i.imgur.com/6ae9E8d.png" tvg-country="US" group-title="Esportes",Stadium
+https://bcovlive-a.akamaihd.net/e64d564b9275484f85981d8c146fb915/us-east-1/5994000126001/profile_1/976f34cf5a614518b7b539cbf9812080/chunklist_ssaiV.m3u8
+#EXTINF:-1 tvg-chno="424" tvg-id="TennisChannel.us@SD" tvg-country="US" group-title="Esportes",Tennis Channel
+http://23.237.104.106:8080/USA_TENNIS/index.m3u8
+#EXTINF:-1 tvg-chno="425" tvg-id="TennisChannel2.us@SD" tvg-country="US" group-title="Esportes",Tennis Channel 2
+https://mumbai-edge.smartplaytv.in/Tennis2/index.m3u8
+#EXTINF:-1 tvg-chno="426" tvg-id="TheCyclingChannel.at@SD" tvg-country="US" group-title="Esportes",The Cycling Channel
+https://cyclingtv.playout.vju.tv/cyclingtv/main.m3u8
+#EXTINF:-1 tvg-chno="427" tvg-id="TVSBowlingNetwork.us@SD" tvg-country="US" group-title="Esportes",TVS Bowling Network
+https://rpn.bozztv.com/gusa/gusa-tvsbowling/index.m3u8
+#EXTINF:-1 tvg-chno="428" tvg-id="TVSBoxing.us@SD" tvg-country="US" group-title="Esportes",TVS Boxing
+https://rpn.bozztv.com/gusa/gusa-tvsboxing/index.m3u8
+#EXTINF:-1 tvg-chno="429" tvg-id="TVSClassicSports.us@SD" tvg-country="US" group-title="Esportes",TVS Classic Sports
+https://rpn.bozztv.com/gusa/gusa-tvs/index.m3u8
+#EXTINF:-1 tvg-chno="430" tvg-id="TVSSports.us@SD" tvg-country="US" group-title="Esportes",TVS Sports [Not 24/7]
+https://rpn.bozztv.com/gusa/gusa-tvssports/index.m3u8
+#EXTINF:-1 tvg-chno="431" tvg-id="TVSSportsBureau.us@SD" tvg-country="US" group-title="Esportes",TVS Sports Bureau
+https://rpn.bozztv.com/gusa/gusa-tvssportsbureau/index.m3u8
+#EXTINF:-1 tvg-chno="432" tvg-id="TVSTurbo.us@SD" tvg-country="US" group-title="Esportes",TVS Turbo
+https://rpn.bozztv.com/gusa/gusa-tvsturbo/index.m3u8
+#EXTINF:-1 tvg-chno="433" tvg-id="TVSWomenSports.us@SD" tvg-country="US" group-title="Esportes",TVS Women Sports
+https://rpn.bozztv.com/gusa/gusa-tvswsn/index.m3u8
+#EXTINF:-1 tvg-chno="434" tvg-id="Unbeaten.us@SD" tvg-country="US" group-title="Esportes",Unbeaten [Geo-blocked]
+https://lukentvlive.vgcdn.net/v1/master/cef183924f24adfa3d5d7601c3a17769082c0c2b/UnbeatenSports-v2/playlist.m3u8
+#EXTINF:-1 tvg-chno="435" tvg-id="Willow.us@SD" tvg-country="US" group-title="Esportes",Willow
+http://tvsen5.aynascope.net/willowhd/index.m3u8
+#EXTINF:-1 tvg-chno="436" tvg-id="WillowSports.us@HD" tvg-country="US" group-title="Esportes",Willow Sports
+https://d36r8jifhgsk5j.cloudfront.net/Willow_TV1080p.m3u8
+#EXTINF:-1 tvg-chno="437" tvg-id="ABCNews.us" tvg-logo="https://i.imgur.com/7sJLzKi.png" tvg-country="US" group-title="Notícias",ABC News
+https://abcnews-streams.akamaized.net/hls/live/2023560/abcnewshudson1/master.m3u8
+#EXTINF:-1 tvg-chno="438" tvg-id="AmericasVoice.us" tvg-logo="https://graph.facebook.com/RealAmericasVoice/picture?width=200&height=200" tvg-country="US" group-title="Notícias",America's Voice
+https://d2jiqiw4g5lj5k.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/AmericasVoiceChannel-prod/AVSamsung/AVSamsung.m3u8
+#EXTINF:-1 tvg-chno="439" tvg-id="AmuTV.us@SD" tvg-country="US" group-title="Notícias",Amu TV
+https://jmc-live.ercdn.net/amutv/amutv.m3u8
+#EXTINF:-1 tvg-chno="440" tvg-id="BotflixNewsNetwork.us@HD" tvg-country="US" group-title="Notícias",Botflix News Network
+https://hls.botflix.tv/bnn/index.m3u8
+#EXTINF:-1 tvg-chno="441" tvg-id="BXInform.us@SD" tvg-country="US" group-title="Notícias" tvg-categories="Geral;Notícias",BX Inform
+https://reflect-stream-bronxnet.cablecast.tv/live-8/live/stream-4/live.m3u8
+#EXTINF:-1 tvg-chno="442" tvg-id="CBSNews.us" tvg-logo="https://i.imgur.com/nki2HDQ.png" tvg-country="US" group-title="Notícias",CBS News
+https://cbsnews.akamaized.net/hls/live/2020607/cbsnlineup_8/master.m3u8
+#EXTINF:-1 tvg-chno="443" tvg-id="CBSNewsBoston.us@SD" tvg-country="US" group-title="Notícias",CBS News Boston
+https://dai.google.com/linear/hls/pa/event/dHA193vxQ_WqZNVoC-W5MA/stream/a5c859d1-7a36-4b61-95cc-11483d47c553:DLS/variant/690e51db471925c66012ed30bccdf901/bandwidth/416086.m3u8
+#EXTINF:-1 tvg-chno="444" tvg-id="CBSNewsChicago.us@SD" tvg-country="US" group-title="Notícias",CBS News Chicago
+https://dai.google.com/linear/hls/pa/event/_xQBtL7ZSEClkNebaXzn8w/stream/355dbf8d-f7c8-48c1-bbdd-ef31a9556b27:DLS/variant/89482eec38cbebea5d44d9d4d9caa0eb/bandwidth/2121266.m3u8
+#EXTINF:-1 tvg-chno="445" tvg-id="CBSNewsDetroit.us@SD" tvg-country="US" group-title="Notícias",CBS News Detroit
+https://dai.google.com/linear/hls/pa/event/xnyAMOsfSV2J1b-A3nROFQ/stream/4ddae584-853c-44d3-991c-8fb7016445d8:ATL/variant/4a67114449d85860f85a221caebb985a/bandwidth/416204.m3u8
+#EXTINF:-1 tvg-chno="446" tvg-id="CBSNewsLosAngeles.us@SD" tvg-country="US" group-title="Notícias",CBS News Los Angeles
+https://dai.google.com/linear/hls/pa/event/K_2aA7OVRTacJJli1oSi8w/stream/42e4ec14-fe53-469b-bc85-677ed0b245f4:ATL/variant/344ab3b460bc514714f94805d600b130/bandwidth/2121247.m3u8
+#EXTINF:-1 tvg-chno="447" tvg-id="CBSNewsNewYork.us@SD" tvg-country="US" group-title="Notícias",CBS News New York
+https://dai.google.com/linear/hls/pa/event/jeTDC610T-OSPdiWhcl0Pg/stream/67b84198-17c3-4469-9294-92447e1ef8bf:CHS/variant/8abba06fc58700dc51d38101ab44d8fd/bandwidth/2121077.m3u8
+#EXTINF:-1 tvg-chno="448" tvg-id="CNN.us@SD" tvg-country="US" group-title="Notícias",CNN
+https://tvsen6.aynaott.com/cnn/index.m3u8
+#EXTINF:-1 tvg-chno="449" tvg-id="CNNenEspanol.us@SD" tvg-country="US" group-title="Notícias",CNN en Espanol
+https://amg00803-cnnfast-amg00803c3-lg-es-5477.playouts.now.amagi.tv/playlist.m3u8
+#EXTINF:-1 tvg-chno="450" tvg-id="CNNInternational.us@Europe" tvg-country="US" group-title="Notícias",CNN International
+https://d3bp6dwmpbdajl.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-ury0meh5m4nzm/index.m3u8
+#EXTINF:-1 tvg-chno="451" tvg-id="DidgahTV.us@SD" tvg-country="US" group-title="Notícias",Didgah TV
+https://media.streambrothers.com:1936/8276/8276/playlist.m3u8
+#EXTINF:-1 tvg-chno="452" tvg-id="ELatinAmerica.us@South" tvg-country="US" group-title="Notícias" tvg-categories="Entretenimento;Notícias",E! Latin America
+http://bantel-cdn1.iptvperu.tv:1935/btnscrtn/entertainment.stream/playlist.m3u8
+#EXTINF:-1 tvg-chno="453" tvg-id="FoxNewsChannel.us@SD" tvg-country="US" group-title="Notícias",Fox News Channel
+https://tvsen6.aynaott.com/foxnews/index.m3u8
+#EXTINF:-1 tvg-chno="454" tvg-id="FoxNewsInternational.us@SD" tvg-country="US" group-title="Notícias",Fox News International
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36
+http://103.253.74.210:7070/stream/124/index.m3u8
+#EXTINF:-1 tvg-chno="455" tvg-id="FoxNewsRadio.us@SD" tvg-country="US" group-title="Notícias",Fox News Radio
+https://radiovid.foxnews.com/hls/live/661547/RADIOVID/index.m3u8
+#EXTINF:-1 tvg-chno="456" tvg-id="FreeSpeechTV.us@SD" tvg-country="US" group-title="Notícias",Free Speech TV
+https://na.linear.zype.com/f2f02a72-71d0-45f3-829f-4ae51f721102/86ef0177-697d-41c4-be57-c4d1a2b83cad-hls4/live.m3u8
+#EXTINF:-1 tvg-chno="457" tvg-id="HLN.us@SD" tvg-country="US" group-title="Notícias",HLN
+http://23.237.104.106:8080/USA_HLN/index.m3u8
+#EXTINF:-1 tvg-chno="458" tvg-id="HollyWire.us@SD" tvg-country="US" group-title="Notícias" tvg-categories="Entretenimento;Notícias",HollyWire
+https://bozztv.com/hwotta/playlist/playlist.m3u8
+#EXTINF:-1 tvg-chno="459" tvg-id="Newsmax2.us@KPVMLD" tvg-country="US" group-title="Notícias",KPVM Newsmax 2
+https://2-fss-2.streamhoster.com/pl_120/206858-4404556-1/playlist.m3u8
+#EXTINF:-1 tvg-chno="460" tvg-id="LindellTV.us@SD" tvg-country="US" group-title="Notícias",Lindell TV
+https://rumble.com/live-hls/6v67mu/playlist.m3u8
+#EXTINF:-1 tvg-chno="461" tvg-id="LiveNOWfromFOX.us@SD" tvg-country="US" group-title="Notícias",LiveNOW from FOX
+https://aka-live1050.delivery.roku.com/eaf7d889-16e0-4c14-a299-a2932df9f467/t2-origin/out/v1/live.m3u8
+#EXTINF:-1 tvg-chno="462" tvg-id="MSNOW.us@SD" tvg-country="US" group-title="Notícias",MS NOW
+https://tvsen6.aynaott.com/msnbc/index.m3u8
+#EXTINF:-1 tvg-chno="463" tvg-id="NBCNewsNow.us" tvg-logo="https://i.imgur.com/v48mMRT.png" tvg-country="US" group-title="Notícias",NBC News
+https://d1bl6tskrpq9ze.cloudfront.net/hls/master.m3u8?ads.xumo_channelId=99984003
+#EXTINF:-1 tvg-chno="464" tvg-id="News12Bronx.us@SD" tvg-country="US" group-title="Notícias",News12 Bronx [Geo-blocked]
+https://mdc.ott.alticeusa.net/live4.ott.optimum.net/live4-uploads/N12XH_A1/index_new.m3u8?omap=https
+#EXTINF:-1 tvg-chno="465" tvg-id="News12Brooklyn.us@SD" tvg-country="US" group-title="Notícias",News12 Brooklyn [Geo-blocked]
+https://mdc.ott.alticeusa.net/live4.ott.optimum.net/live4-uploads/N12KH_A1/index_new.m3u8?omap=https
+#EXTINF:-1 tvg-chno="466" tvg-id="News12Conneticut.us@SD" tvg-country="US" group-title="Notícias",News12 Conneticut [Geo-blocked]
+https://mdc.ott.alticeusa.net/live4.ott.optimum.net/live4-uploads/N12CH_FFLD_MILF_A1/index_new.m3u8?omap=https
+#EXTINF:-1 tvg-chno="467" tvg-id="News12HudsonValley.us@SD" tvg-country="US" group-title="Notícias",News12 Hudson Valley [Geo-blocked]
+https://mdc.ott.alticeusa.net/live4.ott.optimum.net/live4-uploads/N12HH_A1/index_new.m3u8?omap=https
+#EXTINF:-1 tvg-chno="468" tvg-id="News12LongIsland.us@SD" tvg-country="US" group-title="Notícias",News12 Long Island [Geo-blocked]
+https://mdc.ott.alticeusa.net/live4.ott.optimum.net/live4-uploads/N12LH_WEST_A1/index_new.m3u8?omap=https
+#EXTINF:-1 tvg-chno="469" tvg-id="News12NewJersey.us@SD" tvg-country="US" group-title="Notícias",News12 New Jersey [Geo-blocked]
+https://mdc.ott.alticeusa.net/live4.ott.optimum.net/live4-uploads/N12JH_CENT_A1/index_new.m3u8?omap=https
+#EXTINF:-1 tvg-chno="470" tvg-id="News12Westchester.us@SD" tvg-country="US" group-title="Notícias",News12 Westchester [Geo-blocked]
+https://mdc.ott.alticeusa.net/live4.ott.optimum.net/live4-uploads/N12WH_A1/index_new.m3u8?omap=https
+#EXTINF:-1 tvg-chno="471" tvg-id="News12PlusConnecticut.us@HD" tvg-country="US" group-title="Notícias",News12+ Connecticut [Geo-blocked]
+https://mdc.ott.alticeusa.net/live4.ott.optimum.net/live4-uploads/N12PLUS_H_CT_A1/index_new.m3u8
+#EXTINF:-1 tvg-chno="472" tvg-id="News12PlusHudsonValley.us@HD" tvg-country="US" group-title="Notícias",News12+ Hudson Valley [Geo-blocked]
+https://mdc.ott.alticeusa.net/live4.ott.optimum.net/live4-uploads/N12PLUS_H_WC_A1/index_new.m3u8
+#EXTINF:-1 tvg-chno="473" tvg-id="News12PlusLongIsland.us@HD" tvg-country="US" group-title="Notícias",News12+ Long Island [Geo-blocked]
+https://mdc4.ott.alticeusa.net/live4.ott.optimum.net/live4-uploads/N12LH_WEST_A1/index_new.m3u8
+#EXTINF:-1 tvg-chno="474" tvg-id="News12PlusNewJersey.us@HD" tvg-country="US" group-title="Notícias",News12+ New Jersey [Geo-blocked]
+https://mdc.ott.alticeusa.net/live4.ott.optimum.net/live4-uploads/N12PLUS_H_NJ_A1/index_new.m3u8
+#EXTINF:-1 tvg-chno="475" tvg-id="News12PlusNewYork.us@HD" tvg-country="US" group-title="Notícias",News12+ New York [Geo-blocked]
+https://mdc.ott.alticeusa.net/live4.ott.optimum.net/live4-uploads/N12PLUS_H_NYC_A1/index_new.m3u8
+#EXTINF:-1 tvg-chno="476" tvg-id="NewsmaxSpanish.us@SD" tvg-country="US" group-title="Notícias",Newsmax Spanish
+https://n1ottesorkatv.akamaized.net/hls/live/2113795/Live_1/index.m3u8
+#EXTINF:-1 tvg-chno="477" tvg-id="Newsmax.us" tvg-logo="https://graph.facebook.com/newsmax/picture?width=200&height=200" tvg-country="US" group-title="Notícias",Newsmax TV
+https://nmxlive.akamaized.net/hls/live/529965/Live_1/index.m3u8
+#EXTINF:-1 tvg-chno="478" tvg-id="NewsmaxTV.us@SD" tvg-country="US" group-title="Notícias",Newsmax TV
+https://nmx1ota.akamaized.net/hls/live/2107010/Live_1/index.m3u8
+#EXTINF:-1 tvg-chno="479" tvg-id="Newsy.us@SD" tvg-country="US" group-title="Notícias",Newsy
+https://547f72e6652371c3.mediapackage.us-east-1.amazonaws.com/out/v1/e3e6e29095844c4ba7d887f01e44a5ef/index.m3u8
+#EXTINF:-1 tvg-chno="480" tvg-id="NewsoftheWorld.us@Arabic" tvg-country="US" group-title="Notícias",NOW News Arabic
+https://live.nowtelly.com/now_arabic/live/playlist.m3u8
+#EXTINF:-1 tvg-chno="481" tvg-id="NowMediaTelevision.us@HD" tvg-country="US" group-title="Notícias" tvg-categories="Notícias;Estilo de vida",NowMedia Television
+https://stream-204968.castr.net/64e0c91d08bff3041638aee3/live_a4243540d4b911f0b624bda5e9a32aa9/index.m3u8
+#EXTINF:-1 tvg-chno="482" tvg-id="NTDTVEnglish.us@USA" tvg-country="US" group-title="Notícias" tvg-categories="Notícias;Geral",NTD TV English
+https://amg17596-amg17596c1-ntdtv-worldwide-3276.playouts.now.amagi.tv/playlist/amg17596-newtangdynastytelevision-ntdtv-ntdtvworldwide/playlist.m3u8
+#EXTINF:-1 tvg-chno="483" tvg-id="OANPlus.us@SD" tvg-country="US" group-title="Notícias",OAN Plus
+https://a-cdn.herringnetwork.com/affiliate/oane/playlist.m3u8
+#EXTINF:-1 tvg-chno="484" tvg-id="OneAmericaNewsNetwork.us@SD" tvg-country="US" group-title="Notícias",One America News Network
+http://23.237.104.106:8080/USA_OAN/index.m3u8
+#EXTINF:-1 tvg-chno="485" tvg-id="PayvandTV.us@SD" tvg-country="US" group-title="Notícias",Payvand TV
+https://tgn.bozztv.com/cus01/ucur1/Payvand/index.m3u8
+#EXTINF:-1 tvg-chno="486" tvg-id="ReutersTV.us" tvg-logo="https://i.imgur.com/AbvCnoH.png" tvg-country="US" group-title="Notícias",Reuters TV
+https://reuters-reutersnow-1-eu.rakuten.wurl.tv/playlist.m3u8
+#EXTINF:-1 tvg-chno="487" tvg-id="SalemNewsChannel.us@SD" tvg-country="US" group-title="Notícias",Salem News Channel
+https://amg00732-salemmediagroup-snc-ono-ekp8j.amagi.tv/playlist/amg00732-salemmediagroup-snc-ono/playlist.m3u8
+#EXTINF:-1 tvg-chno="488" tvg-id="ScrippsNews.us@SD" tvg-country="US" group-title="Notícias",Scripps News
+https://aka-live1050.delivery.roku.com/a48b72c9-5755-4ede-9dac-9e51e4ca5cc8/t2-origin/out/v1/live.m3u8
+#EXTINF:-1 tvg-chno="489" tvg-id="TheFirstTV.us@SD" tvg-country="US" group-title="Notícias",The First TV
+https://thefirst-oando.amagi.tv/playlist.m3u8
+#EXTINF:-1 tvg-chno="490" tvg-id="UNWebTV.us@SD" tvg-country="US" group-title="Notícias",UN Web TV
+https://cdnapi.kaltura.com/p/2503451/sp/250345100/playManifest/entryId/1_gb6tjmle/protocol/https/format/applehttp/a.m3u8
+#EXTINF:-1 tvg-chno="491" tvg-id="VoATVPersian.us@SD" tvg-country="US" group-title="Notícias",VOA Persian
+https://voa-ingest.akamaized.net/hls/live/2033876/tvmc07/playlist.m3u8
+#EXTINF:-1 tvg-chno="492" tvg-id="VoATV.us@SD" tvg-country="US" group-title="Notícias",VOA TV Africa
+https://voa-ingest.akamaized.net/hls/live/2033874/tvmc06/playlist.m3u8
+#EXTINF:-1 tvg-chno="493" tvg-id="W14DKD142.us@SD" tvg-country="US" group-title="Notícias",W14DK-D 14.2 NEWSNET
+https://2-fss-2.streamhoster.com/pl_118/204972-1954106-1/playlist.m3u8
+#EXTINF:-1 tvg-chno="494" tvg-id="WSOCNow.us@SD" tvg-country="US" group-title="Notícias",WSOC Now [Geo-blocked]
+https://amg00327-coxmediagroup-wsocbreaking-plex-t51et.amagi.tv/playlist/amg00327-coxmediagroup-wsocbreaking-plex/playlist.m3u8
+#EXTINF:-1 tvg-chno="495" tvg-id="ZoomNews.us@SD" tvg-country="US" group-title="Notícias",Zoom TV Kurdish
+#EXTVLCOPT:http-referrer=https://zoomnews.info/
+https://live.zoomnews.info/live/Zoom_playlist.m3u8
+#EXTINF:-1 tvg-chno="496" tvg-id="AmericanHeroesChannel.us@SD" tvg-country="US" group-title="Documentários",American Heroes Channel
+http://23.237.104.106:8080/USA_AMERICAN_HEROES/index.m3u8
+#EXTINF:-1 tvg-chno="497" tvg-id="AnimalPlanet.us@East" tvg-country="US" group-title="Documentários",Animal Planet
+http://23.237.104.106:8080/USA_ANIMAL_PLANET/index.m3u8
+#EXTINF:-1 tvg-chno="498" tvg-id="AnimalPlanetLatinAmerica.us@SD" tvg-country="US" group-title="Documentários",Animal Planet Latin America
+http://190.128.214.97:64333/play/a01n/index.m3u8
+#EXTINF:-1 tvg-chno="499" tvg-id="Atlas.us@SD" tvg-country="US" group-title="Documentários",Atlas
+https://cdn.whiplash.cc/whiplash-atlas/index.m3u8
+#EXTINF:-1 tvg-chno="500" tvg-id="BloombergOriginals.us@SD" tvg-country="US" group-title="Documentários" tvg-categories="Documentários;Negócios",Bloomberg Originals
+https://86fdc85a.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/TEctZ2JfQmxvb21iZXJnT3JpZ2luYWxzX0hMUw/playlist.m3u8
+#EXTINF:-1 tvg-chno="501" tvg-id="CourtTV.us" tvg-logo="https://graph.facebook.com/courttv/picture?width=200&height=200" tvg-country="US" group-title="Documentários",Court TV
+https://content.uplynk.com/channel/6c0bd0f94b1d4526a98676e9699a10ef.m3u8
+#EXTINF:-1 tvg-chno="502" tvg-id="Dateline247.us@SD" tvg-country="US" group-title="Documentários",Dateline 24/7
+https://d4whmvwm0rdvi.cloudfront.net/10007/99993007/hls/master.m3u8?ads.xumo_channelId=99993007
+#EXTINF:-1 tvg-chno="503" tvg-id="DiscoveryTheaterLatinAmerica.us@SD" tvg-country="US" group-title="Documentários",Discovery Theater Latin America
+http://181.224.200.5:2277/play/a0bj/index.m3u8
+#EXTINF:-1 tvg-chno="504" tvg-id="DocumentaryPlus.us@US" tvg-country="US" group-title="Documentários",Documentary+
+https://ef79b15c8c7c46c7a9de9d33001dbd07.mediatailor.us-west-2.amazonaws.com/v1/master/ba62fe743df0fe93366eba3a257d792884136c7f/LINEAR-859-DOCUMENTARYPLUS-DOCUMENTARYPLUS/mt/documentaryplus/859/hls/master/playlist.m3u8
+#EXTINF:-1 tvg-chno="505" tvg-id="Docurama.us" tvg-logo="https://i.imgur.com/bNg8mze.png" tvg-country="US" group-title="Documentários",Docurama
+https://cinedigm.vo.llnwd.net/conssui/amagi_hls_data_xumo1234A-docuramaA/CDN/master.m3u8
+#EXTINF:-1 tvg-chno="506" tvg-id="History.us@East" tvg-country="US" group-title="Documentários",History
+http://212.5.144.156:8080/history/index.m3u8
+#EXTINF:-1 tvg-chno="507" tvg-id="History2LatinAmerica.us@Panregional" tvg-country="US" group-title="Documentários",History 2 Latin America
+http://138.121.15.230:9002/HISTORY-2/index.m3u8
+#EXTINF:-1 tvg-chno="508" tvg-id="HistoryLatinAmerica.us@Panregional" tvg-country="US" group-title="Documentários",History Latin America
+http://15.204.246.24:8080/HistoryHD/index.m3u8
+#EXTINF:-1 tvg-chno="509" tvg-id="InvestigationDiscovery.us@East" tvg-country="US" group-title="Documentários",Investigation Discovery [Geo-blocked]
+http://212.5.144.156:8080/id/index.m3u8
+#EXTINF:-1 tvg-chno="510" tvg-id="InvestigationDiscoveryLatinAmerica.us@South" tvg-country="US" group-title="Documentários",Investigation Discovery Latin America South
+http://45.184.109.10/live/69393EAE6ADBC65A68F942022362A202/41.m3u8
+#EXTINF:-1 tvg-chno="511" tvg-id="MilitaryHistory.us@SD" tvg-country="US" group-title="Documentários",Military History
+#EXTVLCOPT:http-referrer=https://bhoomtv.org/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0 Win64 x64) AppleWebKit/537.36 (KHTML like Gecko) Chrome/154.0.0.0 Safari/537.36
+https://frndly.keralive.workers.dev/v1/master/840a24ccd7c75076211d060179b3ad0c64fdc6ca/militaryhistory_live_nr/ab44a8245afe413db1169317ee5cda08/index.m3u8?type=ae2
+#EXTINF:-1 tvg-chno="512" tvg-id="NationalGeographic.us@East" tvg-country="US" group-title="Documentários",National Geographic
+http://212.5.144.156:8080/natgeo/index.m3u8
+#EXTINF:-1 tvg-chno="513" tvg-id="NationalGeographicLatinAmerica.us@Panregional" tvg-country="US" group-title="Documentários",National Geographic Latin America
+http://15.204.246.24:8080/NatGeoHD/index.m3u8
+#EXTINF:-1 tvg-chno="514" tvg-id="TheNest.us@SD" tvg-country="US" group-title="Documentários" tvg-categories="Entretenimento;Documentários",The Nest
+https://fast-channels.sinclairstoryline.com/THENEST/index.m3u8
+#EXTINF:-1 tvg-chno="515" tvg-id="ACECountryRadio.us@KPVMLD" tvg-country="US" group-title="Música",ACE Country Radio KPVM-LD
+https://2-fss-1.streamhoster.com/pl_122/206858-4412960-1/playlist.m3u8
+#EXTINF:-1 tvg-chno="516" tvg-id="AvangTV.us@SD" tvg-country="US" group-title="Música",Avang TV
+https://hls.avang.live/hls/stream.m3u8
+#EXTINF:-1 tvg-chno="517" tvg-id="AXSTV.us@SD" tvg-country="US" group-title="Música",AXS TV
+https://tvsen3.aynaott.com/P2fJzfsg/index.m3u8
+#EXTINF:-1 tvg-chno="518" tvg-logo="https://i.imgur.com/JBEM8lP.png" tvg-country="US" group-title="Música",Botflix Radioo
+https://hls.botflix.tv/radioo/index.m3u8
+#EXTINF:-1 tvg-chno="519" tvg-id="BPXTVRadio.us@SD" tvg-country="US" group-title="Música",BPX TV Radio
+https://video1.getstreamhosting.com:1936/8212/8212/playlist.m3u8
+#EXTINF:-1 tvg-chno="520" tvg-id="ClubbingTV.us@France" tvg-country="US" group-title="Música",Clubbing TV France
+https://d1j2csarxnwazk.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-uze1m6xh4fiyr-ssai-prd/master.m3u8
+#EXTINF:-1 tvg-chno="521" tvg-id="CaliforniaMusicChannel.us@SD" tvg-country="US" group-title="Música",CMC California Music Channel [Geo-blocked]
+https://cmc-ono.amagi.tv/hls/amagi_hls_data_cmcAAAAAA-cmc-ono/CDN/playlist.m3u8
+#EXTINF:-1 tvg-chno="522" tvg-id="CMCUSACountryMusicChannel.us@SD" tvg-country="US" group-title="Música",CMC-USA Country Music Channel
+https://hwlive.streamingmediahosting.com/14215-live/0_obd393sh/playlist.m3u8
+#EXTINF:-1 tvg-chno="523" tvg-id="CMT.us@East" tvg-country="US" group-title="Música",CMT
+http://23.237.104.106:8080/USA_CMT/index.m3u8
+#EXTINF:-1 tvg-chno="524" tvg-id="ConcertChannel.us@SD" tvg-country="US" group-title="Música",Concert Channel
+http://45.167.1.138:8000/play/a04i
+#EXTINF:-1 tvg-chno="525" tvg-id="GMTV.us@SD" tvg-country="US" group-title="Música",GMTV
+https://livechannel.mdc.akamaized.net/stitch/livechannel/1341/master1400000.m3u8;session=live_stream_1341
+#EXTINF:-1 tvg-chno="526" tvg-id="HarmonyGospelMusicTV.us@SD" tvg-country="US" group-title="Música" tvg-categories="Religioso;Música",Harmony Gospel Music TV
+https://tgn.bozztv.com/watc57/watc57-harmony/watc57-harmony/index.m3u8
+#EXTINF:-1 tvg-chno="527" tvg-id="HighVisionTV.us@SD" tvg-country="US" group-title="Música",High Vision [Not 24/7]
+https://streamer1.connectto.com/HIGHVISION_WEB_1205/index.m3u8
+#EXTINF:-1 tvg-chno="528" tvg-id="HMIPROMZNEWS.us@SD" tvg-country="US" group-title="Música",HMI PROMZ NEWS
+https://video1.getstreamhosting.com:1936/8326/8326/playlist.m3u8
+#EXTINF:-1 tvg-chno="529" tvg-id="HTV.us@SD" tvg-country="US" group-title="Música",HTV
+http://45.171.64.30:6060/play/a012/index.m3u8
+#EXTINF:-1 tvg-chno="530" tvg-id="LaQueBuenaAtlanta.us@SD" tvg-country="US" group-title="Música",La Que Buena Atlanta
+https://streamyes.alsolnet.com/quebuenaatlanta/live/index.m3u8
+#EXTINF:-1 tvg-chno="531" tvg-id="LIVExLIVE.us@SD" tvg-country="US" group-title="Música",LiveXLive
+https://livestream.liveone.com/lc1/p1.m3u8
+#EXTINF:-1 tvg-chno="532" tvg-id="MBCAmerica.us@SD" tvg-country="US" group-title="Música" tvg-categories="Cultura;Entretenimento;Música",MBC America
+https://cdn-us-east-prod-ingest-infra-dacast-com.akamaized.net/624ff8f9-db18-da92-4d42-896fa2ff3eb3/source/index.m3u8
+#EXTINF:-1 tvg-chno="533" tvg-id="MetaleitorTV.us@SD" tvg-country="US" group-title="Música",Metaleitor TV
+https://vs20.live.opencaster.com/metaleitortv_423d3342/index.m3u8
+#EXTINF:-1 tvg-chno="534" tvg-id="MiMusicaHits.us@SD" tvg-country="US" group-title="Música",Mi Musica Hits
+http://38.188.186.47:4000/play/a04n/index.m3u8
+#EXTINF:-1 tvg-chno="535" tvg-id="MiMusicaPopular.us@SD" tvg-country="US" group-title="Música",Mi Musica Popular
+http://45.226.205.96:48000/play/a0f8/index.m3u8
+#EXTINF:-1 tvg-chno="536" tvg-id="MiMusicaReggaeton.us@SD" tvg-country="US" group-title="Música",Mi Musica Reggaeton
+http://181.78.12.119:16123/play/ch53/index.m3u8
+#EXTINF:-1 tvg-chno="537" tvg-id="MiMusicaRomantica.us@SD" tvg-country="US" group-title="Música",Mi Musica Romantica
+http://168.228.44.241:9999/play/a054/index.m3u8
+#EXTINF:-1 tvg-chno="538" tvg-id="MiMusicaSalsa.us@SD" tvg-country="US" group-title="Música",Mi Musica Salsa
+http://38.134.250.110:8000/play/a02m/index.m3u8
+#EXTINF:-1 tvg-chno="539" tvg-id="MTVLive.us@SD" tvg-country="US" group-title="Música",MTV Live
+http://23.237.104.106:8080/USA_MTV_LIVE/index.m3u8
+#EXTINF:-1 tvg-chno="540" tvg-id="Boni-Records.com.us" tvg-logo="http://media.boni-records.com/logo.png" tvg-country="US" group-title="Música",Music Channel
+http://media.boni-records.com/index.m3u8
+#EXTINF:-1 tvg-chno="541" tvg-id="PleasantProgramming.us@HD" tvg-country="US" group-title="Música" tvg-categories="Relax;Música",Pleasant Programming
+https://hls.botflix.tv/pleasant-programming/index.m3u8
+#EXTINF:-1 tvg-chno="542" tvg-id="RJTV.us@SD" tvg-country="US" group-title="Música",Radio Javan TV
+https://rjtvhls.wns.live/hls/stream.m3u8
+#EXTINF:-1 tvg-chno="543" tvg-id="RadioRitmoFM.cl@SD" tvg-country="US" group-title="Música",Radio Ritmo [Not 24/7]
+https://panel.tvstream.cl:1936/8046/8046/playlist.m3u8
+#EXTINF:-1 tvg-chno="544" tvg-id="SpiritTV.us@SD" tvg-country="US" group-title="Música" tvg-categories="Música;Religioso",Spirit TV [Not 24/7]
+https://cdnlive.myspirit.tv/LS-ATL-43240-2/index.m3u8
+#EXTINF:-1 tvg-chno="545" tvg-id="StingrayGreatestHolidayHits.us@SD" tvg-country="US" group-title="Música",Stingray Greatest Holiday Hits
+https://d39g1vxj2ef6in.cloudfront.net/v1/manifest/3fec3e5cac39a52b2132f9c66c83dae043dc17d4/prod-rakuten-stitched/54947915-6504-4548-aaef-eabd451f8607/1.m3u8
+#EXTINF:-1 tvg-chno="546" tvg-id="StrykTV.us" tvg-logo="https://stryktv.com/wp-content/uploads/2021/08/StrykTV-MTS.png" tvg-country="US" group-title="Música",Stryk TV
+https://FFFFFFF110156200.tvustream.com/ryfy.m3u8
+#EXTINF:-1 tvg-chno="547" tvg-id="TheCountryNetwork.us@SD" tvg-country="US" group-title="Música",The Country Network
+https://amg00600-amg00600c1-thecountrynetwork-us-5497.playouts.now.amagi.tv/playlist.m3u8
+#EXTINF:-1 tvg-chno="548" tvg-country="US" group-title="Música",Toonami Aftermath Radio
+http://api.toonamiaftermath.com:3000/radio/playlist.m3u8
+#EXTINF:-1 tvg-chno="549" tvg-id="TVSMusicNetwork.us@SD" tvg-country="US" group-title="Música",TVS Music Network
+https://rpn.bozztv.com/gusa/gusa-tvsmusic/index.m3u8
+#EXTINF:-1 tvg-chno="550" tvg-id="VallenatoInternacional.us@SD" tvg-country="US" group-title="Música",Vallenato Internacional [Not 24/7]
+https://59a564764e2b6.streamlock.net/vallenato/vallenatom/playlist.m3u8
+#EXTINF:-1 tvg-chno="551" tvg-id="VevoPop.us@SD" tvg-country="US" group-title="Música",Vevo Pop
+https://amg00056-amg00056c6-rakuten-uk-3235.playouts.now.amagi.tv/playlist.m3u8
+#EXTINF:-1 tvg-chno="552" tvg-id="VH010.us@HD" tvg-country="US" group-title="Música",VH010
+https://hls.botflix.tv/vh010/index.m3u8
+#EXTINF:-1 tvg-chno="553" tvg-id="VH1.us@East" tvg-country="US" group-title="Música",VH1
+http://23.237.104.106:8080/USA_VH1/index.m3u8
+#EXTINF:-1 tvg-chno="554" tvg-id="VideoMixTV.us@SD" tvg-country="US" group-title="Música",Video Mix TV
+https://2-fss-2.streamhoster.com/pl_118/206436-3189488-1/playlist.m3u8
+#EXTINF:-1 tvg-chno="555" tvg-id="WOXTV.us@SD" tvg-country="US" group-title="Música",WOX TV
+https://www.woxtv.net/senal/woxtv.m3u8
+#EXTINF:-1 tvg-chno="556" tvg-id="WVCULP.us@SD" tvg-country="US" group-title="Música",WVCU-LP Concord University Radio The Cure 97.7
+https://video1.getstreamhosting.com:1936/8152/8152/playlist.m3u8
+#EXTINF:-1 tvg-chno="557" tvg-id="3ABNLatino.us@SD" tvg-country="US" group-title="Religioso",3ABN Latino
+http://138.59.177.78:9999/play/a0a3/index.m3u8
+#EXTINF:-1 tvg-chno="558" tvg-id="ABHPTV.us@HD" tvg-country="US" group-title="Religioso",ABHP TV
+https://vietprocast.app/hls/abhp/index.m3u8
+#EXTINF:-1 tvg-chno="559" tvg-id="ABNAfghanistan.us@SD" tvg-country="US" group-title="Religioso",ABN Afghanistan
+https://mediaserver.abnvideos.com/streams/abnafghanistan.m3u8
+#EXTINF:-1 tvg-chno="560" tvg-id="ABNAfrica.us@SD" tvg-country="US" group-title="Religioso",ABN Africa
+https://mediaserver.abnvideos.com/streams/abnafrica.m3u8
+#EXTINF:-1 tvg-chno="561" tvg-id="ABNChina.us@SD" tvg-country="US" group-title="Religioso",ABN China
+https://mediaserver.abnvideos.com/streams/abnchina.m3u8
+#EXTINF:-1 tvg-chno="562" tvg-id="ABNTVIndia.us@SD" tvg-country="US" group-title="Religioso",ABN TV India
+https://mediaserver.abnvideos.com/streams/abntvindia.m3u8
+#EXTINF:-1 tvg-chno="563" tvg-id="ABNUrdu.us@SD" tvg-country="US" group-title="Religioso",ABN Urdu
+https://mediaserver.abnvideos.com/streams/abnurdu.m3u8
+#EXTINF:-1 tvg-chno="564" tvg-id="AlHorreyaTV.us@SD" tvg-country="US" group-title="Religioso",Al Horreya TV
+http://media.smc-host.com:1935/alhorreya.tv/mp4:alhorreya3/playlist.m3u8
+#EXTINF:-1 tvg-chno="565" tvg-id="AlFadyTV.us@SD" tvg-country="US" group-title="Religioso",Al-Fady TV [Not 24/7]
+https://5d658d7e9f562.streamlock.net/alfadytv.tv/alfadytv.smil/playlist.m3u8
+#EXTINF:-1 tvg-chno="566" tvg-id="AlMahdiTV.us@SD" tvg-country="US" group-title="Religioso",Al-MahdiTV
+https://iptv.almahditv.com/almahditv/playlist.m3u8
+#EXTINF:-1 tvg-chno="567" tvg-id="AlientoVision.us@SD" tvg-country="US" group-title="Religioso",Aliento Vision [Not 24/7]
+https://627bb251f23c7.streamlock.net:444/Alientoenvivo/Alientoenvivo/playlist.m3u8
+#EXTINF:-1 tvg-chno="568" tvg-id="AlkarmaTVAustralia.us@SD" tvg-country="US" group-title="Religioso",Alkarma TV Australia
+https://5a8308add0b31.streamlock.net/alkarmatv.com/alkarmaau.smil/playlist.m3u8
+#EXTINF:-1 tvg-chno="569" tvg-id="AlkarmaTVFamily.us@SD" tvg-country="US" group-title="Religioso",Alkarma TV Family [Not 24/7]
+https://58cc65c534c67.streamlock.net/alkarmatv.com/alkarmaNA2.smil/playlist.m3u8
+#EXTINF:-1 tvg-chno="570" tvg-id="AlkarmaTVMiddleEast.us@SD" tvg-country="US" group-title="Religioso",Alkarma TV Middle East [Not 24/7]
+https://58cc65c534c67.streamlock.net/alkarmatv.com/alkarmame1.smil/playlist.m3u8
+#EXTINF:-1 tvg-chno="571" tvg-id="AlkarmaTVNorthAmericaCanada.us@SD" tvg-country="US" group-title="Religioso",Alkarma TV North America & Canada [Not 24/7]
+https://5aafcc5de91f1.streamlock.net/alkarmatv.com/alkarmana1.smil/playlist.m3u8
+#EXTINF:-1 tvg-chno="572" tvg-id="AlkarmaTVPraise.us@SD" tvg-country="US" group-title="Religioso",Alkarma TV Praise [Not 24/7]
+https://58cc65c534c67.streamlock.net/alkarmatv.com/alkarmapa.smil/playlist.m3u8
+#EXTINF:-1 tvg-chno="573" tvg-id="AlkarmaTVTalmazaDiscipleship.us@SD" tvg-country="US" group-title="Religioso",Alkarma TV Talmaza (Discipleship) [Not 24/7]
+https://58cc65c534c67.streamlock.net/alkarmatv.com/alkarmame2.smil/playlist.m3u8
+#EXTINF:-1 tvg-chno="574" tvg-id="AlkarmaTVYouthEnglish.us@SD" tvg-country="US" group-title="Religioso",Alkarma TV Youth & English [Not 24/7]
+https://5aafcc5de91f1.streamlock.net/alkarmatv.com/alkarmaus.smil/playlist.m3u8
+#EXTINF:-1 tvg-chno="575" tvg-id="AlmagdTVMiddleEast.us@SD" tvg-country="US" group-title="Religioso",Almagd TV Middle East [Not 24/7]
+https://597f64b67707a.streamlock.net/almagd.tv/almagd.smil/playlist.m3u8
+#EXTINF:-1 tvg-chno="576" tvg-id="AlmagdTVNorthAmerica.us@SD" tvg-country="US" group-title="Religioso",Almagd TV North America
+https://5aafcc5de91f1.streamlock.net/almagd.tv/almagd.smil/playlist.m3u8
+#EXTINF:-1 tvg-chno="577" tvg-id="AmazingFactsTV.us@SD" tvg-country="US" group-title="Religioso",Amazing Facts TV
+https://hlspackager.akamaized.net/live/DB/AMAZING_FACTS/HLS/AMAZING_FACTS.m3u8
+#EXTINF:-1 tvg-chno="578" tvg-id="BetterLifeTV.us@SD" tvg-country="US" group-title="Religioso",Better Life TV
+https://tgn.bozztv.com/betterlife/betterlife/betterlife/index.m3u8
+#EXTINF:-1 tvg-chno="579" tvg-id="BXInspire.us@SD" tvg-country="US" group-title="Religioso" tvg-categories="Religioso;Geral",BX Inspire
+https://reflect-stream-bronxnet.cablecast.tv/live-18/live/stream-7/live.m3u8
+#EXTINF:-1 tvg-chno="580" tvg-id="CanaldelaFe.us@SD" tvg-country="US" group-title="Religioso",Canal de la Fe
+https://cdn-cloudfront.us-east-1.prod.ingest.aws-infra.dacast.com/live/dad6a736-9efb-40ce-89b6-81d1d54f92bd/master.m3u8
+#EXTINF:-1 tvg-chno="581" tvg-id="CatholicTV.us@SD" tvg-country="US" group-title="Religioso",Catholic TV
+https://catholictvhd-lh.akamaized.net/hls/live/2043390/CTVLiveHD/master.m3u8
+#EXTINF:-1 tvg-chno="582" tvg-id="CBNEspanol.us@SD" tvg-country="US" group-title="Religioso",CBN Espanol
+https://fastly.live.brightcove.com/6383462549112/us-east-1/734546207001/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJob3N0IjoiczFpM3ZpLmVncmVzcy50N2M3emwiLCJhY2NvdW50X2lkIjoiNzM0NTQ2MjA3MDAxIiwiZWhuIjoiZmFzdGx5LmxpdmUuYnJpZ2h0Y292ZS5jb20iLCJpc3MiOiJibGl2ZS1wbGF5YmFjay1zb3VyY2UtYXBpIiwic3ViIjoicGF0aG1hcHRva2VuIiwiYXVkIjpbIjczNDU0NjIwNzAwMSJdLCJqdGkiOiI2MzgzNDYyNTQ5MTEyIn0.g04lznsvgqgIXQt2ZH0H_tWtIeTsMgGjVORsjOJ0T6U/playlist-hls.m3u8
+#EXTINF:-1 tvg-chno="583" tvg-id="CBNFamily.us@SD" tvg-country="US" group-title="Religioso",CBN Family
+https://fastly.live.brightcove.com/6380399588112/us-east-1/734546207001/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJob3N0IjoiczFpM3ZpLmVncmVzcy50N2M3emwiLCJhY2NvdW50X2lkIjoiNzM0NTQ2MjA3MDAxIiwiZWhuIjoiZmFzdGx5LmxpdmUuYnJpZ2h0Y292ZS5jb20iLCJpc3MiOiJibGl2ZS1wbGF5YmFjay1zb3VyY2UtYXBpIiwic3ViIjoicGF0aG1hcHRva2VuIiwiYXVkIjpbIjczNDU0NjIwNzAwMSJdLCJqdGkiOiI2MzgwMzk5NTg4MTEyIn0.LYfIeObmX4AEStY_xCnPZwMJHXgOAPFMTKfztq-9F8U/playlist-hls.m3u8
+#EXTINF:-1 tvg-chno="584" tvg-id="CBNNews.us@SD" tvg-country="US" group-title="Religioso",CBN News Channel
+https://fastly.live.brightcove.com/6380396819112/us-east-1/734546207001/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJob3N0IjoiczFpM3ZpLmVncmVzcy50N2M3emwiLCJhY2NvdW50X2lkIjoiNzM0NTQ2MjA3MDAxIiwiZWhuIjoiZmFzdGx5LmxpdmUuYnJpZ2h0Y292ZS5jb20iLCJpc3MiOiJibGl2ZS1wbGF5YmFjay1zb3VyY2UtYXBpIiwic3ViIjoicGF0aG1hcHRva2VuIiwiYXVkIjpbIjczNDU0NjIwNzAwMSJdLCJqdGkiOiI2MzgwMzk2ODE5MTEyIn0.GDYp4IWtzwPkupEWeeOavnioVknO-Ev3UGlHvM1rE6I/playlist-hls.m3u8
+#EXTINF:-1 tvg-chno="585" tvg-id="CatholicFaithNetwork.us@SD" tvg-country="US" group-title="Religioso",CFN Catholic Faith Network
+https://uni8rtmp.tulix.tv/cfntv/cfntv/playlist.m3u8
+#EXTINF:-1 tvg-chno="586" tvg-id="CornerstoneTV.us@SD" tvg-country="US" group-title="Religioso",Cornerstone TV
+https://2-fss-1.themediacdn.com/pl_122/206280-3059514-1/playlist.m3u8
+#EXTINF:-1 tvg-chno="587" tvg-id="CSatTV.us@SD" tvg-country="US" group-title="Religioso",CSat TV [Not 24/7]
+http://media.smc-host.com:1935/csat.tv/smil:csat.smil/playlist.m3u8
+#EXTINF:-1 tvg-chno="588" tvg-id="CTN.us@SD" tvg-country="US" group-title="Religioso",CTN
+https://d3k5y954fiztgy.cloudfront.net/FREECAST/CTN-2b0dd347-f7b0-e7ed-9096-68966d29db50/index.m3u8
+#EXTINF:-1 tvg-chno="589" tvg-id="DaystarTV.us@SD" tvg-country="US" group-title="Religioso",Daystar TV
+http://170.254.17.2/DAYSTAR/index.m3u8
+#EXTINF:-1 tvg-chno="590" tvg-id="DaystarTVEspanol.us@SD" tvg-country="US" group-title="Religioso",Daystar TV Espanol
+http://167.249.23.102:8000/play/a0ev/index.m3u8
+#EXTINF:-1 tvg-chno="591" tvg-id="DrGeneScott.us@SD" tvg-country="US" group-title="Religioso",Dr. Gene Scott
+https://wescottcc.piksel.tech/hls/live/2041478/adp/playlist.m3u8
+#EXTINF:-1 tvg-chno="592" tvg-id="ElbesharaGTV.us@SD" tvg-country="US" group-title="Religioso",Elbeshara GTV [Not 24/7]
+http://media3.smc-host.com:1935/elbesharagtv.com/gtv.smil/playlist.m3u8
+#EXTINF:-1 tvg-chno="593" tvg-id="ESNETV.us@SD" tvg-country="US" group-title="Religioso",ESNE TV
+http://168.196.127.137:6001/play/a071/index.m3u8
+#EXTINF:-1 tvg-chno="594" tvg-id="EWTN.us@AfricaAsia" tvg-country="US" group-title="Religioso",EWTN Africa-Asia
+https://mumt05.tangotv.in/87NeALx2EWTN/index.m3u8
+#EXTINF:-1 tvg-chno="595" tvg-id="FaithTV.us@SD" tvg-country="US" group-title="Religioso",Faith TV
+https://faithnow-hls.secdn.net/faithnow-holland-channel/play/FaithTV.smil/playlist.m3u8
+#EXTINF:-1 tvg-chno="596" tvg-id="GlobalBuddhistNetwork.us@SD" tvg-country="US" group-title="Religioso",GBN Global Buddhist Network
+https://github.com/BellezaEmporium/IPTV_Exception/raw/master/channels/us/gbnus.m3u8
+#EXTINF:-1 tvg-chno="597" tvg-id="GenesisScienceNetwork.us@SD" tvg-country="US" group-title="Religioso",Genesis Science Network
+https://2-fss-1.streamhoster.com/pl_122/amlst:206018-2645902/playlist.m3u8
+#EXTINF:-1 tvg-chno="598" tvg-id="GCNAmerica.us@SD" tvg-country="US" group-title="Religioso",Global Christian Network America (GCN)
+http://liveen24-manminglobal3.ktcdn.co.kr/liveen24/gcnus_1300k.stream/playlist.m3u8
+#EXTINF:-1 tvg-chno="599" tvg-id="GoodLife45.us@SD" tvg-country="US" group-title="Religioso",GoodLife 45 [Not 24/7]
+https://2-fss-2.streamhoster.com/pl_118/201450-1248872-1/playlist.m3u8
+#EXTINF:-1 tvg-chno="600" tvg-id="GospelTruthTV.us@SD" tvg-country="US" group-title="Religioso",Gospel Truth TV
+https://na.linear.zype.com/bf94f9f4-383c-40e0-9d49-279a4f33ab8d/f29b8836-d990-4c8d-b421-192a8f43edc4-zype/manifest.m3u8
+#EXTINF:-1 tvg-chno="601" tvg-id="GreaterLoveTV.us@SD" tvg-country="US" group-title="Religioso",Greater Love TV
+https://rpn.bozztv.com/dvrfl04/itv04019/index.m3u8
+#EXTINF:-1 tvg-chno="602" tvg-id="HopeChannelInterAmerica.us@SD" tvg-country="US" group-title="Religioso",Hope Channel Inter-America
+https://jstre.am/live/jsl:EC0Mq0i6HJU.m3u8
+#EXTINF:-1 tvg-chno="603" tvg-id="HopeChannelInterAmericaEnglish.us@SD" tvg-country="US" group-title="Religioso",Hope Channel Inter-America English
+https://jstre.am/live/jsl:UP9KAdlVrm8.m3u8
+#EXTINF:-1 tvg-chno="604" tvg-id="HopeChannelInternational.us@SD" tvg-country="US" group-title="Religioso",Hope Channel International
+https://jstre.am/live/jsl:cZXINbwrFj6.m3u8
+#EXTINF:-1 tvg-chno="605" tvg-id="HopeChannelNorthAmerica.us@SD" tvg-country="US" group-title="Religioso",Hope Channel North America
+https://jstre.am/live/jsl:0sUSK6VA7GT.m3u8
+#EXTINF:-1 tvg-chno="606" tvg-id="ItIsWrittenTV.us@SD" tvg-country="US" group-title="Religioso",It Is Written TV
+https://itiswrittentv.akamaized.net/xR8gyATuHMVx69u9G79DXnpNRL/playlist.m3u8
+#EXTINF:-1 tvg-chno="607" tvg-id="ItsSupernaturalNetwork.us@SD" tvg-country="US" group-title="Religioso",It's Supernatural! Network
+https://content.uplynk.com/channel/b880a791bf95426d917a509e0c44796a.m3u8
+#EXTINF:-1 tvg-chno="608" tvg-id="JBS.us@SD" tvg-country="US" group-title="Religioso",JBS
+https://rpn3.bozztv.com/jbstv-srt/srt-push/jbstv/playlist.m3u8
+#EXTINF:-1 tvg-chno="609" tvg-id="JewishLifeTelevision.us@SD" tvg-country="US" group-title="Religioso" tvg-categories="Cultura;Religioso",Jewish Life Television
+https://jlt-jltv-strimm.otteravision.com/jlt/jltv/jltv.m3u8
+#EXTINF:-1 tvg-chno="610" tvg-id="LifevisionTV.us@SD" tvg-country="US" group-title="Religioso",LifevisionTV [Not 24/7]
+https://tgn.bozztv.com/lifevision/lifevision/index.m3u8
+#EXTINF:-1 tvg-chno="611" tvg-id="LLBNHisLight.us@SD" tvg-country="US" group-title="Religioso",Lighting Lives Blessing Nations His Light (LLBN)
+https://brightstar-hislight-pull-secure.akamaized.net/brightstarhislight/stream.m3u8
+#EXTINF:-1 tvg-chno="612" tvg-id="LLBNHisWord.us@SD" tvg-country="US" group-title="Religioso",Lighting Lives Blessing Nations His Word (LLBN)
+https://brightstar-hisword-pull-secure.akamaized.net/brightstarhisword/stream.m3u8
+#EXTINF:-1 tvg-chno="613" tvg-id="LLBNTVArabic.us@SD" tvg-country="US" group-title="Religioso",Lighting Lives Blessing Nations TV Arabic (LLBN)
+https://brightstar-arabic-pull-secure.akamaized.net/brightstararabic/stream.m3u8
+#EXTINF:-1 tvg-chno="614" tvg-id="LLBNTVChinese.us@SD" tvg-country="US" group-title="Religioso",Lighting Lives Blessing Nations TV Chinese (LLBN)
+https://brightstar-chinese-pull-secure.akamaized.net/brightstarchinese/stream.m3u8
+#EXTINF:-1 tvg-chno="615" tvg-id="LLBNTVKorean.us@SD" tvg-country="US" group-title="Religioso",Lighting Lives Blessing Nations TV Korean (LLBN)
+https://brightstar-korean-pull-secure.akamaized.net/brightstarkorean/stream.m3u8
+#EXTINF:-1 tvg-chno="616" tvg-id="LLBNTVLatino.us@SD" tvg-country="US" group-title="Religioso",Lighting Lives Blessing Nations TV Latino (LLBN)
+https://brightstar-latino-pull-secure.akamaized.net/brightstarlatino/stream.m3u8
+#EXTINF:-1 tvg-chno="617" tvg-id="LLBNTVRomanian.us@SD" tvg-country="US" group-title="Religioso",Lighting Lives Blessing Nations TV Romanian (LLBN)
+https://brightstar-romanian-pull-secure.akamaized.net/brightstarromanian/stream.m3u8
+#EXTINF:-1 tvg-chno="618" tvg-id="LLBNTVSouthAsia.us@SD" tvg-country="US" group-title="Religioso",Lighting Lives Blessing Nations TV South Asia (LLBN)
+https://brightstar-southasia-pull-secure.akamaized.net/brightstarsouthasia/stream.m3u8
+#EXTINF:-1 tvg-chno="619" tvg-id="LivingFaithTV.us@SD" tvg-country="US" group-title="Religioso",Living Faith TV
+https://cdn-unified-hls.streamspot.com/ingest1/0b5c0f18e9/playlist.m3u8?origin=1
+#EXTINF:-1 tvg-chno="620" tvg-id="LogosTV.us@SD" tvg-country="US" group-title="Religioso",Logos TV [Not 24/7]
+https://5a8308add0b31.streamlock.net/logoschannel.com/logostv.smil/playlist.m3u8
+#EXTINF:-1 tvg-chno="621" tvg-id="LogosTVEnglish.us@SD" tvg-country="US" group-title="Religioso",Logos TV English [Not 24/7]
+https://5aafcc5de91f1.streamlock.net/logoschannel.com/logoseng/playlist.m3u8
+#EXTINF:-1 tvg-chno="622" tvg-id="MajestadTV.us@SD" tvg-country="US" group-title="Religioso",Majestad Televisión [Not 24/7]
+https://livetv.305streamhd.com:3667/live/majestadtvlive.m3u8
+#EXTINF:-1 tvg-chno="623" tvg-id="MariaVisionUSA.us@SD" tvg-country="US" group-title="Religioso",Maria Vision USA
+https://1601580044.rsc.cdn77.org/live/_jcn_/amls:PALMIAMI/playlist.m3u8
+#EXTINF:-1 tvg-chno="624" tvg-id="MinisterioLaVozDeUnRemanenteTV.us@SD" tvg-country="US" group-title="Religioso",Ministerio La Voz De Un Remanente TV
+https://vs20.live.opencaster.com/remanente_5925b089/index.m3u8
+#EXTINF:-1 tvg-chno="625" tvg-id="MissionTV.us@SD" tvg-country="US" group-title="Religioso",Mission TV [Not 24/7]
+https://6096a9cf11ae5.streamlock.net:1943/live/missiontv/playlist.m3u8
+#EXTINF:-1 tvg-chno="626" tvg-id="MohabatTV.us@SD" tvg-country="US" group-title="Religioso",Mohabat TV
+http://media.mohabat.tv:1935/live_transcoder/ngrp:mohabat.stream_all/playlist.m3u8
+#EXTINF:-1 tvg-chno="627" tvg-id="MuslimNetworkTV.us@SD" tvg-country="US" group-title="Religioso",Muslim Network TV
+https://afghantv.app/hls2/muslimnetwork/index.m3u8
+#EXTINF:-1 tvg-chno="628" tvg-id="NRBTV.us@SD" tvg-country="US" group-title="Religioso",NRB TV
+https://uni6rtmp.tulix.tv/nrbnetwork/myStream.sdp/playlist.m3u8
+#EXTINF:-1 tvg-chno="629" tvg-id="OCNTV.us@SD" tvg-country="US" group-title="Religioso",OCN TV
+https://5d12bc59c4748.streamlock.net/redirect/ocnbroadcasting.com/ocnbroadcasting2?type=m3u8
+#EXTINF:-1 tvg-chno="630" tvg-id="PayameArameshTV.us@SD" tvg-country="US" group-title="Religioso",Payame Aramesh TV
+https://hls.keshishhamid.live/hls/stream.m3u8
+#EXTINF:-1 tvg-chno="631" tvg-id="PottaDivineTVUSA.us@SD" tvg-country="US" group-title="Religioso",Potta-Divine TV USA
+https://playout7multirtmp.tulix.tv/live21/Stream1/playlist.m3u8
+#EXTINF:-1 tvg-chno="632" tvg-id="PTLTVNetwork.us@SD" tvg-country="US" group-title="Religioso",PTL Television Network
+https://storage.sardius.media/archives/-KyMV-J0vDqnClcSXs8p/events/site_1a4721d3BA/playlist.m3u8
+#EXTINF:-1 tvg-chno="633" tvg-id="RadiantTV.us@SD" tvg-country="US" group-title="Religioso",RadiantTV
+https://rpn.bozztv.com/radiant/radiant/radiant/index.m3u8
+#EXTINF:-1 tvg-chno="634" tvg-id="RadioTelePuissance.us@SD" tvg-country="US" group-title="Religioso",Radio Tele Puissance
+https://video1.getstreamhosting.com:1936/8560/8560/playlist.m3u8
+#EXTINF:-1 tvg-chno="635" tvg-id="RadioTeleSentinel.us@SD" tvg-country="US" group-title="Religioso",Radio Tele Sentinel
+https://59d39900ebfb8.streamlock.net/radiotelesentinel/radiotelesentinel/playlist.m3u8
+#EXTINF:-1 tvg-chno="636" tvg-id="RadioMensajeTV.us@SD" tvg-country="US" group-title="Religioso",RadioMensaje TV
+https://eu1.servers10.com:8081/8230/index.m3u8
+#EXTINF:-1 tvg-chno="637" tvg-id="RaheNejatTV.us@SD" tvg-country="US" group-title="Religioso",Rahe Nejat TV
+https://hls.rahenejat.live/hls/stream.m3u8
+#EXTINF:-1 tvg-chno="638" tvg-id="RealLifeNetwork.us@HD" tvg-country="US" group-title="Religioso",Real Life Network
+https://300abc84139140e9b7942f8bfa6edc1a.mediatailor.us-west-2.amazonaws.com/v1/master/ba62fe743df0fe93366eba3a257d792884136c7f/LINEAR-1170-REALLIFENETWORK-FREECAST/mt/freecast/1170/hls/master/playlist.m3u8
+#EXTINF:-1 tvg-chno="639" tvg-id="RTHTV2Gospel.us@SD" tvg-country="US" group-title="Religioso",RTH-TV2 Gospel
+https://2-fss-2.streamhoster.com/pl_120/amlst:206708-4202592/playlist.m3u8
+#EXTINF:-1 tvg-chno="640" tvg-id="RTNChicago.us@SD" tvg-country="US" group-title="Religioso",RTN Chicago
+https://651c69fa2ff4e.streamlock.net/3707/live1/chunklist.m3u8
+#EXTINF:-1 tvg-chno="641" tvg-id="SBNTV.us@SD" tvg-country="US" group-title="Religioso",SBN TV
+https://watch.sardius.media/channels/Ea867F3e1F56B06/site_c5402f016A/live.m3u8
+#EXTINF:-1 tvg-chno="642" tvg-id="SBNTVGlobal.us@SD" tvg-country="US" group-title="Religioso",SBN TV Global
+https://watch.sardius.media/channels/Ea867F3e1F56B06/site_8D363D13Eb/live.m3u8
+#EXTINF:-1 tvg-chno="643" tvg-id="SBNTVInternational.us@SD" tvg-country="US" group-title="Religioso",SBN TV International
+https://watch.sardius.media/channels/Ea867F3e1F56B06/site_09a4778E89/live.m3u8
+#EXTINF:-1 tvg-chno="644" tvg-id="ShalomAmerica.us@SD" tvg-country="US" group-title="Religioso",Shalom TV [Not 24/7]
+https://livestreamcdn.net:444/ShalomTV/ShalomTV/playlist.m3u8
+#EXTINF:-1 tvg-chno="645" tvg-id="ShalomWorld.us@NorthAmerica" tvg-country="US" group-title="Religioso",Shalom World
+https://broadcaster-1.cclouds.in/srt-2/channel2_abr/playlist.m3u8
+#EXTINF:-1 tvg-chno="646" tvg-id="ShalomWorldPrayer.us@SD" tvg-country="US" group-title="Religioso",Shalom World Prayer
+https://broadcaster-1.cclouds.in/srt-4/channel4_abr/playlist.m3u8
+#EXTINF:-1 tvg-chno="647" tvg-id="SUMtvEnglish.us@SD" tvg-country="US" group-title="Religioso",SUMtv English
+https://bozztv.com/uni10rtmp/ssstv1-cdn/smil:ssstv1web.smil/playlist.m3u8
+#EXTINF:-1 tvg-chno="648" tvg-id="SUMtvLatino.us@SD" tvg-country="US" group-title="Religioso",SUMtv Latino
+https://bozztv.com/uni10rtmp/ssstv2-cdn/smil:ssstv2web.smil/playlist.m3u8
+#EXTINF:-1 tvg-chno="649" tvg-id="TBN.us@East" tvg-country="US" group-title="Religioso",TBN
+https://livecdn.use1-0004.jwplive.com/live/sites/Yal8cmyO/media/fCGf6ROk/live.isml/.m3u8
+#EXTINF:-1 tvg-chno="650" tvg-id="TBNInspire.us@SD" tvg-country="US" group-title="Religioso",TBN Inspire
+https://livecdn.use1-0004.jwplive.com/live/sites/Yal8cmyO/media/yfFI83Xz/live.isml/.m3u8
+#EXTINF:-1 tvg-chno="651" tvg-id="TeveVidaNetwork.us@SD" tvg-country="US" group-title="Religioso",Teve Vida Network [Not 24/7]
+https://5bf8041cb3fed.streamlock.net/Tevevida/Tevevida/.m3u8
+#EXTINF:-1 tvg-chno="652" tvg-id="TheNowNetwork.us@SD" tvg-country="US" group-title="Religioso",The Now Network [Not 24/7]
+https://mediaprod1.nowcast.cc:5443/LiveApp/streams/anZPy7eaVWLyDMZB1697488814699.m3u8
+#EXTINF:-1 tvg-chno="653" tvg-id="ThePointTelevsionNetwork.us@SD" tvg-country="US" group-title="Religioso",The Point Televsion Network
+https://tgn.bozztv.com/watc57/watc57-2/watc57-2/index.m3u8
+#EXTINF:-1 tvg-chno="654" tvg-id="TheWordNetwork.us@SD" tvg-country="US" group-title="Religioso",The Word Network
+https://clouditize.piksel.tech/hls/live/2043070/ClouditizeStream1/playlist.m3u8
+#EXTINF:-1 tvg-chno="655" tvg-id="theDoveTV.us@SD" tvg-country="US" group-title="Religioso",theDove TV
+https://thedovetv.bozztv.com/thedovetv/thedovetv/index.m3u8
+#EXTINF:-1 tvg-chno="656" tvg-id="TLNMediaChicago.us@SD" tvg-country="US" group-title="Religioso",TLN Media Chicago
+https://fuel-streaming-prod01.fuelmedia.io/v1/sem/cb165faa-41c9-42ad-83ee-ad5ca9fb927c.m3u8
+#EXTINF:-1 tvg-chno="657" tvg-id="TLNMediaSanFrancisco.us@SD" tvg-country="US" group-title="Religioso",TLN Media San Francisco
+https://fuel-streaming-prod01.fuelmedia.io/v1/sem/b29d27bb-88af-42d1-937a-5bdf76b71c17.m3u8
+#EXTINF:-1 tvg-chno="658" tvg-id="VelayatTVNetwork.us@SD" tvg-country="US" group-title="Religioso",Velayat TV
+https://nl.livekadeh.com/hls2/velayattv.m3u8
+#EXTINF:-1 tvg-chno="659" tvg-id="VidaMejorTV.us@SD" tvg-country="US" group-title="Religioso",Vida Mejor TV
+https://tgn.bozztv.com/betterlife/bettervida/bettervida/index.m3u8
+#EXTINF:-1 tvg-chno="660" tvg-id="W14DKD141.us@HD" tvg-country="US" group-title="Religioso",W14DK-D 14.1 TV Delmarva
+https://2-fss-2.streamhoster.com/pl_118/amlst:204972-1949480/playlist.m3u8
+#EXTINF:-1 tvg-chno="661" tvg-id="WLMB.us@SD" tvg-country="US" group-title="Religioso",WLMB
+https://rpn.bozztv.com/wlmb/wlmb/wlmb/index.m3u8
+#EXTINF:-1 tvg-chno="662" tvg-id="FilmRiseClassicTV.us@SD" tvg-country="US" group-title="Clássicos",FilmRise Classic TV
+https://d2tv4k5moji5m7.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-lu4pzh9l4b57p/master.m3u8
+#EXTINF:-1 tvg-chno="663" tvg-id="RetroTV.us@East" tvg-country="US" group-title="Clássicos",Retro TV [Geo-blocked]
+https://freecast-lukentvlive.vgcdn.net/out/v1/665e9f91614b43b0a0654e9317f1d9f3/index.m3u8
+#EXTINF:-1 tvg-chno="664" tvg-id="TimelessTV.us@SD" tvg-country="US" group-title="Clássicos" tvg-categories="Clássicos;Compras",Timeless TV
+https://timelesstv1.b-cdn.net/hls/TimelessTV.m3u8
+#EXTINF:-1 tvg-chno="665" tvg-id="TVSCipherNetwork.us@SD" tvg-country="US" group-title="Clássicos",TVS Cipher Network
+https://rpn.bozztv.com/gusa/gusa-tvsmystery/index.m3u8
+#EXTINF:-1 tvg-chno="666" tvg-id="TVSClassicMovies.us@SD" tvg-country="US" group-title="Clássicos",TVS Classic Movies
+https://rpn.bozztv.com/gusa/gusa-tvsclassicmovies/index.m3u8
+#EXTINF:-1 tvg-chno="667" tvg-id="TVSHollywoodHistory.us@SD" tvg-country="US" group-title="Clássicos",TVS Hollywood History
+https://rpn.bozztv.com/gusa/gusa-tvshollywoohistory/index.m3u8
+#EXTINF:-1 tvg-chno="668" tvg-id="TVSMainstreet.us@SD" tvg-country="US" group-title="Clássicos",TVS Mainstreet [Not 24/7]
+https://rpn.bozztv.com/gusa/gusa-tvsmainst/index.m3u8
+#EXTINF:-1 tvg-chno="669" tvg-id="TVSNostalgia.us@SD" tvg-country="US" group-title="Clássicos",TVS Nostalgia
+https://rpn.bozztv.com/gusa/gusa-nostalgia/index.m3u8
+#EXTINF:-1 tvg-chno="670" tvg-id="TVSNostalgiaMovies.us@SD" tvg-country="US" group-title="Clássicos",TVS Nostalgia Movies
+https://rpn.bozztv.com/gusa/gusa-tvsNostalgiaMovies/index.m3u8
+#EXTINF:-1 tvg-chno="671" tvg-id="TVSPetParadeNetwork.us@SD" tvg-country="US" group-title="Clássicos",TVS Pet Parade Network
+https://rpn.bozztv.com/gusa/gusa-petparadenetwork/index.m3u8
+#EXTINF:-1 tvg-chno="672" tvg-id="TVSQuizShowNetwork.us@SD" tvg-country="US" group-title="Clássicos",TVS Quiz Show Network
+https://rpn.bozztv.com/gusa/gusa-tvsgameshow/index.m3u8
+#EXTINF:-1 tvg-chno="673" tvg-id="TVSTalkNetwork.us@SD" tvg-country="US" group-title="Clássicos",TVS Talk Network
+https://rpn.bozztv.com/gusa/gusa-TVStalk/index.m3u8
+#EXTINF:-1 tvg-chno="674" tvg-id="TVSTallyHo.us@SD" tvg-country="US" group-title="Clássicos",TVS Tally Ho
+https://rpn.bozztv.com/gusa/gusa-tvstallyho/index.m3u8
+#EXTINF:-1 tvg-chno="675" tvg-id="TVSTavern.us@SD" tvg-country="US" group-title="Clássicos",TVS Tavern
+https://rpn.bozztv.com/gusa/gusa-tavern/index.m3u8
+#EXTINF:-1 tvg-chno="676" tvg-id="TVSWesternMovie.us@SD" tvg-country="US" group-title="Clássicos",TVS Western Movie
+https://rpn.bozztv.com/gusa/gusa-tvswesternmovies/index.m3u8
+#EXTINF:-1 tvg-chno="677" tvg-id="Westerns4U.us@SD" tvg-country="US" group-title="Clássicos",Westerns 4U
+http://181.224.255.210:8001/play/a0rq/index.m3u8
+#EXTINF:-1 tvg-chno="678" tvg-id="AdultSwimDreamCorpLLC.us@SD" tvg-country="US" group-title="Comédia",Adult Swim Dream Corp LLC [Geo-blocked]
+https://adultswim-vodlive.cdn.turner.com/live/DREAM-CORP-LLC/stream.m3u8
+#EXTINF:-1 tvg-chno="679" tvg-id="CameraSmileTV.us@SD" tvg-country="US" group-title="Comédia",Camera Smile
+https://rpn.bozztv.com/gusa/gusa-camerasmile/index.m3u8
+#EXTINF:-1 tvg-chno="680" tvg-id="ComedyCentral.us@East" tvg-country="US" group-title="Comédia",Comedy Central
+http://23.237.104.27:8080/USA_COMEDY_CENTRAL/index.m3u8
+#EXTINF:-1 tvg-chno="681" tvg-id="ComedyCentralLatinAmerica.us@Panregional" tvg-country="US" group-title="Comédia",Comedy Central Latin America
+http://190.93.224.42/COMEDY-CENTRAL/index.m3u8
+#EXTINF:-1 tvg-chno="682" tvg-id="Gagsnetwork.us@SD" tvg-country="US" group-title="Comédia",Gagsnetwork
+http://s7.merlive.am/gagsnetwork/index.m3u8
+#EXTINF:-1 tvg-chno="683" tvg-id="HBOPopLatinAmerica.us@SD" tvg-country="US" group-title="Comédia",HBO Pop Latin America [Geo-blocked]
+http://15.204.246.24:8080/HBOPOPHD/index.m3u8
+#EXTINF:-1 tvg-chno="684" tvg-id="JustforLaughsGags.us@SD" tvg-country="US" group-title="Comédia",Just for Laughs Gags
+https://streams2.sofast.tv/ptnr-yupptv/title-JUST_FOR_LAUGHS_GAGS_YUPPTV/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/2790d143-5874-4146-bf91-9063c52b2f15/manifest.m3u8
+#EXTINF:-1 tvg-chno="685" tvg-id="Laff.us@SD" tvg-country="US" group-title="Comédia",Laff
+http://tvsen7.aynascope.net/laff/index.m3u8
+#EXTINF:-1 tvg-chno="686" tvg-id="SNLVault.us@SD" tvg-country="US" group-title="Comédia",SNL Vault
+https://d4whmvwm0rdvi.cloudfront.net/10007/99993017/hls/master.m3u8?ads.xumo_channelId=99993017
+#EXTINF:-1 tvg-chno="687" tvg-id="StarzComedy.us@East" tvg-country="US" group-title="Comédia",Starz Comedy
+http://23.237.104.106:8080/USA_STARZ_COMEDY/index.m3u8
+#EXTINF:-1 tvg-chno="688" tvg-id="TVSComedyNetwork.us@SD" tvg-country="US" group-title="Comédia",TVS Comedy Network
+https://rpn.bozztv.com/gusa/gusa-tvscomedy/index.m3u8
+#EXTINF:-1 tvg-chno="689" tvg-id="AE.us@East" tvg-country="US" group-title="Entretenimento",A&E
+#EXTVLCOPT:http-referrer=https://tvnow.st
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/81.0.4044.138 Safari/537.36 Edge/12.246
+https://cache0.wonvt.st/live/0c4r73315dt0we0fitn3j/master.m3u8
+#EXTINF:-1 tvg-chno="690" tvg-id="AELatinAmerica.us@Panregional" tvg-country="US" group-title="Entretenimento",A&E Latin America
+http://138.121.15.230:9002/A&E/index.m3u8
+#EXTINF:-1 tvg-chno="691" tvg-id="AceTV.us@SD" tvg-country="US" group-title="Entretenimento",Ace TV
+https://c.streamhoster.com/link/hls/W5s3fS/inLo5pcsHjo/iqg9wps0m1x_5/playlist.m3u8
+#EXTINF:-1 tvg-chno="692" tvg-id="AdultSwimChannel5.us@SD" tvg-country="US" group-title="Entretenimento",Adult Swim Channel 5 [Geo-blocked]
+https://adultswim-vodlive.cdn.turner.com/live/channel-5/stream.m3u8
+#EXTINF:-1 tvg-chno="693" tvg-id="AdultSwimInfomercials.us@SD" tvg-country="US" group-title="Entretenimento",Adult Swim Infomercials [Geo-blocked]
+https://adultswim-vodlive.cdn.turner.com/live/infomercials/stream.m3u8
+#EXTINF:-1 tvg-chno="694" tvg-id="AdultSwimLastStreamOnTheLeft.us@SD" tvg-country="US" group-title="Entretenimento",Adult Swim Last Stream On The Left [Geo-blocked]
+https://adultswim-vodlive.cdn.turner.com/live/lsotl/stream.m3u8
+#EXTINF:-1 tvg-chno="695" tvg-id="AdultSwimMetalocalypse.us@SD" tvg-country="US" group-title="Entretenimento",Adult Swim Metalocalypse [Geo-blocked]
+https://adultswim-vodlive.cdn.turner.com/live/metalocalypse/stream.m3u8
+#EXTINF:-1 tvg-chno="696" tvg-id="AdultSwim.us@West" tvg-country="US" group-title="Entretenimento",Adult Swim West [Not 24/7;Geo-blocked]
+https://turnerlive.warnermediacdn.com/hls/live/2023185/aswest/noslate/VIDEO_1_5128000.m3u8
+#EXTINF:-1 tvg-chno="697" tvg-id="AfroLandTV.us@SD" tvg-country="US" group-title="Entretenimento",AfroLandTV
+https://alt-al.otteravision.com/alt/al/al.m3u8
+#EXTINF:-1 tvg-chno="698" tvg-id="AMCenEspanol.us@SD" tvg-country="US" group-title="Entretenimento",AMC en Espanol [Geo-blocked]
+https://amc-amcespanol-1-us.plex.wurl.tv/playlist.m3u8
+#EXTINF:-1 tvg-chno="699" tvg-id="AXNWhite.us@Bulgaria" tvg-country="US" group-title="Entretenimento",AXN White Bulgaria
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.3
+http://85.14.32.26:8800/udp/239.100.10.18:5000
+#EXTINF:-1 tvg-chno="700" tvg-id="BarkTV.us@SD" tvg-country="US" group-title="Entretenimento",Bark TV
+https://bbb-barkt-streamstak.otteravision.com/bbb/barkt/barkt.m3u8
+#EXTINF:-1 tvg-chno="701" tvg-id="BestofDrPhil.us@SD" tvg-country="US" group-title="Entretenimento",Best of Dr Phil
+http://88.218.227.85:8080/60f760bbdf090700075d7bfe?mode=hls
+#EXTINF:-1 tvg-chno="702" tvg-id="BounceXL.us@SD" tvg-country="US" group-title="Entretenimento",Bounce XL
+https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg01438-ewscrippscompan-bouncexl-tablo/playlist.m3u8
+#EXTINF:-1 tvg-chno="703" tvg-id="Buzzr.us" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Buzzr_logo.svg/960px-Buzzr_logo.svg.png" tvg-country="US" group-title="Entretenimento",Buzzr [Geo-blocked]
+http://23.237.104.106:8080/USA_BUZZR/index.m3u8
+#EXTINF:-1 tvg-chno="704" tvg-id="Comet.us@SD" tvg-country="US" group-title="Entretenimento",Comet
+https://fast-channels.sinclairstoryline.com/COMET/index.m3u8
+#EXTINF:-1 tvg-chno="705" tvg-id="CrimePlusInvestigation.us@SD" tvg-country="US" group-title="Entretenimento",Crime + Investigation
+http://23.237.104.106:8080/USA_CRIME_INVESTIGATION/index.m3u8
+#EXTINF:-1 tvg-chno="706" tvg-id="DiscoveryChannel.us@East" tvg-country="US" group-title="Entretenimento",Discovery Channel [Geo-blocked]
+http://212.5.144.156:8080/discovery/index.m3u8
+#EXTINF:-1 tvg-chno="707" tvg-id="DiscoveryChannelLatinAmerica.us@Panregional" tvg-country="US" group-title="Entretenimento",Discovery Channel Latin America
+http://45.171.64.30:6060/play/a032/index.m3u8
+#EXTINF:-1 tvg-chno="708" tvg-id="DiscoveryChannelMiddleEastAfrica.us@SD" tvg-country="US" group-title="Entretenimento",Discovery Channel Middle East & Africa
+http://85.237.89.159:3342/ar-s/Discovery-HD/index.m3u8
+#EXTINF:-1 tvg-chno="709" tvg-id="DiscoveryWorld.us@LatinAmerica" tvg-country="US" group-title="Entretenimento",Discovery World
+http://168.196.127.137:6001/play/a097/index.m3u8
+#EXTINF:-1 tvg-chno="710" tvg-id="E.us@East" tvg-country="US" group-title="Entretenimento",E!
+http://23.237.104.106:8080/USA_E/index.m3u8
+#EXTINF:-1 tvg-chno="711" tvg-id="Fuse.us@East" tvg-country="US" group-title="Entretenimento",Fuse
+http://23.237.104.106:8080/USA_FUSE/index.m3u8
+#EXTINF:-1 tvg-chno="712" tvg-id="FX.us@East" tvg-country="US" group-title="Entretenimento",FX
+https://tvsen7.aynascope.net/fx/index.m3u8
+#EXTINF:-1 tvg-chno="713" tvg-id="FXLatinAmerica.us@Panregional" tvg-country="US" group-title="Entretenimento",FX Latin America
+http://15.204.246.24:8080/FXHD/index.m3u8
+#EXTINF:-1 tvg-chno="714" tvg-id="GlobalWorldTV.us@SD" tvg-country="US" group-title="Entretenimento",GlobalWorldTV
+https://media.streambrothers.com:1936/8052/8052/playlist.m3u8
+#EXTINF:-1 tvg-chno="715" tvg-id="GritXtra.us@SD" tvg-country="US" group-title="Entretenimento",Grit Xtra
+https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg01438-ewscrippscompan-gritxtra-tablo/playlist.m3u8
+#EXTINF:-1 tvg-chno="716" tvg-id="Heartland.us@Eastern" tvg-country="US" group-title="Entretenimento",Heartland
+https://2-fss-2.streamhoster.com/pl_120/201950-2724904-1/playlist.m3u8
+#EXTINF:-1 tvg-chno="717" tvg-id="HolaTVLatinAmerica.us@SD" tvg-country="US" group-title="Entretenimento",Hola! TV Latin America
+http://15.204.246.24:8080/HOLATVHD/index.m3u8
+#EXTINF:-1 tvg-chno="718" tvg-id="ImpactNetwork.us@SD" tvg-country="US" group-title="Entretenimento",Impact Network
+https://edge1.lifestreamcdn.com/live/impactroku1/index.m3u8
+#EXTINF:-1 tvg-chno="719" tvg-id="IONPlus.us@East" tvg-country="US" group-title="Entretenimento",ION Plus
+https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg01438-ewscrippscompan-ionplus-tablo/playlist.m3u8
+#EXTINF:-1 tvg-chno="720" tvg-id="IONTV.us@East" tvg-country="US" group-title="Entretenimento",ION TV
+http://23.237.104.106:8080/USA_ION/index.m3u8
+#EXTINF:-1 tvg-chno="721" tvg-id="KMCTTV391.us@HD" tvg-country="US" group-title="Entretenimento",KMCT-TV 39.1
+https://wggstv16.ddns.net:9953/hls/KMCT1.m3u8
+#EXTINF:-1 tvg-chno="722" tvg-id="KNino.us@SD" tvg-country="US" group-title="Entretenimento",KNino
+https://ats-edge-iqui-1.live.clarovtrcdn.vtrplay.com/kninohdchi/vxfmt=dp/playlist.m3u8?device_profile=STB_HLS_VCAS_LIVE_HD
+#EXTINF:-1 tvg-chno="723" tvg-id="Roar.us@KOKITV" tvg-country="US" group-title="Entretenimento",KOKI-DT1
+https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg02104-imagicommcommun-kokibreaking-ono/playlist.m3u8
+#EXTINF:-1 tvg-chno="724" tvg-id="KRGVTV52.us@HD" tvg-country="US" group-title="Entretenimento",KRGV-DT2 [Geo-blocked]
+https://d3svnrf3rmq619.cloudfront.net/krgv-live/smil:krgv-somos.smil/playlist.m3u8
+#EXTINF:-1 tvg-chno="725" tvg-id="Lifetime.us@East" tvg-country="US" group-title="Entretenimento",Lifetime
+https://tvsen7.aynascope.net/lifetime/index.m3u8
+#EXTINF:-1 tvg-chno="726" tvg-id="LifetimeLatinAmerica.us@Panregional" tvg-country="US" group-title="Entretenimento",Lifetime Latin America
+http://138.121.15.230:9002/LIFETIME/index.m3u8
+#EXTINF:-1 tvg-chno="727" tvg-id="MTV.us@East" tvg-country="US" group-title="Entretenimento",MTV
+http://23.237.104.106:8080/USA_MTV/index.m3u8
+#EXTINF:-1 tvg-chno="728" tvg-id="MTVLatinAmerica.us@Panregional" tvg-country="US" group-title="Entretenimento",MTV Latin America
+http://15.204.246.24:8080/MTVHD/index.m3u8
+#EXTINF:-1 tvg-chno="729" tvg-id="NBCLXHome.us@HD" tvg-country="US" group-title="Entretenimento" tvg-categories="Estilo de vida;Entretenimento",NBC LX Home
+https://plex-xumoent-ch485-e7l5l.fast.nbcuni.com/live/master_5.m3u8
+#EXTINF:-1 tvg-chno="730" tvg-id="NBCLX.us@SD" tvg-country="US" group-title="Entretenimento",NBCLX
+https://nbculocallive.akamaized.net/hls/live/2037096/lx/use1.m3u8
+#EXTINF:-1 tvg-chno="731" tvg-id="PasionesLatinAmerica.us@SD" tvg-country="US" group-title="Entretenimento",Pasiones Latin America
+http://15.204.246.24:8080/PasionesHD/index.m3u8
+#EXTINF:-1 tvg-chno="732" tvg-id="PeopleAreAwesome.us@SD" tvg-country="US" group-title="Entretenimento",People Are Awesome
+https://mumbai-edge.smartplaytv.in/PeopleAreAwesome/index.m3u8
+#EXTINF:-1 tvg-chno="733" tvg-id="QTV.in@SD" tvg-country="US" group-title="Entretenimento",Q TV
+https://mumt05.tangotv.in/87NeALx2THEQ/index.m3u8
+#EXTINF:-1 tvg-chno="734" tvg-id="RevryLatinX.us@SD" tvg-country="US" group-title="Entretenimento",Revry LatinX
+https://linear-142.frequency.stream/dist/24i/142/hls/master/playlist.m3u8
+#EXTINF:-1 tvg-chno="735" tvg-id="TalkinLiveClassicsTV.us@SD" tvg-country="US" group-title="Entretenimento",Talkin Live Classics TV
+https://2-fss-1.streamhoster.com/pl_122/206338-3120682-1/playlist.m3u8
+#EXTINF:-1 tvg-chno="736" tvg-id="TeleBoston.us@SD" tvg-country="US" group-title="Entretenimento",Tele Boston
+https://tv2.fastcast4u.com:3238/live/radiotelebostonlive.m3u8
+#EXTINF:-1 tvg-chno="737" tvg-id="TelevisionCaribe.us@HD" tvg-country="US" group-title="Entretenimento" tvg-categories="Geral;Entretenimento",Television Caribe
+https://televisioncaribe.com/index.m3u8
+#EXTINF:-1 tvg-chno="738" tvg-id="TinTV.us@SD" tvg-country="US" group-title="Entretenimento",Tin TV
+https://tulixcdn.akamaized.net/tintv6/tintv/tintv/playlist.m3u8
+#EXTINF:-1 tvg-chno="739" tvg-id="TVSFlashbackNetwork.us@SD" tvg-country="US" group-title="Entretenimento",TVS Flashback Network
+https://rpn.bozztv.com/gusa/gusa-TVSFlashback/index.m3u8
+#EXTINF:-1 tvg-chno="740" tvg-id="TVSVintageNetwork.us@SD" tvg-country="US" group-title="Entretenimento",TVS Vintage Network
+https://rpn.bozztv.com/gusa/gusa-tvsvintage/index.m3u8
+#EXTINF:-1 tvg-chno="741" tvg-id="WWONTVChannel48.us@SD" tvg-country="US" group-title="Entretenimento",WWON TV CH 48
+https://tv2.fastcast4u.com:3943/stream/play.m3u8
+#EXTINF:-1 tvg-chno="742" tvg-id="YTATV.us@SD" tvg-country="US" group-title="Entretenimento",YTA TV
+https://yta.unitedteleports.tv/hls/YTA.m3u8
+#EXTINF:-1 tvg-chno="743" tvg-id="BBCFood.us" tvg-logo="https://i.imgur.com/N3xiz4m.png" tvg-country="US" group-title="Culinária",BBC Food
+https://service-stitcher.clusters.pluto.tv/v1/stitch/embed/hls/channel/5fb5844bf5514d0007945bda/master.m3u8?deviceId=channel&deviceModel=web&deviceVersion=1.0&appVersion=1.0&deviceType=rokuChannel&deviceMake=rokuChannel&deviceDNT=1&advertisingId=channel&embedPartner=rokuChannel&appName=rokuchannel&is_lat=1&bmodel=bm1&content=channel&platform=web&tags=ROKU_CONTENT_TAGS&coppa=false&content_type=livefeed&rdid=channel&genre=ROKU_ADS_CONTENT_GENRE&content_rating=ROKU_ADS_CONTENT_RATING&studio_id=viacom&channel_id=channel
+#EXTINF:-1 tvg-chno="744" tvg-id="ChefChampion.us@SD" tvg-country="US" group-title="Culinária",Chef Champion [Not 24/7]
+https://rpn.bozztv.com/gusa/gusa-chefchampion/index.m3u8
+#EXTINF:-1 tvg-chno="745" tvg-id="ChefRocShow.us@SD" tvg-country="US" group-title="Culinária",Chef Roc Show [Not 24/7]
+https://rpn.bozztv.com/gusa/gusa-chefrock/index.m3u8
+#EXTINF:-1 tvg-chno="746" tvg-id="CookingChannel.us@SD" tvg-country="US" group-title="Culinária",Cooking Channel
+http://23.237.104.106:8080/USA_COOKING/index.m3u8
+#EXTINF:-1 tvg-chno="747" tvg-id="FoodNetwork.us@East" tvg-country="US" group-title="Culinária",Food Network
+http://23.237.104.106:8080/USA_FOOD_NETWORK/index.m3u8
+#EXTINF:-1 tvg-chno="748" tvg-id="FoodNetworkLatinAmerica.us@Panregional" tvg-country="US" group-title="Culinária",Food Network Latin America
+http://168.196.127.137:6001/play/a09v/index.m3u8
+#EXTINF:-1 tvg-chno="749" tvg-id="IntheKitchen.us@SD" tvg-country="US" group-title="Culinária" tvg-categories="Compras;Culinária",In the kitchen
+https://qvc-amd-live.akamaized.net/hls/live/2034113/lsqvc4us/master.m3u8
+#EXTINF:-1 tvg-chno="750" tvg-id="MadDogandMerrill.us@SD" tvg-country="US" group-title="Culinária",Mad Dog and Merrill [Not 24/7]
+https://rpn.bozztv.com/gusa/gusa-mwg/index.m3u8
+#EXTINF:-1 tvg-chno="751" tvg-id="AspireTVLife.us@SD" tvg-country="US" group-title="Estilo de vida",Aspire TV Life
+https://uptv-aspiretvlife-klowdtv.amagi.tv/playlist.m3u8
+#EXTINF:-1 tvg-chno="752" tvg-id="BetterHealthTV.us@SD" tvg-country="US" group-title="Estilo de vida",Better Health TV
+https://tgn.bozztv.com/betterlife/betterhealth/betterhealth/index.m3u8
+#EXTINF:-1 tvg-chno="753" tvg-id="BizTV.us" tvg-logo="https://i.imgur.com/cbGvXyF.jpg" tvg-country="US" group-title="Estilo de vida",Biz TV
+https://2-fss-1.streamhoster.com/pl_154/205722-2251224-1/playlist.m3u8
+#EXTINF:-1 tvg-chno="754" tvg-id="FashionFinds.us@SD" tvg-country="US" group-title="Estilo de vida" tvg-categories="Compras;Estilo de vida",Fashion Finds
+https://qvc-amd-live.akamaized.net/hls/live/2034113/lsqvc5us/master.m3u8
+#EXTINF:-1 tvg-chno="755" tvg-id="GlobalFashionChannel.us@SD" tvg-country="US" group-title="Estilo de vida",Global Fashion Channel
+https://pubgfc.teleosmedia.com/linear/globalfashionchannel/globalfashionchannel/playlist.m3u8
+#EXTINF:-1 tvg-chno="756" tvg-id="HGTV.us@East" tvg-country="US" group-title="Estilo de vida",HGTV
+http://tvsen7.aynascope.net/hgtv/index.m3u8
+#EXTINF:-1 tvg-chno="757" tvg-id="HGTVAsia.us@SD" tvg-country="US" group-title="Estilo de vida",HGTV Asia
+https://freem3u.xyz/api/live/play.m3u8?vid=99
+#EXTINF:-1 tvg-chno="758" tvg-id="HGTVLatinAmerica.us@Panregional" tvg-country="US" group-title="Estilo de vida",HGTV Latin America
+http://38.87.224.19:2220/play/a01p/index.m3u8
+#EXTINF:-1 tvg-chno="759" tvg-id="KaloopyTV.us@SD" tvg-country="US" group-title="Estilo de vida",Kaloopy TV
+https://streamingserver000.viewtv.cloud/VIEWTVNETWORK-KALOOPY/index.m3u8
+#EXTINF:-1 tvg-chno="760" tvg-id="SmartLifeStyleTV.us@SD" tvg-country="US" group-title="Estilo de vida",Lighting Lives Blessing Nations Smart Life Style TV (LLBN)
+https://brightstar-sls-pull-secure.akamaized.net/brightstarsls/stream.m3u8
+#EXTINF:-1 tvg-chno="761" tvg-id="OWN.us@East" tvg-country="US" group-title="Estilo de vida",OWN
+http://23.237.104.106:8080/USA_OWN/index.m3u8
+#EXTINF:-1 tvg-chno="762" tvg-id="Revry.us@SD" tvg-country="US" group-title="Estilo de vida",Revry
+https://linear-43.frequency.stream/dist/24i/43/hls/master/playlist.m3u8
+#EXTINF:-1 tvg-chno="763" tvg-id="TLCLatinAmerica.us@Panregional" tvg-country="US" group-title="Estilo de vida",TLC Latin America
+http://38.134.250.110:8000/play/a00n/index.m3u8
+#EXTINF:-1 tvg-chno="764" tvg-id="BATVEducationalChannel.us@SD" tvg-country="US" group-title="Educação",BATV Educational Channel
+https://livestream.telvue.com/billerica2/f7b44cfafd5c52223d5498196c8a2e7b.sdp/playlist.m3u8
+#EXTINF:-1 tvg-chno="765" tvg-id="ClassicArtsShowcase.us@SD" tvg-country="US" group-title="Educação" tvg-categories="Cultura;Educação",Classic Arts Showcase
+https://classicarts.akamaized.net/hls/live/1024257/CAS/master.m3u8
+#EXTINF:-1 tvg-chno="766" tvg-id="CloudflareTV.us@SD" tvg-country="US" group-title="Educação",Cloudflare TV
+https://cloudflare.tv/hls/live.m3u8
+#EXTINF:-1 tvg-chno="767" tvg-id="Create.us@SD" tvg-country="US" group-title="Educação",Create
+https://create.lls.pbs.org/index.m3u8
+#EXTINF:-1 tvg-chno="768" tvg-id="DerryTV23.us@SD" tvg-country="US" group-title="Educação" tvg-categories="Geral;Educação",DerryTV 23
+https://livestream.telvue.com/derrynh2/f7b44cfafd5c52223d5498196c8a2e7b.sdp/playlist.m3u8
+#EXTINF:-1 tvg-chno="769" tvg-id="DetroitChannel22.us@SD" tvg-country="US" group-title="Educação",Detroit Channel 22
+https://reflect-detroit-vod.cablecast.tv/live-3/live/stream-3/live.m3u8
+#EXTINF:-1 tvg-chno="770" tvg-id="GillettePublicAccessTelevisionChannel189.us@SD" tvg-country="US" group-title="Educação",Gillette Public Access Television Channel 189
+https://securestream11.champds.com/LIVE/GilletteWYLIVE3/GilletteWYLIVE3.m3u8
+#EXTINF:-1 tvg-chno="771" tvg-id="HCTVEducationalAccessChannel.us@SD" tvg-country="US" group-title="Educação",HCTV Educational Access Channel
+https://reflect-hudsonctv.cablecast.tv/live-26/live/stream-1/live.m3u8
+#EXTINF:-1 tvg-chno="772" tvg-id="PBS.us@KQED" tvg-country="US" group-title="Educação",KQED-DT2
+https://kqeddt2.lls.pbs.org/kqeddt2-hls.m3u8
+#EXTINF:-1 tvg-chno="773" tvg-id="MonroeCommunityMediaEducationChannel.us@SD" tvg-country="US" group-title="Educação",Monroe Community Media Education Channel
+https://reflect-monroe-public-access.cablecast.tv/live-4/live/live.m3u8
+#EXTINF:-1 tvg-chno="774" tvg-id="NASATVMedia.us" tvg-logo="https://i.imgur.com/rmyfoOI.png" tvg-country="US" group-title="Educação",NASA TV Media
+https://ntv2.akamaized.net/hls/live/2013923/NASA-NTV2-HLS/master.m3u8
+#EXTINF:-1 tvg-chno="775" tvg-id="NashuaETV.us@SD" tvg-country="US" group-title="Educação",Nashua ETV Channel 22 Nashua NH
+https://livestream.telvue.com/nashuanh2/f7b44cfafd5c52223d5498196c8a2e7b.sdp/playlist.m3u8
+#EXTINF:-1 tvg-chno="776" tvg-id="NatickEducationChannel.us@SD" tvg-country="US" group-title="Educação",Natick Education Channel
+https://livestream.telvue.com/natickpegasus1/f7b44cfafd5c52223d5498196c8a2e7b.sdp/playlist.m3u8
+#EXTINF:-1 tvg-chno="777" tvg-id="PayamJavanTV.us@SD" tvg-country="US" group-title="Educação",Payam Javan TV [Not 24/7]
+https://uni01rtmp.tulix.tv/kensecure/pjtv.stream/playlist.m3u8
+#EXTINF:-1 tvg-chno="778" tvg-id="StLuciePublicSchools.us@SD" tvg-country="US" group-title="Educação",St Lucie Public Schools
+https://reflect-stlucie-ps-fl.cablecast.tv/live-1/live/stream-1/WIFI-1896k-720p.m3u8
+#EXTINF:-1 tvg-chno="779" tvg-id="TUTV.us@SD" tvg-country="US" group-title="Educação",TUTV
+https://livestream.telvue.com/templeuni1/f7b44cfafd5c52223d5498196c8a2e7b.sdp/playlist.m3u8
+#EXTINF:-1 tvg-chno="780" tvg-id="WorldChannel.us@WGTV" tvg-country="US" group-title="Educação",WGTV-DT3
+https://wgtvdt3.lls.pbs.org/wgtvdt3-cmaf-hls.m3u8
+#EXTINF:-1 tvg-chno="781" tvg-id="DiscoveryScienceLatinAmerica.us@SD" tvg-country="US" group-title="Ciência",Discovery Science Latin America
+http://45.171.64.30:6060/play/a007/index.m3u8
+#EXTINF:-1 tvg-chno="782" tvg-id="BeachTVFloridaAlabama.us@SD" tvg-country="US" group-title="Viagem",Beach TV Florida & Alabama
+http://media4.tripsmarter.com:1935/LiveTV/DTVHD/playlist.m3u8
+#EXTINF:-1 tvg-chno="783" tvg-id="BeachTVKeyWestFloridaKeys.us@SD" tvg-country="US" group-title="Viagem",Beach TV Key West & Florida Keys
+https://5ed325193d4e1.streamlock.net:444/LiveTV/KTVHD/playlist.m3u8
+#EXTINF:-1 tvg-chno="784" tvg-id="BeachTVMyrtleBeachTheGrandStrand.us@SD" tvg-country="US" group-title="Viagem",Beach TV Myrtle Beach & The Grand Strand
+http://media4.tripsmarter.com:1935/LiveTV/MTVHD/playlist.m3u8
+#EXTINF:-1 tvg-chno="785" tvg-id="BeachTVPanamaCity.us@SD" tvg-country="US" group-title="Viagem",Beach TV Panama City
+http://media4.tripsmarter.com:1935/LiveTV/BTVHD/playlist.m3u8
+#EXTINF:-1 tvg-chno="786" tvg-id="DestinationAmerica.us@SD" tvg-country="US" group-title="Viagem",Destination America
+http://23.237.104.106:8080/USA_DESTINATION_AMERICA/index.m3u8
+#EXTINF:-1 tvg-chno="787" tvg-id="FunRoads.us@SD" tvg-country="US" group-title="Viagem" tvg-categories="Viagem;Automóveis",Fun Roads
+https://www.funroads-hls1.com/funroads.m3u8
+#EXTINF:-1 tvg-chno="788" tvg-id="PoconoTelevisionNetwork.us@HD" tvg-country="US" group-title="Viagem",Pocono Television Network
+https://dfoiz3dv1euv7.cloudfront.net/ptnlive-s3/live1.m3u8
+#EXTINF:-1 tvg-chno="789" tvg-id="TVSTravelNetwork.us@SD" tvg-country="US" group-title="Viagem",TVS Travel Network [Not 24/7]
+https://rpn.bozztv.com/gusa/gusa-tvstravel/index.m3u8
+#EXTINF:-1 tvg-chno="790" tvg-id="ATXN3.us@SD" tvg-country="US" group-title="Cultura" tvg-categories="Geral;Cultura",ATXN3
+https://cdn-atxn-01.vos360.video/Content/HLS/Live/channel(c55d1594-ad62-7434-aa17-4d71adb80f99)/index.m3u8
+#EXTINF:-1 tvg-chno="791" tvg-id="BXArts.us@SD" tvg-country="US" group-title="Cultura",BX Arts
+https://reflect-stream-bronxnet.cablecast.tv/live-19/live/stream-2/live.m3u8
+#EXTINF:-1 tvg-chno="792" tvg-id="BXCulture.us@SD" tvg-country="US" group-title="Cultura",BX Culture
+https://reflect-stream-bronxnet.cablecast.tv/live-7/live/stream-3/live.m3u8
+#EXTINF:-1 tvg-chno="793" tvg-id="FlowersTVUSA.us@SD" tvg-country="US" group-title="Cultura",Flowers TV USA
+https://yuppmedtaorire.akamaized.net/v1/master/a0d007312bfd99c47f76b77ae26b1ccdaae76cb1/flowers_nim_https/050522/flowers/playlist.m3u8
+#EXTINF:-1 tvg-chno="794" tvg-id="FNX.us@SD" tvg-country="US" group-title="Cultura",FNX
+https://fnx.lls.pbs.org/index.m3u8
+#EXTINF:-1 tvg-chno="795" tvg-id="JusHindi.us@SD" tvg-country="US" group-title="Cultura",Jus Hindi
+http://103.154.3.101:5001/live/960.m3u8
+#EXTINF:-1 tvg-chno="796" tvg-id="JusOne.us@SD" tvg-country="US" group-title="Cultura",Jus One
+http://103.154.3.101:5001/live/961.m3u8
+#EXTINF:-1 tvg-chno="797" tvg-id="JusPunjabi.us@SD" tvg-country="US" group-title="Cultura",Jus Punjabi
+http://103.154.3.101:5001/live/959.m3u8
+#EXTINF:-1 tvg-chno="798" tvg-id="KajouTV.us@SD" tvg-country="US" group-title="Cultura",Kajou TV [Not 24/7]
+https://video1.getstreamhosting.com:1936/8055/8055/playlist.m3u8
+#EXTINF:-1 tvg-chno="799" tvg-id="KIIOLD101.us@HD" tvg-country="US" group-title="Cultura",KIIO-LD 10.1
+http://livestream.usatv.com/hls/master-iUSATVLIVENET.m3u8
+#EXTINF:-1 tvg-chno="800" tvg-id="NYXT.us@SD" tvg-country="US" group-title="Cultura",NYXT
+https://reflect-stream-bronxnet.cablecast.tv/live-10/live/live.m3u8
+#EXTINF:-1 tvg-chno="801" tvg-id="BloombergTV.us@US" tvg-country="US" group-title="Negócios",Bloomberg TV
+http://23.237.104.106:8080/USA_BLOOMBERG/index.m3u8
+#EXTINF:-1 tvg-chno="802" tvg-id="BusinessRockstars.us@SD" tvg-country="US" group-title="Negócios",Business Rockstars
+https://stream-us-east-1.getpublica.com/playlist.m3u8?network_id=2220
+#EXTINF:-1 tvg-chno="803" tvg-id="FINTECHTV.us@HD" tvg-country="US" group-title="Negócios",FINTECH.TV
+https://ftv247iovescdn1.fintech.tv/hls/main.m3u8
+#EXTINF:-1 tvg-chno="804" tvg-id="FoxBusinessNetwork.us@SD" tvg-country="US" group-title="Negócios",Fox Business Network
+https://tvsen6.aynaott.com/foxbusiness/index.m3u8
+#EXTINF:-1 tvg-chno="805" tvg-id="YahooFinance.us@SD" tvg-country="US" group-title="Negócios",Yahoo! Finance
+https://d1ewctnvcwvvvu.cloudfront.net/playlist.m3u8
+#EXTINF:-1 tvg-chno="806" tvg-id="GemShoppingNetwork.us@SD" tvg-country="US" group-title="Compras",Gem Shopping Network
+https://amg01460-gemshoppingnetw-gem-ono-x662c.amagi.tv/playlist.m3u8
+#EXTINF:-1 tvg-chno="807" tvg-id="HSN.us@East" tvg-country="US" group-title="Compras",HSN
+https://qvc-amd-live.akamaized.net/hls/live/2034113/lshsn1us/master.m3u8
+#EXTINF:-1 tvg-chno="808" tvg-id="HSN2.us@SD" tvg-country="US" group-title="Compras",HSN2
+https://qvc-amd-live.akamaized.net/hls/live/2034113/lshsn2us/master.m3u8
+#EXTINF:-1 tvg-chno="809" tvg-id="JewelryTV.us@SD" tvg-country="US" group-title="Compras",Jewelry Television
+https://content.jwplatform.com/live/broadcast/oe7UD7Ag.m3u8
+#EXTINF:-1 tvg-chno="810" tvg-id="JewelryTV2.us@SD" tvg-country="US" group-title="Compras",Jewelry TV 2
+https://cdn.jwplayer.com/live/broadcast/0rrJ3kkM.m3u8
+#EXTINF:-1 tvg-chno="811" tvg-id="LaoThaiTV.us@SD" tvg-country="US" group-title="Compras",Lao-Thai TV
+https://livefta.malimarcdn.com/ftaedge00/laothaius.sdp/playlist.m3u8
+#EXTINF:-1 tvg-chno="812" tvg-id="OnTV4U.us@SD" tvg-country="US" group-title="Compras",OnTV4U
+https://ontv4u-orka.b-cdn.net/ONTV4U-ORKA/index.m3u8
+#EXTINF:-1 tvg-chno="813" tvg-id="QVC.us@SD" tvg-country="US" group-title="Compras",QVC
+https://qvc-amd-live.akamaized.net/hls/live/2034113/lsqvc1us/master.m3u8
+#EXTINF:-1 tvg-chno="814" tvg-id="QVC2.us@SD" tvg-country="US" group-title="Compras",QVC 2
+https://qvc-amd-live.akamaized.net/hls/live/2034113/lsqvc2us/master.m3u8
+#EXTINF:-1 tvg-chno="815" tvg-id="QVC3.us@SD" tvg-country="US" group-title="Compras",QVC 3
+https://qvc-amd-live.akamaized.net/hls/live/2034113/lsqvc3us/master.m3u8
+#EXTINF:-1 tvg-chno="816" tvg-id="ShopLC.us@SD" tvg-country="US" group-title="Compras",Shop LC
+https://cdn-shop-lc-01.akamaized.net/Content/DASH_DASH/Live/channel(ott)/master.mpd
+#EXTINF:-1 tvg-chno="817" tvg-id="TSC.ca@SD" tvg-country="US" group-title="Compras",The Shopping Channel
+https://tscstreaming-lh.akamaihd.net/i/TSCLiveStreaming_1@91031/master.m3u8
+#EXTINF:-1 tvg-chno="818" tvg-id="TVSConsumerDirect.us@SD" tvg-country="US" group-title="Compras",TVSConsumerDirect
+https://rpn.bozztv.com/gusa/gusa-ConsumerDirect/index.m3u8
+#EXTINF:-1 tvg-chno="819" tvg-id="AlabamaWeatherNetwork.us@SD" tvg-country="US" group-title="Clima",Alabama Weather Network
+https://alwxnet-ott-proxy.cloud9streaming.com/alwxnet/live/playlist.m3u8
+#EXTINF:-1 tvg-chno="820" tvg-id="FoxWeather.us@SD" tvg-country="US" group-title="Clima",Fox Weather
+https://aka-live1050.delivery.roku.com/2ff50939-341e-4fa8-becf-718769322f14/t2-origin/out/v1/live.m3u8
+#EXTINF:-1 tvg-chno="821" tvg-id="NorCastWeather.us@HD" tvg-country="US" group-title="Clima",NorCast Weather
+https://norcast-weather.streamology.live/api/v1/streams/c1b5b114698e1ad4687153c4402d5ef0/live.m3u8
+#EXTINF:-1 tvg-chno="822" tvg-id="TheWeatherChannel.us@SD" tvg-country="US" group-title="Clima",The Weather Channel
+https://twcprod-live.twc-tv.com/v1/manifest/b4d4d63a49309cc5140171fb2e92485c31be1e9e/DSP_6228e4760505741a116f1ba2_twcprod-live/6bf09ce5-366b-463c-b67e-c4b799f73c3f/4.m3u8
+#EXTINF:-1 tvg-chno="823" tvg-id="WeatherNation.us" tvg-logo="https://graph.facebook.com/WeatherNation/picture?width=200&height=200" tvg-country="US" group-title="Clima",WeatherNation
+https://d2ferbiwcx1539.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-8zd06wicndthf-ssai-prd/WNNationalSamsung/WNNationalSamsung.m3u8
+#EXTINF:-1 tvg-chno="824" tvg-id="6WiseTv.us@SD" tvg-country="US" group-title="Família",6 Wise Tv
+https://edge.enhdtv.com/8150/index.m3u8
+#EXTINF:-1 tvg-chno="825" tvg-id="AMGTV.us@SD" tvg-country="US" group-title="Família",AMG TV
+https://2-fss-2.streamhoster.com/pl_138/201660-1270634-1/playlist.m3u8
+#EXTINF:-1 tvg-chno="826" tvg-id="DiscoveryFamily.us@East" tvg-country="US" group-title="Família",Discovery Family
+https://tvsen5.aynaott.com/discoveryfamily/index.m3u8
+#EXTINF:-1 tvg-chno="827" tvg-id="HBOFamilyLatinAmerica.us@SD" tvg-country="US" group-title="Família",HBO Family Latin America
+http://45.171.64.30:6060/play/a00k/index.m3u8
+#EXTINF:-1 tvg-chno="828" tvg-id="PositivTV.us@SD" tvg-country="US" group-title="Família",Positiv
+https://cdn.jwplayer.com/v2/sites/fGLyccP5/media/FoWynVnP/ssai.m3u8?ad_config_id=0
+#EXTINF:-1 tvg-chno="829" tvg-id="ShowtimeFamilyZone.us@East" tvg-country="US" group-title="Família",Showtime Family Zone
+http://23.237.104.106:8080/USA_SHOWTIME_FAMILY/index.m3u8
+#EXTINF:-1 tvg-chno="830" tvg-id="TVSFamilyChannel.us@SD" tvg-country="US" group-title="Família",TVS Family Channel
+https://rpn.bozztv.com/gusa/gusa-TVSFamilyChannel/index.m3u8
+#EXTINF:-1 tvg-chno="831" tvg-id="AccessVisionChannel17.us@SD" tvg-country="US" group-title="Legislativo",AccessVision Channel 17
+https://livestream.telvue.com/accvision2/f7b44cfafd5c52223d5498196c8a2e7b.sdp/playlist.m3u8
+#EXTINF:-1 tvg-chno="832" tvg-id="ACTV.us@SD" tvg-country="US" group-title="Legislativo",ACTV
+https://castus-vod-dev.s3.amazonaws.com/vod_clients/athens/live/ch2/video.m3u8
+#EXTINF:-1 tvg-chno="833" tvg-id="ATL26.us@SD" tvg-country="US" group-title="Legislativo",ATL 26
+https://securestream11.champds.com/LIVE/AtlantaGALIVE/AtlantaGALIVE.m3u8
+#EXTINF:-1 tvg-chno="834" tvg-id="ATXN1.us@SD" tvg-country="US" group-title="Legislativo",ATXN1
+https://cdn-atxn-01.vos360.video/Content/HLS/Live/channel(616d6f49-eaec-6f7e-7186-2bbaf66c69c0)/index.m3u8
+#EXTINF:-1 tvg-chno="835" tvg-id="ATXN2.us@SD" tvg-country="US" group-title="Legislativo" tvg-categories="Legislativo;Geral",ATXN2
+https://cdn-atxn-01.vos360.video/Content/HLS/Live/channel(f97b5ddc-b7e4-dff8-9f10-8c16d0833639)/index.m3u8
+#EXTINF:-1 tvg-chno="836" tvg-id="BATVGovernmentChannel.us@SD" tvg-country="US" group-title="Legislativo",BATV Government Channel
+https://livestream.telvue.com/billerica3/f7b44cfafd5c52223d5498196c8a2e7b.sdp/playlist.m3u8
+#EXTINF:-1 tvg-chno="837" tvg-id="BATVGovernmentTV.us@SD" tvg-country="US" group-title="Legislativo",Bloomfield Access Government TV
+https://reflect-batv.cablecast.tv/live-3/live/live.m3u8
+#EXTINF:-1 tvg-chno="838" tvg-id="Channel18GAC.us@SD" tvg-country="US" group-title="Legislativo",Channel 18 GAC
+https://reflect-channel18vod-springfield-il-us.cablecast.tv/live-13/live/stream-1/live.m3u8
+#EXTINF:-1 tvg-chno="839" tvg-id="CityofMonroeGovernmentChannel.us@SD" tvg-country="US" group-title="Legislativo",City of Monroe Government Channel
+https://reflect-monroe-mi-ci.cablecast.tv/live-1/live/live.m3u8
+#EXTINF:-1 tvg-chno="840" tvg-id="COStv.us@SD" tvg-country="US" group-title="Legislativo",COStv
+https://irctv.cablecast.tv/live/stream-1/live.m3u8
+#EXTINF:-1 tvg-chno="841" tvg-id="CTNCourtFeed.us@SD" tvg-country="US" group-title="Legislativo",CT-N Court Feed [Not 24/7]
+http://video.ct-n.com/live/ctnSupreme/playlist_DVR.m3u8
+#EXTINF:-1 tvg-chno="842" tvg-id="CTNLiveStream2.us@SD" tvg-country="US" group-title="Legislativo",CT-N Live Stream 2 [Not 24/7]
+http://video.ct-n.com/live/web2stream/playlist.m3u8
+#EXTINF:-1 tvg-chno="843" tvg-id="CTNTVConneticut.us@SD" tvg-country="US" group-title="Legislativo",CT-N TV Conneticut [Not 24/7]
+http://video.ct-n.com/live/ctnstream/playlist_DVR.m3u8
+#EXTINF:-1 tvg-chno="844" tvg-id="DerryTV17.us@SD" tvg-country="US" group-title="Legislativo",DerryTV 17
+https://livestream.telvue.com/derrynh1/f7b44cfafd5c52223d5498196c8a2e7b.sdp/playlist.m3u8
+#EXTINF:-1 tvg-chno="845" tvg-id="DetroitChannel10.us@SD" tvg-country="US" group-title="Legislativo",Detroit Channel 10
+https://reflect-detroit-vod.cablecast.tv/live-2/live/stream-6/live.m3u8
+#EXTINF:-1 tvg-chno="846" tvg-id="FGTV.us@SD" tvg-country="US" group-title="Legislativo",FGTV
+https://securestream11.champds.com/LIVE/FultonCoGALIVE/FultonCoGALIVE.m3u8
+#EXTINF:-1 tvg-chno="847" tvg-id="GillettePublicAccessTelevisionChannel192.us@SD" tvg-country="US" group-title="Legislativo",Gillette Public Access Television Channel 192
+https://securestream11.champds.com/LIVE/GilletteWYLIVE2/GilletteWYLIVE2.m3u8
+#EXTINF:-1 tvg-chno="848" tvg-id="HCTVGovernmentChannel.us@SD" tvg-country="US" group-title="Legislativo",HCTV Government Channel
+https://reflect-hudsonctv.cablecast.tv/live-26/live/stream-2/live.m3u8
+#EXTINF:-1 tvg-chno="849" tvg-id="LGTV.us@SD" tvg-country="US" group-title="Legislativo",LGTV
+https://livestream.telvue.com/lexmedia3/f7b44cfafd5c52223d5498196c8a2e7b.sdp/lexmedia3/stream1/playlist.m3u8
+#EXTINF:-1 tvg-chno="850" tvg-id="GovernmentTV16.us@SD" tvg-country="US" group-title="Legislativo",Nashua GTV Channel 16 Nashua NH
+https://livestream.telvue.com/nashuanh3/f7b44cfafd5c52223d5498196c8a2e7b.sdp/playlist.m3u8
+#EXTINF:-1 tvg-chno="851" tvg-id="NatickGovernmentChannel.us@SD" tvg-country="US" group-title="Legislativo",Natick Government Channel
+https://livestream.telvue.com/natickpegasus3/f7b44cfafd5c52223d5498196c8a2e7b.sdp/playlist.m3u8
+#EXTINF:-1 tvg-chno="852" tvg-id="PHLgovTV.us@SD" tvg-country="US" group-title="Legislativo",PHLgovTV
+https://livestream.telvue.com/ctyphiladelphia1/f7b44cfafd5c52223d5498196c8a2e7b.sdp/playlist.m3u8
+#EXTINF:-1 tvg-chno="853" tvg-id="TVSAGovernmentChannel.us@SD" tvg-country="US" group-title="Legislativo",TVSA Government Channel
+https://edge-f.swagit.com/live/sanantoniotx/live-1-a/playlist.m3u8
+#EXTINF:-1 tvg-chno="854" tvg-id="AKCTV.us@SD" tvg-country="US" group-title="Ar livre",AKC TV
+https://broadcast.blivenyc.com/speed/broadcast/22/desktop-playlist.m3u8
+#EXTINF:-1 tvg-chno="855" tvg-id="AKCTVMeettheBreeds.us@SD" tvg-country="US" group-title="Ar livre",AKC TV Meet The Breeds
+https://install.akctvcontrol.com/speed/broadcast/139/desktop-playlist.m3u8
+#EXTINF:-1 tvg-chno="856" tvg-id="AKCTVPuppies.us@SD" tvg-country="US" group-title="Ar livre",AKC TV Puppies 24/7
+https://install.akctvcontrol.com/speed/broadcast/140/desktop-playlist.m3u8
+#EXTINF:-1 tvg-chno="857" tvg-id="DuckHuntingTV.us@SD" tvg-country="US" group-title="Ar livre",Duck Hunting TV
+https://main.duckhunting.playout.vju.tv/duckhuntingtv/main.m3u8
+#EXTINF:-1 tvg-chno="858" tvg-id="OutdoorChannel.us@HD" tvg-country="US" group-title="Ar livre",Outdoor Channel HD
+http://23.237.104.106:8080/USA_OUTDOOR/index.m3u8
+#EXTINF:-1 tvg-chno="859" tvg-id="AdultSwimOffTheAir.us@SD" tvg-country="US" group-title="Relax",Adult Swim Off The Air [Geo-blocked]
+https://adultswim-vodlive.cdn.turner.com/live/off-the-air/stream.m3u8
+#EXTINF:-1 tvg-chno="860" tvg-id="BetterLifeNatureChannel.us@SD" tvg-country="US" group-title="Relax",Better Life Nature Channel
+https://tgn.bozztv.com/betterlife/betternature/betternature/index.m3u8
+#EXTINF:-1 tvg-chno="861" tvg-id="DiscoveryTurbo.us@SD" tvg-country="US" group-title="Automóveis",Discovery Turbo
+http://41.205.93.154/ESPNNEWS/index.m3u8
+#EXTINF:-1 tvg-chno="862" tvg-id="DiscoveryTurboLatinAmerica.us@Panregional" tvg-country="US" group-title="Automóveis",Discovery Turbo Latin America
+http://38.134.250.110:8000/play/a01y/index.m3u8
+#EXTINF:-1 tvg-chno="863" tvg-id="FierroaFondoTV.us@SD" tvg-country="US" group-title="Automóveis",Fierro a Fondo TV
+http://45.70.201.81:8000/play/a00x/index.m3u8
+#EXTINF:-1 tvg-chno="864" tvg-id="ABC.us@East" tvg-country="US" group-title="Geral",ABC
+#EXTVLCOPT:http-referrer=https://tvnow.st
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/81.0.4044.138 Safari/537.36 Edge/12.246
+https://cache0.wonvt.st/live/01qdodh1lghijw0ls22qa/master.m3u8
+#EXTINF:-1 tvg-chno="865" tvg-country="US" group-title="Geral",ABN Freedom of Speech
+https://mediaserver.abnvideos.com/streams/freedom_of_speech.m3u8
+#EXTINF:-1 tvg-chno="866" tvg-country="US" group-title="Geral",ABN I AM
+https://mediaserver.abnvideos.com/streams/i_am_.m3u8
+#EXTINF:-1 tvg-chno="867" tvg-country="US" group-title="Geral",ABN Son of God
+https://mediaserver.abnvideos.com/streams/son_of_god_.m3u8
+#EXTINF:-1 tvg-chno="868" tvg-id="Access19.us@SD" tvg-country="US" group-title="Geral",Access 19
+https://reflect-montgomerycommunitymedia.cablecast.tv/live-8/live/stream-3/live.m3u8
+#EXTINF:-1 tvg-chno="869" tvg-id="Access4PAC.us@SD" tvg-country="US" group-title="Geral",Access 4 PAC
+https://reflect-channel18vod-springfield-il-us.cablecast.tv/live-16/live/stream-4/live.m3u8
+#EXTINF:-1 tvg-chno="870" tvg-id="AccessNashua.us@SD" tvg-country="US" group-title="Geral",Access Nashua
+https://livestream.telvue.com/nashuanh1/f7b44cfafd5c52223d5498196c8a2e7b.sdp/playlist.m3u8
+#EXTINF:-1 tvg-chno="871" tvg-id="AccessVisionChannel16.us@SD" tvg-country="US" group-title="Geral",AccessVision Channel 16
+https://livestream.telvue.com/accvision1/f7b44cfafd5c52223d5498196c8a2e7b.sdp/playlist.m3u8
+#EXTINF:-1 tvg-chno="872" tvg-id="AFTV.us@SD" tvg-country="US" group-title="Geral",AFTV
+https://livestream.telvue.com/accframingham1/f7b44cfafd5c52223d5498196c8a2e7b.sdp/playlist.m3u8
+#EXTINF:-1 tvg-chno="873" tvg-id="Akaku53.us@SD" tvg-country="US" group-title="Geral",Akaku 53 (Hawaii)
+https://castus-vod-dev.s3.amazonaws.com/vod_clients/akaku/live/ch1/video.m3u8
+#EXTINF:-1 tvg-chno="874" tvg-id="Akaku54.us@SD" tvg-country="US" group-title="Geral",Akaku 54 (Hawaii)
+https://castus-vod-dev.s3.amazonaws.com/vod_clients/akaku/live/ch2/video.m3u8
+#EXTINF:-1 tvg-chno="875" tvg-id="Akaku55.us@SD" tvg-country="US" group-title="Geral",Akaku 55 (Hawaii)
+https://castus-vod-dev.s3.amazonaws.com/vod_clients/akaku/live/ch3/video.m3u8
+#EXTINF:-1 tvg-chno="876" tvg-id="AmericaTeVe.us" tvg-logo="https://pbs.twimg.com/profile_images/2067373416173260801/9cUCY5wX_200x200.jpg" tvg-country="US" group-title="Geral",America TeVe
+https://live.gideo.video/americateve2/master.m3u8
+#EXTINF:-1 tvg-chno="877" tvg-id="AMGATV.us@SD" tvg-country="US" group-title="Geral",Amga TV [Not 24/7]
+https://streamer1.connectto.com/AMGA_WEB_1202/playlist.m3u8
+#EXTINF:-1 tvg-chno="878" tvg-id="AWEPlus.us@SD" tvg-country="US" group-title="Geral",AWE Plus
+https://a-cdn.herringnetwork.com/affiliate/awee/playlist.m3u8
+#EXTINF:-1 tvg-chno="879" tvg-id="BATVPublicChannel.us@SD" tvg-country="US" group-title="Geral",BATV Public Channel
+https://livestream.telvue.com/billerica1/f7b44cfafd5c52223d5498196c8a2e7b.sdp/playlist.m3u8
+#EXTINF:-1 tvg-chno="880" tvg-id="BBCHome.us" tvg-logo="https://i.imgur.com/Ii8DX1x.png" tvg-country="US" group-title="Geral",BBC Home
+https://service-stitcher.clusters.pluto.tv/v1/stitch/embed/hls/channel/5fb5836fe745b600070fc743/master.m3u8?deviceId=channel&deviceModel=web&deviceVersion=1.0&appVersion=1.0&deviceType=rokuChannel&deviceMake=rokuChannel&deviceDNT=1&advertisingId=channel&embedPartner=rokuChannel&appName=rokuchannel&is_lat=1&bmodel=bm1&content=channel&platform=web&tags=ROKU_CONTENT_TAGS&coppa=false&content_type=livefeed&rdid=channel&genre=ROKU_ADS_CONTENT_GENRE&content_rating=ROKU_ADS_CONTENT_RATING&studio_id=viacom&channel_id=channel
+#EXTINF:-1 tvg-chno="881" tvg-id="BerksCommunityTV.us@SD" tvg-country="US" group-title="Geral",Berks Community TV
+https://livestream.telvue.com/berkscmttv2/f7b44cfafd5c52223d5498196c8a2e7b.sdp/playlist.m3u8
+#EXTINF:-1 tvg-chno="882" tvg-id="BestofBATVChannel.us@SD" tvg-country="US" group-title="Geral",Best of BATV Channel
+https://livestream.telvue.com/billerica4/f7b44cfafd5c52223d5498196c8a2e7b.sdp/playlist.m3u8
+#EXTINF:-1 tvg-chno="883" tvg-id="BIGCivicChannel.us@SD" tvg-country="US" group-title="Geral",BIG Civic Channel
+https://reflect-brookline-interactive-group.cablecast.tv/live-5/live/stream-2/live.m3u8
+#EXTINF:-1 tvg-chno="884" tvg-id="BIGCommunityChannel.us@SD" tvg-country="US" group-title="Geral",BIG Community Channel
+https://reflect-brookline-interactive-group.cablecast.tv/live-4/live/stream-1/live.m3u8
+#EXTINF:-1 tvg-chno="885" tvg-id="BigTenNetwork.us@SD" tvg-country="US" group-title="Geral",Big Ten Network
+http://23.237.104.106:8080/USA_BTN/index.m3u8
+#EXTINF:-1 tvg-chno="886" tvg-id="Binge.us@SD" tvg-country="US" group-title="Geral",Binge
+https://videostack1.cdnstream1.com:1936/binge-tv/binge-tv/playlist.m3u8
+#EXTINF:-1 tvg-chno="887" tvg-id="BloombergTelevision.us" tvg-logo="https://i.imgur.com/VnCcH73.png" tvg-country="US" group-title="Geral",Bloomberg
+https://bloomberg.com/media-manifest/streams/us.m3u8
+#EXTINF:-1 tvg-chno="888" tvg-id="BATV.us@SD" tvg-country="US" group-title="Geral",Bloomfield Access TV Channel 5
+https://reflect-batv.cablecast.tv/live-5/live/live.m3u8
+#EXTINF:-1 tvg-chno="889" tvg-id="BMCHDTV.us@SD" tvg-country="US" group-title="Geral",BMC-HD TV
+https://livestream.telvue.com/belmontmedia4/f7b44cfafd5c52223d5498196c8a2e7b.sdp/playlist.m3u8
+#EXTINF:-1 tvg-chno="890" tvg-logo="https://i.imgur.com/JBEM8lP.png" tvg-country="US" group-title="Geral",Botflix TV
+https://hls.botflix.tv/tv/index.m3u8
+#EXTINF:-1 tvg-chno="891" tvg-id="Bounce.us@SD" tvg-country="US" group-title="Geral",Bounce
+http://23.237.104.106:8080/USA_BOUNCE/index.m3u8
+#EXTINF:-1 tvg-chno="892" tvg-id="Bravo.us@East" tvg-country="US" group-title="Geral",Bravo
+http://41.205.93.154/BRAVO/index.m3u8
+#EXTINF:-1 tvg-chno="893" tvg-id="BXOmni.us@SD" tvg-country="US" group-title="Geral",BX Omni
+https://reflect-stream-bronxnet.cablecast.tv/live-16/live/stream-1/live.m3u8
+#EXTINF:-1 tvg-chno="894" tvg-id="CANTV19.us@SD" tvg-country="US" group-title="Geral",CAN TV19
+https://cantv.streamguys1.com/cantv/cantv19hls/playlist.m3u8
+#EXTINF:-1 tvg-chno="895" tvg-id="CANTV21.us@SD" tvg-country="US" group-title="Geral",CAN TV21
+https://cantv.streamguys1.com/cantv/cantv21hls/playlist.m3u8
+#EXTINF:-1 tvg-chno="896" tvg-id="CANTV27.us@SD" tvg-country="US" group-title="Geral",CAN TV27
+https://cantv.streamguys1.com/cantv/cantv27hls/playlist.m3u8
+#EXTINF:-1 tvg-chno="897" tvg-id="CANTV36.us@SD" tvg-country="US" group-title="Geral",CAN TV36
+https://cantv.streamguys1.com/cantv/cantv36hls/playlist.m3u8
+#EXTINF:-1 tvg-chno="898" tvg-id="CCX1.us@SD" tvg-country="US" group-title="Geral",CCX1
+http://reflect-ccx.cablecast.tv/live-9/live/stream-1/live.m3u8
+#EXTINF:-1 tvg-chno="899" tvg-id="CelebritySceneTV.us@SD" tvg-country="US" group-title="Geral",Celebrity Scene TV
+https://rpn.bozztv.com/gusa/gusa-celebrityscene/index.m3u8
+#EXTINF:-1 tvg-chno="900" tvg-id="Cheddar.us" tvg-logo="https://graph.facebook.com/cheddar/picture?width=200&height=200" tvg-country="US" group-title="Geral",Cheddar
+https://hls.livecdn.io/cheddar.com/cheddar/playlist.m3u8
+#EXTINF:-1 tvg-chno="901" tvg-id="ComercioTV.us@SD" tvg-country="US" group-title="Geral",Comercio TV
+http://45.70.201.81:8000/play/a014/index.m3u8
+#EXTINF:-1 tvg-chno="902" tvg-id="CVTVChannel192.us@SD" tvg-country="US" group-title="Geral",CVTV Channel 192
+https://livestream.telvue.com/cvtv2/f7b44cfafd5c52223d5498196c8a2e7b.sdp/playlist.m3u8
+#EXTINF:-1 tvg-chno="903" tvg-id="CVTVChannel194.us@SD" tvg-country="US" group-title="Geral",CVTV Channel 194
+https://livestream.telvue.com/cvtv1/f7b44cfafd5c52223d5498196c8a2e7b.sdp/playlist.m3u8
+#EXTINF:-1 tvg-chno="904" tvg-id="DetroitChannel21.us@SD" tvg-country="US" group-title="Geral",Detroit Channel 21
+https://reflect-detroit-vod.cablecast.tv/live-9/live/stream-4/live.m3u8
+#EXTINF:-1 tvg-chno="905" tvg-id="DetroitChannel68.us@SD" tvg-country="US" group-title="Geral",Detroit Channel 68
+https://reflect-detroit-vod.cablecast.tv/live-10/live/stream-5/live.m3u8
+#EXTINF:-1 tvg-chno="906" tvg-id="DHE.us@SD" tvg-country="US" group-title="Geral",DHE
+http://15.204.246.24:8080/DHEHD/index.m3u8
+#EXTINF:-1 tvg-chno="907" tvg-id="DiyaTV.us@SD" tvg-country="US" group-title="Geral",Diya TV
+https://stream.diyatvinc.com/diya.m3u8
+#EXTINF:-1 tvg-chno="908" tvg-id="DryBarComedy.us" tvg-logo="https://i.imgur.com/EldlmTp.png" tvg-country="US" group-title="Geral",Drybar Comedy
+https://drybar-drybarcomedy-1-us.samsung.wurl.tv/playlist.m3u8
+#EXTINF:-1 tvg-chno="909" tvg-country="US" group-title="Geral",Everyday Refresh
+https://qvc-amd-live.akamaized.net/hls/live/2034113/lsqvc6us/master.m3u8
+#EXTINF:-1 tvg-chno="910" tvg-id="ExtremaTV.us@SD" tvg-country="US" group-title="Geral",Extrema TV
+http://livestreamcdn.net:1935/ExtremaTV/ExtremaTV/playlist.m3u8
+#EXTINF:-1 tvg-chno="911" tvg-id="FairgroundAICreatorTV.us@SD" tvg-country="US" group-title="Geral",Fairground AI Creator TV
+https://jmp2.uk/rok-b484db42f3d31b6dc2f604d453c694a0.m3u8
+#EXTINF:-1 tvg-chno="912" tvg-id="FOXLiveNow.us" tvg-logo="https://graph.facebook.com/livenowfox/picture?width=200&height=200" tvg-country="US" group-title="Geral",FOX Live Now
+https://fox-foxnewsnow-vizio.amagi.tv/playlist.m3u8
+#EXTINF:-1 tvg-chno="913" tvg-id="Fox.us@West" tvg-country="US" group-title="Geral",Fox West
+http://stream.cammonitorplus.net/1799/index.m3u8
+#EXTINF:-1 tvg-chno="914" tvg-id="Galavision.us@EastHD" tvg-country="US" group-title="Geral",Galavision East HD [Geo-blocked]
+https://streaming-live-fcdn.api.prd.univisionnow.com/galaeast/galaeast.isml/hls/galaeast.m3u8
+#EXTINF:-1 tvg-chno="915" tvg-id="GanjeHozourTV.us@SD" tvg-country="US" group-title="Geral",Ganj e Hozour TV
+https://media.parvizshahbazi.com/ganjehozour/Main_tv/playlist.m3u8
+#EXTINF:-1 tvg-chno="916" tvg-id="GillettePublicAccessTelevisionChannel190.us@SD" tvg-country="US" group-title="Geral",Gillette Public Access Television Channel 190
+https://securestream11.champds.com/LIVE/GilletteWYLIVE/GilletteWYLIVE.m3u8
+#EXTINF:-1 tvg-chno="917" tvg-country="US" group-title="Geral",GOD TV
+https://ott.god.tv/live/us/master.m3u8
+#EXTINF:-1 tvg-chno="918" tvg-country="US" group-title="Geral",Golden Boy
+https://goldenboy.duckhunting.playout.vju.tv/DuckhuntingTV_GoldenBoy/main.m3u8
+#EXTINF:-1 tvg-chno="919" tvg-id="Golden.mx@Panregional" tvg-country="US" group-title="Geral",Golden TV [Not 24/7]
+https://rpn.bozztv.com/gusa/gusa-goldentv/index.m3u8
+#EXTINF:-1 tvg-chno="920" tvg-id="HBOLatinAmerica.us@SD" tvg-country="US" group-title="Geral",HBO Latin America
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, como Gecko) Chrome/154.0.0.0 Safari/537.36 VLC/3.0.18 LibVLC/3.0.18
+https://streaming.onnethn.com/HBO/playlist.m3u8
+#EXTINF:-1 tvg-chno="921" tvg-id="HBOSignatureLatinAmerica.us@SD" tvg-country="US" group-title="Geral",HBO Signature Latin America
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Safari/537.36 VLC/3.0.18 LibVLC/3.0.18
+https://bantel-cdn1.iptvperu.tv:1936/btnscrtn/hbosignature.stream/chunks.m3u8
+#EXTINF:-1 tvg-chno="922" tvg-id="HBOPlusLatinAmerica.us@SD" tvg-country="US" group-title="Geral",HBO+ Latin America
+http://45.134.141.161:2200/ARG/HBO_HD/index.m3u8
+#EXTINF:-1 tvg-chno="923" tvg-id="HCTVPublicAccessChannel.us@SD" tvg-country="US" group-title="Geral",HCTV Public Access Channel
+https://reflect-hudsonctv.cablecast.tv/live-26/live/stream-5/live.m3u8
+#EXTINF:-1 tvg-chno="924" tvg-id="HeartlandEastern.us" tvg-logo="https://i.imgur.com/a67bbag.png" tvg-country="US" group-title="Geral",Heartland
+https://lukentvlive.vgcdn.net/v1/master/cef183924f24adfa3d5d7601c3a17769082c0c2b/heartland/index.m3u8
+#EXTINF:-1 tvg-chno="925" tvg-id="HisGloryTV.us@SD" tvg-country="US" group-title="Geral",His Glory TV
+https://customer-6itfaqopbksp5p0q.cloudflarestream.com/3972e89fb79bf6d6dd2a16c75455087a/manifest/video.m3u8
+#EXTINF:-1 tvg-chno="926" tvg-country="US" group-title="Geral",InfoWars The Alex Jones Show
+https://freespeech.akamaized.net/hls/live/2024573/live2/playlist.m3u8
+#EXTINF:-1 tvg-chno="927" tvg-country="US" group-title="Geral",InfoWars The American Journal
+https://freespeech.akamaized.net/hls/live/2016873/live3/playlist.m3u8
+#EXTINF:-1 tvg-chno="928" tvg-country="US" group-title="Geral",InfoWars War Room With Owen Shroyer
+https://freespeech.akamaized.net/hls/live/2024574/live4/playlist.m3u8
+#EXTINF:-1 tvg-chno="929" tvg-id="IranNationalRevolutionTV.us@HD" tvg-country="US" group-title="Geral",Iran National Revolution TV
+https://hls.irannrtv.live/hls/stream.m3u8
+#EXTINF:-1 tvg-chno="930" tvg-country="US" group-title="Geral",Jewelry Television Espanol
+https://82934cf9c8696bd2.mediapackage.us-east-1.amazonaws.com/out/v1/72b5a55e4c35445f9e742871aa0aefa2/index.m3u8
+#EXTINF:-1 tvg-chno="931" tvg-id="UniMas.us@KFTRDT" tvg-country="US" group-title="Geral",KFTR-DT1 [Geo-blocked]
+https://streaming-live-fcdn.api.prd.univisionnow.com/kftr/kftr.isml/hls/kftr.m3u8
+#EXTINF:-1 tvg-chno="932" tvg-id="CBS.us@KIROTV" tvg-country="US" group-title="Geral",KIRO-DT1
+https://cdn-ue1-prod.tsv2.amagi.tv/linear/amg00327-coxmediagroup-kirobreaking-ono/playlist.m3u8
+#EXTINF:-1 tvg-chno="933" tvg-id="Univision.us@KMEXDT" tvg-country="US" group-title="Geral",KMEX-DT1 [Geo-blocked]
+https://streaming-live-fcdn.api.prd.univisionnow.com/kmex/kmex.isml/hls/kmex.m3u8
+#EXTINF:-1 tvg-chno="934" tvg-country="US" group-title="Geral",KMSP-DT1
+https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00488-foxdigital-kmsp-lgus/playlist.m3u8
+#EXTINF:-1 tvg-chno="935" tvg-id="NBC.us@KNTV" tvg-country="US" group-title="Geral",KNTV 11.1
+http://50.229.129.155/0.ts
+#EXTINF:-1 tvg-chno="936" tvg-id="KPVMLD251.us@HD" tvg-country="US" group-title="Geral",KPVM Prime TV25
+https://2-fss-1.streamhoster.com/pl_122/206858-4405346-1/playlist.m3u8
+#EXTINF:-1 tvg-chno="937" tvg-id="LittleGuyanaTV.us@SD" tvg-country="US" group-title="Geral",Little Guyana TV
+https://video1.getstreamhosting.com:1936/8122/8122/playlist.m3u8
+#EXTINF:-1 tvg-chno="938" tvg-id="LoveNatureenEspanol.us@SD" tvg-country="US" group-title="Geral",Love Nature en Espanol
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 11.O; Win64; x64) AppleWebKit/537.36 (KHTML, like Geck0) Chrome/102.0.0.0 Safari/537.37
+https://bantel-cdn1.iptvperu.tv:1936/ZyphraCast/love-nature/chunks.m3u8
+#EXTINF:-1 tvg-chno="939" tvg-id="MBC1USA.us@SD" tvg-country="US" group-title="Geral",MBC 1 USA [Geo-blocked]
+https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-1-usa/fdac3a4fc0473f1f56e07ec1d63a4b7b/index.m3u8
+#EXTINF:-1 tvg-chno="940" tvg-id="MBCMasrUSA.us@SD" tvg-country="US" group-title="Geral",MBC Masr USA
+https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-masr-usa/cd8d40acdab28aac0582faa3bd3983f1/index.m3u8
+#EXTINF:-1 tvg-chno="941" tvg-id="MNT.us@WOIO" tvg-country="US" group-title="Geral",MNT WOIO
+https://live-streaming-mcdn.api.graylive.quickplay.com/woio-xos1-input-1/woio-xos1-input-1.isml/woio-xos1-input-1-audio_eng=96000-video=388000.m3u8
+#EXTINF:-1 tvg-chno="942" tvg-id="MonroeCommunityMediaPublicAccessChannel.us@SD" tvg-country="US" group-title="Geral",Monroe Community Media Public Access Channel
+https://reflect-monroe-public-access.cablecast.tv/live-3/live/live.m3u8
+#EXTINF:-1 tvg-chno="943" tvg-id="MontgomeryChannel.us@SD" tvg-country="US" group-title="Geral",Montgomery Channel
+https://reflect-montgomerycommunitymedia.cablecast.tv/live-11/live/stream-4/live.m3u8
+#EXTINF:-1 tvg-chno="944" tvg-id="MRVTVChannel44.us@SD" tvg-country="US" group-title="Geral",MRVTV Channel 44
+https://livestream.telvue.com/madrivervalleytv1/f7b44cfafd5c52223d5498196c8a2e7b.sdp/playlist.m3u8
+#EXTINF:-1 tvg-chno="945" tvg-id="MRVTVChannel45.us@SD" tvg-country="US" group-title="Geral",MRVTV Channel 45
+https://livestream.telvue.com/madrivervalleytv2/f7b44cfafd5c52223d5498196c8a2e7b.sdp/playlist.m3u8
+#EXTINF:-1 tvg-chno="946" tvg-id="NatickPublicAccessChannel.us@SD" tvg-country="US" group-title="Geral",Natick Public Access Channel
+https://livestream.telvue.com/natickpegasus2/f7b44cfafd5c52223d5498196c8a2e7b.sdp/playlist.m3u8
+#EXTINF:-1 tvg-chno="947" tvg-id="NTDTV.us@East" tvg-country="US" group-title="Geral",NTD TV
+https://ntd02.akamaized.net/HD-NY/index.m3u8
+#EXTINF:-1 tvg-chno="948" tvg-id="NTDTVAsiaPacific.us@SD" tvg-country="US" group-title="Geral",NTD TV Asia-Pacific
+https://live.ntdtv.com/aplive200/playlist.m3u8
+#EXTINF:-1 tvg-chno="949" tvg-id="NTDTVCanada.us@East" tvg-country="US" group-title="Geral",NTD TV Canada
+https://live.ntdtv.com/mllive860/playlist.m3u8
+#EXTINF:-1 tvg-chno="950" tvg-id="NTDTVChina.us@SD" tvg-country="US" group-title="Geral",NTD TV China
+https://live.ntdtv.com/cnlive900/playlist.m3u8
+#EXTINF:-1 tvg-chno="951" tvg-id="OvercomersTV.us@SD" tvg-country="US" group-title="Geral",Overcomers TV
+https://glorystartv.live/Overcomers/index.m3u8
+#EXTINF:-1 tvg-chno="952" tvg-id="PayameAfghanTV.us@SD" tvg-country="US" group-title="Geral",Payam-e-Afghan TV [Not 24/7]
+https://g5nl6xx5lpq6-hls-live.5centscdn.com/live1234/2621b29e501b445fabf227b086123b70.sdp/mono.m3u8
+#EXTINF:-1 tvg-chno="953" tvg-id="PBCTapeshTV.us@SD" tvg-country="US" group-title="Geral",PBC Tapesh TV
+https://iptv.tapesh.tv/tapesh/playlist.m3u8
+#EXTINF:-1 tvg-chno="954" tvg-id="PhillyCAM.us@SD" tvg-country="US" group-title="Geral",PhillyCAM
+https://livestream.telvue.com/phillycam1/f7b44cfafd5c52223d5498196c8a2e7b.sdp/playlist.m3u8
+#EXTINF:-1 tvg-chno="955" tvg-id="PixLTV.us@SD" tvg-country="US" group-title="Geral",PixL TV
+https://frndlymsl.akamaized.net/hls/live/2006426/pixlmsl/pixlmsl/playlist.m3u8?hdnts=st=1606053234~exp=3216054041~acl=*~hmac=208d261d9f98d76a5ac30aa2ce51751f88ee50cfc24812b7cbea8b0397489a07
+#EXTINF:-1 tvg-chno="956" tvg-country="US" group-title="Geral",QVC West
+https://qvc-amd-live.akamaized.net/hls/live/2034113/lsqvc1uswest/master.m3u8
+#EXTINF:-1 tvg-chno="957" tvg-id="RadioyTelevisionMarti.us@SD" tvg-country="US" group-title="Geral",Radio y Televisión Martí
+https://ocb-ingest.akamaized.net/hls/live/2037032/tvmc01/playlist.m3u8
+#EXTINF:-1 tvg-chno="958" tvg-id="RAVEspanol.us@SD" tvg-country="US" group-title="Geral",RAV Espanol
+https://stream.weathernationtv.com/RAVESPFreeCast_kejgeuue3876UZE/RAVESPFreeCast.m3u8
+#EXTINF:-1 tvg-chno="959" tvg-id="RealAmericasVoice.us@KPVMLD" tvg-country="US" group-title="Geral",Real America's Voice KPVM-LD
+https://2-fss-2.streamhoster.com/pl_118/206858-4404454-1/playlist.m3u8
+#EXTINF:-1 tvg-chno="960" tvg-id="RetroTVEast.us" tvg-logo="https://i.imgur.com/PNTYOgg.png" tvg-country="US" group-title="Geral",Retro TV
+https://lukentvlive.vgcdn.net/v1/master/cef183924f24adfa3d5d7601c3a17769082c0c2b/retro/index.m3u8
+#EXTINF:-1 tvg-chno="961" tvg-id="RevnTV.us" tvg-logo="https://i.imgur.com/VUhqVgG.png" tvg-country="US" group-title="Geral",Rev'n
+https://lukentvlive.vgcdn.net/v1/master/cef183924f24adfa3d5d7601c3a17769082c0c2b/Revn/index.m3u8
+#EXTINF:-1 tvg-chno="962" tvg-id="Revolt.us@SD" tvg-country="US" group-title="Geral",Revolt
+http://23.237.104.106:8080/USA_REVOLT/index.m3u8
+#EXTINF:-1 tvg-chno="963" tvg-id="RFDTV.us@SD" tvg-country="US" group-title="Geral",RFD-TV
+https://rfdtv-jw.cdn.vustreams.com/live/7cba1a3b-318a-4097-8492-374478370b91/live.isml/7cba1a3b-318a-4097-8492-374478370b91.m3u8
+#EXTINF:-1 tvg-chno="964" tvg-id="RTN.us@SD" tvg-country="US" group-title="Geral",RTN
+http://4.59.210.197:8815/udp/127.0.0.1:6002
+#EXTINF:-1 tvg-chno="965" tvg-id="RTViUS.us@SD" tvg-country="US" group-title="Geral",RTVi US
+https://amg17233-amg17233c1-wisptv-us-6409.playouts.now.amagi.tv/playlist.m3u8
+#EXTINF:-1 tvg-chno="966" tvg-id="RVTV.us@HD" tvg-country="US" group-title="Geral",RVTV
+https://rvtv-on-freecast.b-cdn.net/RVTV-on-Freecast/index.m3u8
+#EXTINF:-1 tvg-chno="967" tvg-id="RVTVCivic.us@SD" tvg-country="US" group-title="Geral",RVTV Civic
+https://livestream.telvue.com/roguevalleycmttv2/f7b44cfafd5c52223d5498196c8a2e7b.sdp/playlist.m3u8
+#EXTINF:-1 tvg-chno="968" tvg-id="RVTVGrantsPass.us@SD" tvg-country="US" group-title="Geral",RVTV Grants Pass
+https://livestream.telvue.com/roguevalleycmttv4/f7b44cfafd5c52223d5498196c8a2e7b.sdp/playlist.m3u8
+#EXTINF:-1 tvg-chno="969" tvg-id="RVTVPrime.us@SD" tvg-country="US" group-title="Geral",RVTV Prime
+https://livestream.telvue.com/roguevalleycmttv1/f7b44cfafd5c52223d5498196c8a2e7b.sdp/playlist.m3u8
+#EXTINF:-1 tvg-chno="970" tvg-id="RVTVVoices.us@SD" tvg-country="US" group-title="Geral",RVTV Voices
+https://livestream.telvue.com/roguevalleycmttv3/f7b44cfafd5c52223d5498196c8a2e7b.sdp/playlist.m3u8
+#EXTINF:-1 tvg-chno="971" tvg-id="ScientologyNetwork.us@SD" tvg-country="US" group-title="Geral",Scientology Network
+https://stream6.scientology.org/master.m3u8
+#EXTINF:-1 tvg-chno="972" tvg-id="SECNetwork.us@SD" tvg-country="US" group-title="Geral",SEC Network
+http://23.237.104.106:8080/USA_SEC_NETWORK/index.m3u8
+#EXTINF:-1 tvg-chno="973" tvg-id="SemillitasTV.us@SD" tvg-country="US" group-title="Geral",Semillitas TV
+http://168.196.127.137:6001/play/a04y/index.m3u8
+#EXTINF:-1 tvg-chno="974" tvg-id="ShemarooBollywood.us@SD" tvg-country="US" group-title="Geral",Shemaroo Bollywood
+https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00864-shemarooenterta-shemabollywood-ono/playlist.m3u8
+#EXTINF:-1 tvg-chno="975" tvg-id="SonyChannelAndes.us@SD" tvg-country="US" group-title="Geral",Sony Channel Andes
+http://15.204.246.24:8080/SonyHD/index.m3u8
+#EXTINF:-1 tvg-chno="976" tvg-id="SonyKALHindi.us@SD" tvg-country="US" group-title="Geral",Sony KAL Hindi
+https://wurlsonypicturestv.global.transmit.live/hls/68deeb1c0238cda82df543dd/v1/spt_sonykal_1/lg_us/latest/main/hls/playlist.m3u8
+#EXTINF:-1 tvg-chno="977" tvg-id="StarzEncoreSpanish.us@East" tvg-country="US" group-title="Geral",Starz Encore Spanish
+http://168.228.44.241:9998/play/a0e1/index.m3u8
+#EXTINF:-1 tvg-chno="978" tvg-id="Starz.us@West" tvg-country="US" group-title="Geral",Starz West
+http://23.237.104.106:8080/USA_STARZ_WEST/index.m3u8
+#EXTINF:-1 tvg-chno="979" tvg-id="StoryTelevision.us@WCIUTV" tvg-country="US" group-title="Geral",Story Television
+https://2-fss-1.streamhoster.com/pl_122/206858-4412976-1/chunklist.m3u8
+#EXTINF:-1 tvg-chno="980" tvg-id="StudioUniversalLatinAmerica.us@Panregional" tvg-country="US" group-title="Geral",Studio Universal Latin America
+http://15.204.246.24:8080/StudioUniversalHD/index.m3u8
+#EXTINF:-1 tvg-chno="981" tvg-id="TBNArmenia.us@SD" tvg-country="US" group-title="Geral",TBN Armenia
+https://164475.gvideo.io/mpegts/164475_650646/master_mpegts.m3u8
+#EXTINF:-1 tvg-chno="982" tvg-id="TBNPacific.us@SD" tvg-country="US" group-title="Geral",TBN Pacific
+https://broadcast.tbnpacific.org.au:4430/stream/TBNPacificTV/playlist.m3u8
+#EXTINF:-1 tvg-chno="983" tvg-id="TBS.us@East" tvg-country="US" group-title="Geral",TBS [Geo-blocked]
+https://turnerlive.warnermediacdn.com/hls/live/2023172/tbseast/slate/VIDEO_0_3564000.m3u8
+#EXTINF:-1 tvg-chno="984" tvg-id="TCMLatinAmerica.us@Panregional" tvg-country="US" group-title="Geral",TCM Latin America
+http://181.78.14.26:4000/play/a04d/index.m3u8
+#EXTINF:-1 tvg-chno="985" tvg-id="TCT.us@SD" tvg-country="US" group-title="Geral",TCT
+https://cdn.jwplayer.com/live/broadcast/frRD2nUK.m3u8
+#EXTINF:-1 tvg-chno="986" tvg-id="TelemundoAlDia.us@HD" tvg-country="US" group-title="Geral",Telemundo Al Dia
+https://d3f4oii5n0oeqi.cloudfront.net/11701/88814573/hls/master.m3u8?ads.xumo_channelId=88814573
+#EXTINF:-1 tvg-chno="987" tvg-id="TelemundoInternacional.us@South" tvg-country="US" group-title="Geral",Telemundo Internacional
+http://45.173.231.22:8000/play/a01h/index.m3u8
+#EXTINF:-1 tvg-chno="988" tvg-id="TheQIndia.us@SD" tvg-country="US" group-title="Geral",The Q India
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36
+http://103.175.73.12:8080/live/25/25_0.m3u8
+#EXTINF:-1 tvg-chno="989" tvg-id="TheWalkTV.us@SD" tvg-country="US" group-title="Geral",The Walk TV
+https://wggstv16.ddns.net:9953/hls/walk1.m3u8
+#EXTINF:-1 tvg-chno="990" tvg-id="TMTV.us@SD" tvg-country="US" group-title="Geral",TM TV
+https://hls.tmtv.live/hls/stream.m3u8
+#EXTINF:-1 tvg-chno="991" tvg-id="TNT.us@East" tvg-country="US" group-title="Geral",TNT [Geo-blocked]
+http://212.5.144.156/tnt/index.m3u8
+#EXTINF:-1 tvg-chno="992" tvg-id="TNTLatinAmerica.us@Center" tvg-country="US" group-title="Geral",TNT Latin America
+http://45.171.64.30:6060/play/a03i/index.m3u8
+#EXTINF:-1 tvg-chno="993" tvg-id="truTV.us@East" tvg-country="US" group-title="Geral",truTV [Geo-blocked]
+https://turnerlive.warnermediacdn.com/hls/live/2023176/trueast/slate/VIDEO_0_3564000.m3u8
+#EXTINF:-1 tvg-chno="994" tvg-id="TSTV.us@SD" tvg-country="US" group-title="Geral",TSTV
+https://reflector.watchtstv.com/hls/livestream.m3u8
+#EXTINF:-1 tvg-chno="995" tvg-id="TUDN.us@SD" tvg-country="US" group-title="Geral",TUDN [Geo-blocked]
+https://streaming-live-fcdn.api.prd.univisionnow.com/tudn/tudn.isml/hls/tudn.m3u8
+#EXTINF:-1 tvg-chno="996" tvg-id="TVHispanic.us@SD" tvg-country="US" group-title="Geral",TV Hispanic [Not 24/7]
+https://livetv.305streamhd.com:3504/live/tvhispaniclive.m3u8
+#EXTINF:-1 tvg-chno="997" tvg-country="US" group-title="Geral",TVS Frontier Network
+https://rpn.bozztv.com/gusa/gusa-tvsfrontier/index.m3u8
+#EXTINF:-1 tvg-chno="998" tvg-id="TVSSelectNetwork.us@SD" tvg-country="US" group-title="Geral",TVS Select Network
+https://rpn.bozztv.com/gusa/gusa-tvsselect/index.m3u8
+#EXTINF:-1 tvg-chno="999" tvg-id="TVSTelevisionNetwork.us@SD" tvg-country="US" group-title="Geral",TVS Television Network
+https://rpn.bozztv.com/gusa/gusa-tvstn/index.m3u8
+#EXTINF:-1 tvg-chno="1000" tvg-id="TVSAPublicChannel.us@SD" tvg-country="US" group-title="Geral",TVSA Public Channel
+https://edge-f.swagit.com/live/sanantoniotx/live-2-a/playlist.m3u8
+#EXTINF:-1 tvg-chno="1001" tvg-id="UniversalTVLatinAmerica.us@Panregional" tvg-country="US" group-title="Geral",Universal TV Latin America
+http://15.204.246.24:8080/UniversalHD/index.m3u8
+#EXTINF:-1 tvg-chno="1002" tvg-id="USANetworkLatinAmerica.us@Panregional" tvg-country="US" group-title="Geral",USA Network Latin America
+http://138.121.15.230:9002/USA/index.m3u8
+#EXTINF:-1 tvg-chno="1003" tvg-id="VBSTV.us@SD" tvg-country="US" group-title="Geral",VBS TV [Not 24/7]
+https://tgn.bozztv.com/vbstvcdn/vbstv/ngrp:vbstv_all/playlist.m3u8
+#EXTINF:-1 tvg-chno="1004" tvg-id="VICETV.us@SD" tvg-country="US" group-title="Geral",VICE TV
+http://23.237.104.106:8080/USA_VICETV/index.m3u8
+#EXTINF:-1 tvg-chno="1005" tvg-id="WHOHTV.us@SD" tvg-country="US" group-title="Geral",Village of Hastings-On-Hudson NY (WHOH-TV)
+https://stream.swagit.com/live-edge/hastingsonhudsonny/smil:std-4x3-1-a/playlist.m3u8
+#EXTINF:-1 tvg-chno="1006" tvg-id="VisionLatinaNetwork.us@SD" tvg-country="US" group-title="Geral",Vision Latina Network
+https://cdn-cloudfront.us-east-1.prod.ingest.aws-infra.dacast.com/live/c1804a4c-ccbf-46e5-87c3-0f8d4a94d9e3/master.m3u8
+#EXTINF:-1 tvg-chno="1007" tvg-id="VSiN.us@SD" tvg-country="US" group-title="Geral",VSiN
+https://vsin-sgrewind.streamguys1.com/scte/live-2k/playlist.m3u8
+#EXTINF:-1 tvg-chno="1008" tvg-id="WATCDT571.us@HD" tvg-country="US" group-title="Geral",WATC TV57
+https://tgn2.bozztv.com/watc57/watc57-1/watc57-1/index.m3u8
+#EXTINF:-1 tvg-chno="1009" tvg-id="WGGSTV161.us@HD" tvg-country="US" group-title="Geral",WGGS-TV 16.1
+https://wggstv16.ddns.net:9953/hls/WGGS1.m3u8
+#EXTINF:-1 tvg-chno="1010" tvg-country="US" group-title="Geral",WGN-DT1
+http://23.237.104.106:8080/USA_WGN/index.m3u8
+#EXTINF:-1 tvg-chno="1011" tvg-id="Whiplash.us@HD" tvg-country="US" group-title="Geral",Whiplash
+https://cdn.whiplash.cc/whiplash/index.m3u8
+#EXTINF:-1 tvg-chno="1012" tvg-id="WhiplashII.us@SD" tvg-country="US" group-title="Geral",Whiplash II
+https://cdn.whiplash.cc/whiplash-2/index.m3u8
+#EXTINF:-1 tvg-chno="1013" tvg-id="iHolyfieldTV.us@WHPSCD" tvg-country="US" group-title="Geral",WHPS Detroit
+https://f-tx-edge-87.christianworldmedia.com/313watkins/mp4:313watkins/playlist.m3u8
+#EXTINF:-1 tvg-chno="1014" tvg-id="WillametteFallsMediaCenter.us@SD" tvg-country="US" group-title="Geral",Willamette Falls Media Center
+https://reflect-greater-clackamas-county-tv.cablecast.tv/live-7/live/stream-4/live.m3u8
+#EXTINF:-1 tvg-chno="1015" tvg-id="WindowTV.us@SD" tvg-country="US" group-title="Geral",Window TV
+https://cdn.whiplash.cc/whiplash-windowtv/index.m3u8
+#EXTINF:-1 tvg-chno="1016" tvg-id="WineWatchesWhiskey.us@HD" tvg-country="US" group-title="Geral",Wine Watches & Whiskey
+https://w3-orka.b-cdn.net/W3-ORKA/index.m3u8
+#EXTINF:-1 tvg-chno="1017" tvg-country="US" group-title="Geral",WNBC-DT1
+https://d368vp0qqzvkid.cloudfront.net/11603/88889709/hls/master.m3u8?ads.xumo_channelId=88889709a&ads.xumo_ifaType=&ads.xumo_providerId=3816&ads.xumo_providerName=NBCNNY
+#EXTINF:-1 tvg-chno="1018" tvg-country="US" group-title="Geral",WRC-DT1
+https://d368vp0qqzvkid.cloudfront.net/11603/88889708/hls/master.m3u8?ads.xumo_channelId=88889708a&ads.xumo_ifaType=&ads.xumo_providerId=3830&ads.xumo_providerName=NBCNWAS
+#EXTINF:-1 tvg-chno="1019" tvg-country="US" group-title="Geral",WSB-DT1
+https://cdn-ue1-prod.tsv2.amagi.tv/linear/amg00327-coxmediagroup-wsbbreakingnews-ono/playlist.m3u8
+#EXTINF:-1 tvg-chno="1020" tvg-id="MegaTV.us@WSBSTV" tvg-country="US" group-title="Geral",WSBS-DT1
+https://mdstrm.com/live-stream-playlist/67ed74e8af482ba71d47fd7b.m3u8
+#EXTINF:-1 tvg-chno="1021" tvg-id="WVVHCD181.us@HD" tvg-country="US" group-title="Geral",WVVH-CD 18.1
+https://2-fss-2.streamhoster.com/pl_138/amlst:207282-6094500/playlist.m3u8
+#EXTINF:-1 tvg-chno="1022" tvg-id="YesNetwork.us@SD" tvg-country="US" group-title="Geral",Yes Network
+http://23.237.104.106:8080/USA_YES_NETWORK/index.m3u8
+#EXTINF:-1 tvg-chno="1023" tvg-id="ZarinTV.us@SD" tvg-country="US" group-title="Geral",Zarin TV
+https://fl1002.bozztv.com/gf-zarintv/index.m3u8
