@@ -1,0 +1,93 @@
+{
+  "generated_utc": "2026-12-07T20:50:27+00:00",
+  "database_channels": 32062,
+  "sources": {
+    "free-tv-br": {
+      "ok": true,
+      "url": "https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_brazil.m3u8",
+      "entries": 11,
+      "new_channels": 9
+    },
+    "free-tv-us": {
+      "ok": true,
+      "url": "https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_usa.m3u8",
+      "entries": 28,
+      "new_channels": 27
+    },
+    "iptv-org-br": {
+      "ok": true,
+      "url": "https://iptv-org.github.io/iptv/countries/br.m3u",
+      "entries": 381,
+      "new_channels": 371
+    },
+    "iptv-org-us": {
+      "ok": true,
+      "url": "https://iptv-org.github.io/iptv/countries/us.m3u",
+      "entries": 1529,
+      "new_channels": 1329
+    },
+    "iptv-org-movies": {
+      "ok": true,
+      "url": "https://iptv-org.github.io/iptv/categories/movies.m3u",
+      "entries": 766,
+      "new_channels": 499
+    },
+    "iptv-org-series": {
+      "ok": true,
+      "url": "https://iptv-org.github.io/iptv/categories/series.m3u",
+      "entries": 473,
+      "new_channels": 205
+    },
+    "iptv-org-music": {
+      "ok": true,
+      "url": "https://iptv-org.github.io/iptv/categories/music.m3u",
+      "entries": 787,
+      "new_channels": 697
+    }
+  },
+  "adult_removed": 0,
+  "duplicates_removed": 835,
+  "invalid_links": 0,
+  "dead_removed": 448,
+  "link_check": {
+    "alive": 2715,
+    "geo": 283,
+    "dead": 508
+  },
+  "greedy-all.m3u": 2689,
+  "greedy-br.m3u": 291,
+  "greedy-us.m3u": 1331,
+  "greedy-world.m3u": 1067,
+  "greedy-filmes.m3u": 574,
+  "greedy-series.m3u": 352,
+  "greedy-clipes.m3u": 644,
+  "by_type": {
+    "Filmes": 535,
+    "Séries": 309,
+    "Infantil": 72,
+    "Animação": 24,
+    "Esportes": 70,
+    "Notícias": 103,
+    "Documentários": 43,
+    "Música": 633,
+    "Religioso": 127,
+    "Clássicos": 29,
+    "Comédia": 36,
+    "Entretenimento": 123,
+    "Culinária": 16,
+    "Estilo de vida": 22,
+    "Educação": 48,
+    "Ciência": 2,
+    "Viagem": 12,
+    "Cultura": 15,
+    "Negócios": 8,
+    "Compras": 13,
+    "Clima": 6,
+    "Família": 8,
+    "Legislativo": 87,
+    "Ar livre": 12,
+    "Relax": 1,
+    "Automóveis": 7,
+    "Geral": 328
+  }
+}

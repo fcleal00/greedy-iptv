@@ -1,0 +1,26 @@
+{
+  "generated_utc": "2026-12-07T20:52:56+00:00",
+  "greedy-filmes-vod.m3u": {
+    "items": 300,
+    "entries": 299,
+    "without_mp4": 1
+  },
+  "greedy-series-vod.m3u": {
+    "items": 60,
+    "entries": 217,
+    "without_mp4": 0
+  },
+  "wikiflix": {
+    "films": 1292,
+    "entries": 1285
+  },
+  "library_of_congress": {
+    "entries": 1288
+  },
+  "desenhos": {
+    "entries": 508
+  },
+  "clipes": {
+    "entries": 164
+  }
+}
