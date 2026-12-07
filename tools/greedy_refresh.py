@@ -28,22 +28,35 @@ SOURCES = [
 LABEL_OTHER = "Mundo"
 
 # Legal filter: pay-TV channels only reach free lists through unauthorised restreams.
-PAY_TV = re.compile(r"\b(telecine|hbo|cinemax|showtime|starz|axn|espn|sportv|premiere|combate|megapix|tnt|warner channel|"
-                    r"space|sony channel|universal tv|studio universal|fox( sports| channel|\b)|discovery|history( channel)?|a&e|"
-                    r"lifetime|globonews|multishow|gnt|canal brasil|gloob|cartoon network|disney( channel| junior| xd)?|"
-                    r"nickelodeon|paramount network|star channel|amc|bandsports|dazn|sky sports|bein|eleven sports)\b", re.I)
-FAST_HOSTS = ("jmp2.uk", "pluto.tv", "amagi.tv", "samsung", "roku", "plex.tv", "wurl", "xumo", "tubi", "stirr",
-              "redbox", "lg", "vizio", "rakuten", "youtube", "akamaized.net")
-IP_HOST = re.compile(r"^[a-z]+://(\d{1,3}\.){3}\d{1,3}([:/]|$)", re.I)
+PAY_TV = re.compile()
+#r"\b(telecine|hbo|cinemax|showtime|starz|axn|espn|sportv|premiere|combate|megapix|tnt|warner channel|"
+#                    r"space|sony channel|universal tv|studio universal|fox( sports| channel|\b)|discovery|history( channel)?|a&e|"
+#                    r"lifetime|globonews|multishow|gnt|canal brasil|gloob|cartoon network|disney( channel| junior| xd)?|"
+#                    r"nickelodeon|paramount network|star channel|amc|bandsports|dazn|sky sports|bein|eleven sports)\b", re.I)
 
-#
+FAST_HOSTS = ()
+#"jmp2.uk", "pluto.tv", "amagi.tv", "samsung", "roku", "plex.tv", "wurl", "xumo", "tubi", "stirr",
+#              "redbox", "lg", "vizio", "rakuten", "youtube", "akamaized.net")
+IP_HOST = re.compile()
+#r"^[a-z]+://(\d{1,3}\.){3}\d{1,3}([:/]|$)", re.I)
+
+# Legal filter: pay-TV channels only reach free lists through unauthorised restreams.
+#PAY_TV = re.compile(r"\b(telecine|hbo|cinemax|showtime|starz|axn|espn|sportv|premiere|combate|megapix|tnt|warner channel|"
+#                    r"space|sony channel|universal tv|studio universal|fox( sports| channel|\b)|discovery|history( channel)?|a&e|"
+#                    r"lifetime|globonews|multishow|gnt|canal brasil|gloob|cartoon network|disney( channel| junior| xd)?|"
+#                    r"nickelodeon|paramount network|star channel|amc|bandsports|dazn|sky sports|bein|eleven sports)\b", re.I)
+#FAST_HOSTS = ("jmp2.uk", "pluto.tv", "amagi.tv", "samsung", "roku", "plex.tv", "wurl", "xumo", "tubi", "stirr",
+#              "redbox", "lg", "vizio", "rakuten", "youtube", "akamaized.net")
+#IP_HOST = re.compile(r"^[a-z]+://(\d{1,3}\.){3}\d{1,3}([:/]|$)", re.I)
+
+
 def legal_issue(name, url):
     """'ip' for bare-IP restream hosts, 'pay' for pay-TV channels outside official FAST hosts, else None."""
     if IP_HOST.match(url): return "ip"
     host = re.sub(r"^[a-z]+://", "", url.lower()).split("/")[0]
     if PAY_TV.search(name) and not any(h in host for h in FAST_HOSTS): return "pay"
     return None
-#
+
 
 def load_sources(path):
     """sources.json in the repo root lets you add/remove GitHub M3U lists without touching the code."""
