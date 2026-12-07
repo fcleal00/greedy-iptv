@@ -14,6 +14,18 @@ import argparse, concurrent.futures as cf, csv, io, json, os, re, sys, urllib.re
 from datetime import datetime, timezone
 
 SOURCES = [
+    {"id": "iptv-br-1", "country": "BR", "enabled": true,
+     "urls": ["https://raw.githubusercontent.com/Ramys/Iptv-Brasil-2026/refs/heads/master/CanaisBR01.m3u8"]},
+    {"id": "iptv-br-2", "country": "BR", "enabled": true,
+     "urls": ["https://raw.githubusercontent.com/Ramys/Iptv-Brasil-2026/refs/heads/master/CanaisBR02.m3u8"]},
+    {"id": "iptv-br-3", "country": "BR", "enabled": true,
+     "urls": ["https://raw.githubusercontent.com/Ramys/Iptv-Brasil-2026/refs/heads/master/CanaisBR03.m3u8"]},
+    {"id": "iptv-br-4", "country": "BR", "enabled": true,
+     "urls": ["https://raw.githubusercontent.com/Ramys/Iptv-Brasil-2026/refs/heads/master/CanaisBR04.m3u8"]},
+    {"id": "free-tv", "country": "*", "enabled": true,
+     "urls": ["https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8"]},    
+    {"id": "iptv-org-us", "country": "US", "enabled": true,
+     "urls": ["https://iptv-org.github.io/iptv/countries/us.m3u", "https://raw.githubusercontent.com/iptv-org/iptv/master/streams/us.m3u"]},  
     {"id": "free-tv-br", "country": "BR", "urls": ["https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_brazil.m3u8"]},
     {"id": "free-tv-us", "country": "US", "urls": ["https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_usa.m3u8"]},
     {"id": "iptv-org-br", "country": "BR", "urls": ["https://iptv-org.github.io/iptv/countries/br.m3u",
@@ -24,6 +36,8 @@ SOURCES = [
     {"id": "iptv-org-movies", "country": "*", "urls": ["https://iptv-org.github.io/iptv/categories/movies.m3u"]},
     {"id": "iptv-org-series", "country": "*", "urls": ["https://iptv-org.github.io/iptv/categories/series.m3u"]},
     {"id": "iptv-org-music", "country": "*", "urls": ["https://iptv-org.github.io/iptv/categories/music.m3u"]},
+    {"id": "movie-br", "country": "*", "enabled": true,
+     "urls": ["https://raw.githubusercontent.com/Ramys/Iptv-Brasil-2026/refs/heads/master/Filmes-Series.m3u8"]},
 ]
 LABEL_OTHER = "Mundo"
 
