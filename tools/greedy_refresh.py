@@ -27,6 +27,34 @@ SOURCES = [
 ]
 LABEL_OTHER = "Mundo"
 
+# Legal filter: pay-TV channels only reach free lists through unauthorised restreams.
+PAY_TV = re.compile(r"\b(telecine|hbo|cinemax|showtime|starz|axn|espn|sportv|premiere|combate|megapix|tnt|warner channel|"
+                    r"space|sony channel|universal tv|studio universal|fox( sports| channel|\b)|discovery|history( channel)?|a&e|"
+                    r"lifetime|globonews|multishow|gnt|canal brasil|gloob|cartoon network|disney( channel| junior| xd)?|"
+                    r"nickelodeon|paramount network|star channel|amc|bandsports|dazn|sky sports|bein|eleven sports)\b", re.I)
+FAST_HOSTS = ("jmp2.uk", "pluto.tv", "amagi.tv", "samsung", "roku", "plex.tv", "wurl", "xumo", "tubi", "stirr",
+              "redbox", "lg", "vizio", "rakuten", "youtube", "akamaized.net")
+IP_HOST = re.compile(r"^[a-z]+://(\d{1,3}\.){3}\d{1,3}([:/]|$)", re.I)
+
+
+def legal_issue(name, url):
+    """'ip' for bare-IP restream hosts, 'pay' for pay-TV channels outside official FAST hosts, else None."""
+    if IP_HOST.match(url): return "ip"
+    host = re.sub(r"^[a-z]+://", "", url.lower()).split("/")[0]
+    if PAY_TV.search(name) and not any(h in host for h in FAST_HOSTS): return "pay"
+    return None
+
+
+def load_sources(path):
+    """sources.json in the repo root lets you add/remove GitHub M3U lists without touching the code."""
+    global SOURCES
+    if not path or not os.path.exists(path): return
+    with open(path, encoding="utf-8") as f: cfg = json.load(f)
+    lists = [x for x in cfg.get("playlists", []) if x.get("enabled", True) and x.get("urls")]
+    if lists: SOURCES = [{"id": x["id"], "country": x.get("country", "*"), "urls": x["urls"]} for x in lists]
+    for n in cfg.get("blocked_names", []): BLOCKED.append(n.lower())
+BLOCKED = []
+
 
 def country_of(src, tvg_id):
     if src["country"] != "*":
@@ -125,7 +153,11 @@ def check(url, timeout=10):
         return "dead"
 
 
-def to_m3u(chs, epg=EPG_US):
+REPO = os.environ.get("GITHUB_REPOSITORY")   # set by GitHub Actions, e.g. fcleal00/greedy-iptv
+OWN_EPG = f"https://raw.githubusercontent.com/{REPO}/main/playlists/epg.xml.gz" if REPO else EPG_US
+
+
+def to_m3u(chs, epg=OWN_EPG):
     lines = [f'#EXTM3U x-tvg-url="{epg}"']
     for n, c in enumerate(chs, 1):
         tags = [f'tvg-chno="{n}"']
@@ -140,18 +172,33 @@ def to_m3u(chs, epg=EPG_US):
     return "\n".join(lines) + "\n"
 
 
+def write_index(out, report=None):
+    """index.json: what the app loads at startup (lists, on-demand files, guide) and when it was built."""
+    files = sorted(f for f in os.listdir(out) if f.endswith((".m3u", ".xml.gz")))
+    idx = {"generated_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+           "live": [f for f in files if f.endswith(".m3u") and not f.endswith("-vod.m3u")],
+           "vod": [f for f in files if f.endswith("-vod.m3u")],
+           "epg": [f for f in files if f.endswith(".xml.gz")]}
+    if report: idx["channels"] = report.get("greedy-all.m3u", 0)
+    with open(os.path.join(out, "index.json"), "w") as f: json.dump(idx, f, indent=2)
+    return idx
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="playlists")
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--drop-geo", action="store_true")
     ap.add_argument("--workers", type=int, default=24)
+    ap.add_argument("--sources", default="sources.json")
     a = ap.parse_args()
+    load_sources(a.sources)
 
     db = load_database()
     report = {"generated_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
               "database_channels": len(db), "sources": {}, "adult_removed": 0,
-              "duplicates_removed": 0, "invalid_links": 0}
+              "duplicates_removed": 0, "invalid_links": 0,
+              "unauthorised_removed": {"ip": 0, "pay": 0, "blocked": 0}}
     merged, seen_url, seen_id = [], set(), {}
     for src in SOURCES:
         text = used = err = None
@@ -169,6 +216,8 @@ def main():
             if a.drop_geo and geo: continue
             clean = re.sub(r"\s*(\[(Geo-blocked|Not 24/7)\]|[ⒼⓈⓎ])", "", name).strip()
             clean = re.sub(r"\s*\((\d{3,4}p|SD|HD)\)$", "", clean).strip() or name
+            issue = legal_issue(clean, url) or ("blocked" if any(b in clean.lower() for b in BLOCKED) else None)
+            if issue: report["unauthorised_removed"][issue] += 1; continue
             typ, types, nsfw = classify(clean, at.get("tvg-id", ""), at.get("group-title", ""), db)
             if nsfw: report["adult_removed"] += 1; continue
             key = url.split("?")[0].rstrip("/").lower()
@@ -213,9 +262,13 @@ def main():
         with open(os.path.join(a.out, fn), "w", encoding="utf-8") as f: f.write(to_m3u(chs))
         report[fn] = len(chs)
     report["by_type"] = {t: sum(1 for c in merged if c["type"] == t) for t in order if any(c["type"] == t for c in merged)}
+    write_index(a.out, report)
     with open(os.path.join(a.out, "report.json"), "w") as f: json.dump(report, f, indent=2, ensure_ascii=False)
     print(json.dumps({k: v for k, v in report.items() if k != "sources"}, ensure_ascii=False))
 
 
 if __name__ == "__main__":
-    main()
+    if sys.argv[1:2] == ["--index-only"]:
+        print(json.dumps(write_index(sys.argv[2] if len(sys.argv) > 2 else "playlists")))
+    else:
+        main()
