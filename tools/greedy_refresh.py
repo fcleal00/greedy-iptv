@@ -35,13 +35,13 @@ SOURCES = [
 LABEL_OTHER = "Mundo"
 
 # Legal filter: pay-TV channels only reach free lists through unauthorised restreams.
-PAY_TV = re.compile(r"\b(XXX)\b", re.I)
+PAY_TV = re.compile(r"\b(xxx)\b", re.I)
 #r"\b(telecine|hbo|cinemax|showtime|starz|axn|espn|sportv|premiere|combate|megapix|tnt|warner channel|"
 #                    r"space|sony channel|universal tv|studio universal|fox( sports| channel|\b)|discovery|history( channel)?|a&e|"
 #                    r"lifetime|globonews|multishow|gnt|canal brasil|gloob|cartoon network|disney( channel| junior| xd)?|"
 #                    r"nickelodeon|paramount network|star channel|amc|bandsports|dazn|sky sports|bein|eleven sports)\b", re.I)
 
-FAST_HOSTS = ("XXX.tv)
+FAST_HOSTS = ("xxx.tv")
 #"jmp2.uk", "pluto.tv", "amagi.tv", "samsung", "roku", "plex.tv", "wurl", "xumo", "tubi", "stirr",
 #              "redbox", "lg", "vizio", "rakuten", "youtube", "akamaized.net")
 IP_HOST = re.compile(r"^[a-z]+://(\d{1,3}\.){3}\d{1,3}([:/]|$)", re.I)
