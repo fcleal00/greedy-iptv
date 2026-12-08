@@ -11,8 +11,6 @@
      "urls": ["https://raw.githubusercontent.com/Ramys/Iptv-Brasil-2026/refs/heads/master/CanaisBR04.m3u8"]},
     {"id": "movie-br", "country": "*", "enabled": true,
      "urls": ["https://raw.githubusercontent.com/Ramys/Iptv-Brasil-2026/refs/heads/master/Filmes-Series.m3u8"]},
-    {"id": "free-tv", "country": "*", "enabled": true,
-     "urls": ["https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8"]},
     {"id": "free-tv-br", "country": "BR", "enabled": true,
      "urls": ["https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_brazil.m3u8"]},
     {"id": "free-tv-us", "country": "US", "enabled": true,
