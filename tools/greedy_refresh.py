@@ -34,16 +34,16 @@ SOURCES = [
 LABEL_OTHER = "Mundo"
 
 # Legal filter: pay-TV channels only reach free lists through unauthorised restreams.
-PAY_TV = re.compile(r"\b(xxx)\b", re.I)
+#PAY_TV = re.compile(r"\b(xxx)\b", re.I)
 #r"\b(telecine|hbo|cinemax|showtime|starz|axn|espn|sportv|premiere|combate|megapix|tnt|warner channel|"
 #                    r"space|sony channel|universal tv|studio universal|fox( sports| channel|\b)|discovery|history( channel)?|a&e|"
 #                    r"lifetime|globonews|multishow|gnt|canal brasil|gloob|cartoon network|disney( channel| junior| xd)?|"
 #                    r"nickelodeon|paramount network|star channel|amc|bandsports|dazn|sky sports|bein|eleven sports)\b", re.I)
 
-FAST_HOSTS = ("xxx.tv")
+#FAST_HOSTS = ("xxx.tv")
 #"jmp2.uk", "pluto.tv", "amagi.tv", "samsung", "roku", "plex.tv", "wurl", "xumo", "tubi", "stirr",
 #              "redbox", "lg", "vizio", "rakuten", "youtube", "akamaized.net")
-IP_HOST = re.compile(r"^[a-z]+://(\d{1,3}\.){3}\d{1,3}([:/]|$)", re.I)
+#IP_HOST = re.compile(r"^[a-z]+://(\d{1,3}\.){3}\d{1,3}([:/]|$)", re.I)
 
 # Legal filter: pay-TV channels only reach free lists through unauthorised restreams.
 #PAY_TV = re.compile(r"\b(telecine|hbo|cinemax|showtime|starz|axn|espn|sportv|premiere|combate|megapix|tnt|warner channel|"
@@ -55,12 +55,12 @@ IP_HOST = re.compile(r"^[a-z]+://(\d{1,3}\.){3}\d{1,3}([:/]|$)", re.I)
 #IP_HOST = re.compile(r"^[a-z]+://(\d{1,3}\.){3}\d{1,3}([:/]|$)", re.I)
 
 
-def legal_issue(name, url):
-    """'ip' for bare-IP restream hosts, 'pay' for pay-TV channels outside official FAST hosts, else None."""
-    if IP_HOST.match(url): return "ip"
-    host = re.sub(r"^[a-z]+://", "", url.lower()).split("/")[0]
-    if PAY_TV.search(name) and not any(h in host for h in FAST_HOSTS): return "pay"
-    return None
+#def legal_issue(name, url):
+#    """'ip' for bare-IP restream hosts, 'pay' for pay-TV channels outside official FAST hosts, else None."""
+#    if IP_HOST.match(url): return "ip"
+#    host = re.sub(r"^[a-z]+://", "", url.lower()).split("/")[0]
+#    if PAY_TV.search(name) and not any(h in host for h in FAST_HOSTS): return "pay"
+#    return None
 
 
 def load_sources(path):
@@ -215,8 +215,12 @@ def main():
     db = load_database()
     report = {"generated_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
               "database_channels": len(db), "sources": {}, "adult_removed": 0,
-              "duplicates_removed": 0, "invalid_links": 0,
-              "unauthorised_removed": {"ip": 0, "pay": 0, "blocked": 0}}
+              "duplicates_removed": 0, "invalid_links": 0,}
+    #          "unauthorised_removed": {"ip": 0, "pay": 0, "blocked": 0}}
+    #report = {"generated_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+    #          "database_channels": len(db), "sources": {}, "adult_removed": 0,
+    #          "duplicates_removed": 0, "invalid_links": 0,
+    #          "unauthorised_removed": {"ip": 0, "pay": 0, "blocked": 0}}
     merged, seen_url, seen_id = [], set(), {}
     for src in SOURCES:
         text = used = err = None
@@ -234,8 +238,8 @@ def main():
             if a.drop_geo and geo: continue
             clean = re.sub(r"\s*(\[(Geo-blocked|Not 24/7)\]|[ⒼⓈⓎ])", "", name).strip()
             clean = re.sub(r"\s*\((\d{3,4}p|SD|HD)\)$", "", clean).strip() or name
-            issue = legal_issue(clean, url) or ("blocked" if any(b in clean.lower() for b in BLOCKED) else None)
-            if issue: report["unauthorised_removed"][issue] += 1; continue
+            #issue = legal_issue(clean, url) or ("blocked" if any(b in clean.lower() for b in BLOCKED) else None)
+            #if issue: report["unauthorised_removed"][issue] += 1; continue
             typ, types, nsfw = classify(clean, at.get("tvg-id", ""), at.get("group-title", ""), db)
             if nsfw: report["adult_removed"] += 1; continue
             key = url.split("?")[0].rstrip("/").lower()
