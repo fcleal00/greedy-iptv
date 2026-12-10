@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-10T06:52:46+00:00",
+  "generated_utc": "2026-12-10T19:52:45+00:00",
   "greedy-filmes-vod.m3u": {
     "items": 300,
     "entries": 299,
@@ -11,14 +11,13 @@
     "without_mp4": 0
   },
   "wikiflix": {
-    "films": 1292,
-    "entries": 1285
+    "error": "HTTP Error 429: Aggressively rate-limiting to 1 req / min - this rule was created during active wdqs outage (797a132)"
   },
   "library_of_congress": {
-    "error": "IncompleteRead(1446 bytes read, 1122098 more expected)"
+    "error": "HTTP Error 404: Not Found"
   },
   "desenhos": {
-    "entries": 508
+    "error": "HTTP Error 429: Aggressively rate-limiting to 1 req / min - this rule was created during active wdqs outage (797a132)"
   },
   "clipes": {
     "entries": 164
