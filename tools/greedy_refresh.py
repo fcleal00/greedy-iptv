@@ -32,6 +32,12 @@ SOURCES = [
                                                    "https://raw.githubusercontent.com/iptv-org/iptv/master/streams/br.m3u"]},
     {"id": "iptv-org-us", "country": "US", "urls": ["https://iptv-org.github.io/iptv/countries/us.m3u",
                                                    "https://raw.githubusercontent.com/iptv-org/iptv/master/streams/us.m3u"]},
+    {"id": "iptv-br-1", "country": "BR", "urls": ["https://raw.githubusercontent.com/Ramys/Iptv-Brasil-2026/refs/heads/master/CanaisBR01.m3u8"]},
+    {"id": "iptv-br-2", "country": "BR", "urls": ["https://raw.githubusercontent.com/Ramys/Iptv-Brasil-2026/refs/heads/master/CanaisBR02.m3u8"]},
+    {"id": "iptv-br-3", "country": "BR", "urls": ["https://raw.githubusercontent.com/Ramys/Iptv-Brasil-2026/refs/heads/master/CanaisBR03.m3u8"]},
+    {"id": "iptv-br-4", "country": "BR", "urls": ["https://raw.githubusercontent.com/Ramys/Iptv-Brasil-2026/refs/heads/master/CanaisBR04.m3u8"]},
+    {"id": "iptv-org-us", "country": "US", "urls": ["https://iptv-org.github.io/iptv/countries/us.m3u", "https://raw.githubusercontent.com/iptv-org/iptv/master/streams/us.m3u"]},  
+    {"id": "free-tv-br", "country": "BR", "urls": ["https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_brazil.m3u8"]},
     # world-wide movie and series channels (country taken from the tvg-id suffix)
     {"id": "iptv-org-movies", "country": "*", "urls": ["https://iptv-org.github.io/iptv/categories/movies.m3u"]},
     {"id": "iptv-org-series", "country": "*", "urls": ["https://iptv-org.github.io/iptv/categories/series.m3u"]},
@@ -51,13 +57,13 @@ LABEL_OTHER = "Mundo"
 #      \b = início/fim de palavra · | = "ou" · re.I = ignora maiúsculas/minúsculas.
 #    Atenção: re.compile() precisa SEMPRE de um padrão dentro dos parênteses; vazio dá erro.
 # Legal filter: pay-TV channels only reach free lists through unauthorised restreams.
-PAY_TV = re.compile(r"\b(telecine|hbo|cinemax|showtime|starz|axn|espn|sportv|premiere|combate|megapix|tnt|warner channel|"
-                    r"space|sony channel|universal tv|studio universal|fox( sports| channel|\b)|discovery|history( channel)?|a&e|"
-                    r"lifetime|globonews|multishow|gnt|canal brasil|gloob|cartoon network|disney( channel| junior| xd)?|"
-                    r"nickelodeon|paramount network|star channel|amc|bandsports|dazn|sky sports|bein|eleven sports)\b", re.I)
-FAST_HOSTS = ("jmp2.uk", "pluto.tv", "amagi.tv", "samsung", "roku", "plex.tv", "wurl", "xumo", "tubi", "stirr",
-              "redbox", "lg", "vizio", "rakuten", "youtube", "akamaized.net")
-IP_HOST = re.compile(r"^[a-z]+://(\d{1,3}\.){3}\d{1,3}([:/]|$)", re.I)
+#PAY_TV = re.compile(r"\b(telecine|hbo|cinemax|showtime|starz|axn|espn|sportv|premiere|combate|megapix|tnt|warner channel|"
+#                    r"space|sony channel|universal tv|studio universal|fox( sports| channel|\b)|discovery|history( channel)?|a&e|"
+#                    r"lifetime|globonews|multishow|gnt|canal brasil|gloob|cartoon network|disney( channel| junior| xd)?|"
+#                    r"nickelodeon|paramount network|star channel|amc|bandsports|dazn|sky sports|bein|eleven sports)\b", re.I)
+#FAST_HOSTS = ("jmp2.uk", "pluto.tv", "amagi.tv", "samsung", "roku", "plex.tv", "wurl", "xumo", "tubi", "stirr",
+#              "redbox", "lg", "vizio", "rakuten", "youtube", "akamaized.net")
+#IP_HOST = re.compile(r"^[a-z]+://(\d{1,3}\.){3}\d{1,3}([:/]|$)", re.I)
 # 📘 3) XTREAM_PANEL: formato de painel "Xtream Codes" de IPTV revendido, com usuário e senha no link:
 #       http://servidor:80/USUARIO/SENHA/81599.ts        (canal ao vivo)
 #       http://servidor:80/movie/USUARIO/SENHA/123.mp4   (filme)   /series/... (episódio)
@@ -65,19 +71,19 @@ IP_HOST = re.compile(r"^[a-z]+://(\d{1,3}\.){3}\d{1,3}([:/]|$)", re.I)
 #    (O app continua aceitando um Xtream SEU, contratado, pela aba Listas → Xtream.)
 #    \d{1,7} = id de 1 a 7 dígitos; (?!streams?/) evita confundir com servidores de vídeo legítimos
 #    (Wowza, Ant Media) que usam caminhos parecidos, como /live/tvhugo/stream/2.m3u8.
-XTREAM_PANEL = re.compile(r"^https?://[^/]+(/(movie|series)/[^/]+/[^/]+/\d{1,7}\.\w+"
-                          r"|:\d+/(live/)?[^/]+/(?!streams?/)[^/]+/\d{1,7}(\.ts|\.m3u8)?)$", re.I)
+#XTREAM_PANEL = re.compile(r"^https?://[^/]+(/(movie|series)/[^/]+/[^/]+/\d{1,7}\.\w+"
+#                          r"|:\d+/(live/)?[^/]+/(?!streams?/)[^/]+/\d{1,7}(\.ts|\.m3u8)?)$", re.I)
 
 
 # 📘 Função = bloco de código reutilizável. Recebe o nome e o link do canal e devolve
 #    o motivo do bloqueio ("ip", "xtream" ou "pay") ou None (Python para "nada") quando está tudo certo.
-def legal_issue(name, url):
-    """'ip' for bare-IP restream hosts, 'pay' for pay-TV channels outside official FAST hosts, else None."""
-    if IP_HOST.match(url): return "ip"
-    if XTREAM_PANEL.match(url): return "xtream"
-    host = re.sub(r"^[a-z]+://", "", url.lower()).split("/")[0]
-    if PAY_TV.search(name) and not any(h in host for h in FAST_HOSTS): return "pay"
-    return None
+#def legal_issue(name, url):
+#    """'ip' for bare-IP restream hosts, 'pay' for pay-TV channels outside official FAST hosts, else None."""
+#    if IP_HOST.match(url): return "ip"
+#    if XTREAM_PANEL.match(url): return "xtream"
+#    host = re.sub(r"^[a-z]+://", "", url.lower()).split("/")[0]
+#    if PAY_TV.search(name) and not any(h in host for h in FAST_HOSTS): return "pay"
+#    return None
 
 
 # 📘 Lê o sources.json. json.load() converte o texto JSON (true/false) em Python (True/False)
@@ -262,8 +268,8 @@ def main():
             clean = re.sub(r"\s*\((\d{3,4}p|SD|HD)\)$", "", clean).strip() or name
             # 📘 Cada canal passa pelo filtro legal antes de ser classificado. Se tiver problema,
             #    soma no relatório (report.json → unauthorised_removed) e "continue" pula para o próximo.
-            issue = legal_issue(clean, url) or ("blocked" if any(b in clean.lower() for b in BLOCKED) else None)
-            if issue: report["unauthorised_removed"][issue] += 1; continue
+           # issue = legal_issue(clean, url) or ("blocked" if any(b in clean.lower() for b in BLOCKED) else None)
+           # if issue: report["unauthorised_removed"][issue] += 1; continue
             typ, types, nsfw = classify(clean, at.get("tvg-id", ""), at.get("group-title", ""), db)
             if nsfw: report["adult_removed"] += 1; continue
             key = url.split("?")[0].rstrip("/").lower()
