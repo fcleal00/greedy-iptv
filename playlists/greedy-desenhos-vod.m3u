@@ -1,46 +1,20 @@
 #EXTM3U
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/JackFrost_" group-title="Desenhos",Jack Frost (1934)
-https://archive.org/download/JackFrost_/JackFrost_512kb.mp4
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/Betty_Boop_Baby_Be_Good_1935" group-title="Desenhos",Betty Boop: Baby Be Good (1935)
-https://archive.org/download/Betty_Boop_Baby_Be_Good_1935/Betty_Boop_Baby_Be_Good_1935_512kb.mp4
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/bb_and_grampy" group-title="Desenhos",Betty Boop And Grampy (1935)
-https://archive.org/download/bb_and_grampy/bb_and_grampy_512kb.mp4
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/bb_chess_nuts" group-title="Desenhos",Betty Boop: Chess Nuts (1932)
-https://archive.org/download/bb_chess_nuts/bb_chess_nuts_512kb.mp4
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/bb_happy_you" group-title="Desenhos",Betty Boop: Happy You And Merry Me (1936)
-https://archive.org/download/bb_happy_you/bb_happy_you_512kb.mp4
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/bb_rise_to_fame" group-title="Desenhos",Betty Boop's Rise To Fame (1934)
-https://archive.org/download/bb_rise_to_fame/bb_rise_to_fame_512kb.mp4
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/bb_parade_of_the_wooden_soldiers" group-title="Desenhos",Betty Boop: Parade of the Wooden Soldiers (1933)
-https://archive.org/download/bb_parade_of_the_wooden_soldiers/bb_parade_of_the_wooden_soldiers_512kb.mp4
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/Betty_Boop_Poor_Cinderella_1934" group-title="Desenhos",Betty Boop: Poor Cinderella (1934)
-https://archive.org/download/Betty_Boop_Poor_Cinderella_1934/Betty_Boop_Poor_Cinderella_1934_512kb.mp4
 #EXTINF:-1 tvg-logo="https://archive.org/services/img/Betty_Boops_Ker-Cho_1932" group-title="Desenhos",Betty Boop's Ker-Choo (1932)
 https://archive.org/download/Betty_Boops_Ker-Cho_1932/Betty_Boops_Ker-Cho_1932_512kb.mp4
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/Betty_Boop_The_Scared_Crows_1939" group-title="Desenhos",Betty Boop: The Scared Crows (1939)
-https://archive.org/download/Betty_Boop_The_Scared_Crows_1939/Betty_Boop_The_Scared_Crows_1939_512kb.mp4
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/Betty_Boop_with_Henry_1935" group-title="Desenhos",Betty Boop with Henry  the Funniest Living American (1935)
-https://archive.org/download/Betty_Boop_with_Henry_1935/Betty_Boop_with_Henry_1935_512kb.mp4
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/bb_stop_that_noise" group-title="Desenhos",Betty Boop: Stop That Noise (1935)
-https://archive.org/download/bb_stop_that_noise/bb_stop_that_noise_512kb.mp4
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/Betty_Boop_Whoops_Im_a_Cowboy_1937" group-title="Desenhos",Betty Boop: Whoops! I'm a Cowboy (1937)
-https://archive.org/download/Betty_Boop_Whoops_Im_a_Cowboy_1937/Whoops_Im_a_Cowboy_1937_512kb.mp4
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/bb_house_cleaning_blues" group-title="Desenhos",Betty Boop: House Cleaning Blues (1937)
-https://archive.org/download/bb_house_cleaning_blues/bb_house_cleaning_blues_512kb.mp4
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/YheAirRace" group-title="Desenhos",The Air Race
-https://archive.org/download/YheAirRace/AirRaceThe1933WillieWhopperiwerks.mp4
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/bb_snow_white" group-title="Desenhos",Betty Boop: Snow White (1933)
-https://archive.org/download/bb_snow_white/bb_snow_white_512kb.mp4
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/bb_poor_cinderella" group-title="Desenhos",Betty Boop: Poor Cinderella (1934)
-https://archive.org/download/bb_poor_cinderella/bb_poor_cinderella_512kb.mp4
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/Betty_Boop_Poor_Cinderella_1934" group-title="Desenhos",Betty Boop: Poor Cinderella (1934)
+https://archive.org/download/Betty_Boop_Poor_Cinderella_1934/Betty_Boop_Poor_Cinderella_1934_512kb.mp4
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/bb_parade_of_the_wooden_soldiers" group-title="Desenhos",Betty Boop: Parade of the Wooden Soldiers (1933)
+https://archive.org/download/bb_parade_of_the_wooden_soldiers/bb_parade_of_the_wooden_soldiers_512kb.mp4
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/bb_be_human" group-title="Desenhos",Betty Boop: Be Human (1936)
+https://archive.org/download/bb_be_human/bb_be_human_512kb.mp4
 #EXTINF:-1 tvg-logo="https://archive.org/services/img/Betty_Boop_More_Pep_1936" group-title="Desenhos",Betty Boop: More Pep (1936)
 https://archive.org/download/Betty_Boop_More_Pep_1936/Betty_Boop_More_Pep_1936_512kb.mp4
 #EXTINF:-1 tvg-logo="https://archive.org/services/img/Betty_Boop_Training_Pigeons_1936" group-title="Desenhos",Betty Boop: Training Pigeons (1936)
 https://archive.org/download/Betty_Boop_Training_Pigeons_1936/Betty_Boop_Training_Pigeons_1936_512kb.mp4
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/bb_musical_mountaineers" group-title="Desenhos",Betty Boop: Musical Mountaineers (1939)
-https://archive.org/download/bb_musical_mountaineers/bb_musical_mountaineers_512kb.mp4
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/bb_morning_noon_and_night" group-title="Desenhos",Betty Boop: Morning  Noon And Night (1933)
-https://archive.org/download/bb_morning_noon_and_night/bb_morning_noon_and_night_512kb.mp4
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/Betty_Boop_Whoops_Im_a_Cowboy_1937" group-title="Desenhos",Betty Boop: Whoops! I'm a Cowboy (1937)
+https://archive.org/download/Betty_Boop_Whoops_Im_a_Cowboy_1937/Whoops_Im_a_Cowboy_1937_512kb.mp4
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/Betty_Boop_and_Little_Jimmy_1936" group-title="Desenhos",Betty Boop and Little Jimmy (1936)
+https://archive.org/download/Betty_Boop_and_Little_Jimmy_1936/Betty_Boop_and_Little_Jimmy_1936_512kb.mp4
 #EXTINF:-1 tvg-logo="https://archive.org/services/img/bb_bamboo_isle" group-title="Desenhos",Betty Boop: Bamboo Isle (1932)
 https://archive.org/download/bb_bamboo_isle/bb_bamboo_isle_512kb.mp4
 #EXTINF:-1 tvg-logo="https://archive.org/services/img/bb_ill_be_glad_when_youre_dead" group-title="Desenhos",Betty Boop: I'll Be Glad When You're Dead  You Rascal You (1932)
@@ -49,48 +23,74 @@ https://archive.org/download/bb_ill_be_glad_when_youre_dead/bb_ill_be_glad_when_
 https://archive.org/download/bb_old_man_of_the_mountain/bb_old_man_of_the_mountain_512kb.mp4
 #EXTINF:-1 tvg-logo="https://archive.org/services/img/bb_the_impractical_joker" group-title="Desenhos",Betty Boop: The Impractical Joker (1937)
 https://archive.org/download/bb_the_impractical_joker/bb_the_impractical_joker_512kb.mp4
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/bb_minnie_the_moocher" group-title="Desenhos",Betty Boop: Minnie The Moocher (1932)
-https://archive.org/download/bb_minnie_the_moocher/bb_minnie_the_moocher_512kb.mp4
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/BettyBoopCartoons" group-title="Desenhos",Betty Boop Cartoons
-https://archive.org/download/BettyBoopCartoons/Betty_Boop_A_Song_a_Day_1936_512kb.mp4
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/bb_and_the_little_king" group-title="Desenhos",Betty Boop And The Little King (1936)
+https://archive.org/download/bb_and_the_little_king/bb_and_the_little_king_512kb.mp4
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/bb_stop_that_noise" group-title="Desenhos",Betty Boop: Stop That Noise (1935)
+https://archive.org/download/bb_stop_that_noise/bb_stop_that_noise_512kb.mp4
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/bb_not_now" group-title="Desenhos",Betty Boop: Not Now (1935)
+https://archive.org/download/bb_not_now/bb_not_now_512kb.mp4
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/Betty_Boop_A_Song_a_Day_1936" group-title="Desenhos",Betty Boop: A Song A Day (1936)
+https://archive.org/download/Betty_Boop_A_Song_a_Day_1936/Betty_Boop_A_Song_a_Day_1936_512kb.mp4
 #EXTINF:-1 tvg-logo="https://archive.org/services/img/bb_she_wronged_him_right" group-title="Desenhos",Betty Boop: She Wronged Him Right (1934)
 https://archive.org/download/bb_she_wronged_him_right/bb_she_wronged_him_right_512kb.mp4
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/Betty_Boop_A_Song_A_Day_1936_457" group-title="Desenhos",Betty Boop: A Song A Day (1936)
-https://archive.org/download/Betty_Boop_A_Song_A_Day_1936_457/Betty_Boop_A_Song_a_Day_1936_512kb.mp4
 #EXTINF:-1 tvg-logo="https://archive.org/services/img/Betty_Boop_Is_My_Palm_Read_1932_832" group-title="Desenhos",Betty Boop: Is My Palm Read (1932)
 https://archive.org/download/Betty_Boop_Is_My_Palm_Read_1932_832/Betty_Boop_Is_My_Palm_Read_1932_512kb.mp4
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/Betty_Boop_Baby_Be_Good_1935" group-title="Desenhos",Betty Boop: Baby Be Good (1935)
+https://archive.org/download/Betty_Boop_Baby_Be_Good_1935/Betty_Boop_Baby_Be_Good_1935_512kb.mp4
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/Betty_Boop_The_Scared_Crows_1939" group-title="Desenhos",Betty Boop: The Scared Crows (1939)
+https://archive.org/download/Betty_Boop_The_Scared_Crows_1939/Betty_Boop_The_Scared_Crows_1939_512kb.mp4
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/Cinderella" group-title="Desenhos",CInderella
+https://archive.org/download/Cinderella/CInderella_512kb.mp4
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/Betty_Boop_Is_My_Palm_Read_1932" group-title="Desenhos",Betty Boop: Is My Palm Read (1932)
+https://archive.org/download/Betty_Boop_Is_My_Palm_Read_1932/Betty_Boop_Is_My_Palm_Read_1932_512kb.mp4
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/bb_minnie_the_moocher" group-title="Desenhos",Betty Boop: Minnie The Moocher (1932)
+https://archive.org/download/bb_minnie_the_moocher/bb_minnie_the_moocher_512kb.mp4
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/bb_big_boss" group-title="Desenhos",Betty Boop's Big Boss (1933)
+https://archive.org/download/bb_big_boss/bb_big_boss_512kb.mp4
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/SantasSuprise" group-title="Desenhos",Santa's Surprise (1947)
+https://archive.org/download/SantasSuprise/SantasSuprise_512kb.mp4
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/TheLionTamer_645" group-title="Desenhos",The Lion Tamer
+https://archive.org/download/TheLionTamer_645/TheLionTamer-AmosAndAndy_512kb.mp4
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/Betty_Boop_A_Song_A_Day_1936_457" group-title="Desenhos",Betty Boop: A Song A Day (1936)
+https://archive.org/download/Betty_Boop_A_Song_A_Day_1936_457/Betty_Boop_A_Song_a_Day_1936_512kb.mp4
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/bb_musical_mountaineers" group-title="Desenhos",Betty Boop: Musical Mountaineers (1939)
+https://archive.org/download/bb_musical_mountaineers/bb_musical_mountaineers_512kb.mp4
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/Betty_Boop_with_Henry_1935" group-title="Desenhos",Betty Boop with Henry  the Funniest Living American (1935)
+https://archive.org/download/Betty_Boop_with_Henry_1935/Betty_Boop_with_Henry_1935_512kb.mp4
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/bb_morning_noon_and_night" group-title="Desenhos",Betty Boop: Morning  Noon And Night (1933)
+https://archive.org/download/bb_morning_noon_and_night/bb_morning_noon_and_night_512kb.mp4
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/bb_snow_white" group-title="Desenhos",Betty Boop: Snow White (1933)
+https://archive.org/download/bb_snow_white/bb_snow_white_512kb.mp4
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/bb_betty_in_blunderland" group-title="Desenhos",Betty Boop: Betty in Blunderland (1933)
+https://archive.org/download/bb_betty_in_blunderland/bb_betty_in_blunderland_512kb.mp4
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/bb_swat_the_fly" group-title="Desenhos",Betty Boop: Swat The Fly (1935)
+https://archive.org/download/bb_swat_the_fly/bb_swat_that_fly_512kb.mp4
 #EXTINF:-1 tvg-logo="https://archive.org/services/img/Betty_Boops_Ker_Choo_1932" group-title="Desenhos",Betty Boop's Ker-Choo (1932)
 https://archive.org/download/Betty_Boops_Ker_Choo_1932/Betty_Boops_Ker-Cho_1933_512kb.mp4
 #EXTINF:-1 tvg-logo="https://archive.org/services/img/BettyBoop-IHeared1932" group-title="Desenhos",betty boop - I heared (1932).
 https://archive.org/download/BettyBoop-IHeared1932/BettyBoop-IHeared1932._512kb.mp4
 #EXTINF:-1 tvg-logo="https://archive.org/services/img/Betty_Boops_Crazy_Inventions_1933" group-title="Desenhos",Betty Boop's Crazy Inventions (1933)
 https://archive.org/download/Betty_Boops_Crazy_Inventions_1933/Betty_Boops_Crazy_Inventions_1933_512kb.mp4
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/Cinderella" group-title="Desenhos",CInderella
-https://archive.org/download/Cinderella/CInderella_512kb.mp4
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/bb_be_human" group-title="Desenhos",Betty Boop: Be Human (1936)
-https://archive.org/download/bb_be_human/bb_be_human_512kb.mp4
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/bb_betty_in_blunderland" group-title="Desenhos",Betty Boop: Betty in Blunderland (1933)
-https://archive.org/download/bb_betty_in_blunderland/bb_betty_in_blunderland_512kb.mp4
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/bb_big_boss" group-title="Desenhos",Betty Boop's Big Boss (1933)
-https://archive.org/download/bb_big_boss/bb_big_boss_512kb.mp4
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/bb_not_now" group-title="Desenhos",Betty Boop: Not Now (1935)
-https://archive.org/download/bb_not_now/bb_not_now_512kb.mp4
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/bb_and_the_little_king" group-title="Desenhos",Betty Boop And The Little King (1936)
-https://archive.org/download/bb_and_the_little_king/bb_and_the_little_king_512kb.mp4
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/SantasSuprise" group-title="Desenhos",Santa's Surprise (1947)
-https://archive.org/download/SantasSuprise/SantasSuprise_512kb.mp4
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/bb_swat_the_fly" group-title="Desenhos",Betty Boop: Swat The Fly (1935)
-https://archive.org/download/bb_swat_the_fly/bb_swat_that_fly_512kb.mp4
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/Betty_Boop_A_Song_a_Day_1936" group-title="Desenhos",Betty Boop: A Song A Day (1936)
-https://archive.org/download/Betty_Boop_A_Song_a_Day_1936/Betty_Boop_A_Song_a_Day_1936_512kb.mp4
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/Betty_Boop_Is_My_Palm_Read_1932" group-title="Desenhos",Betty Boop: Is My Palm Read (1932)
-https://archive.org/download/Betty_Boop_Is_My_Palm_Read_1932/Betty_Boop_Is_My_Palm_Read_1932_512kb.mp4
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/Betty_Boop_and_Little_Jimmy_1936" group-title="Desenhos",Betty Boop and Little Jimmy (1936)
-https://archive.org/download/Betty_Boop_and_Little_Jimmy_1936/Betty_Boop_and_Little_Jimmy_1936_512kb.mp4
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/TheLionTamer_645" group-title="Desenhos",The Lion Tamer
-https://archive.org/download/TheLionTamer_645/TheLionTamer-AmosAndAndy_512kb.mp4
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/YheAirRace" group-title="Desenhos",The Air Race
+https://archive.org/download/YheAirRace/AirRaceThe1933WillieWhopperiwerks.mp4
 #EXTINF:-1 tvg-logo="https://archive.org/services/img/RudolphTheRed-nosedReindeer1948" group-title="Desenhos",Rudolph The Red-Nosed Reindeer (1948)
 https://archive.org/download/RudolphTheRed-nosedReindeer1948/RudolphTheRed-nosedReindeer1948_512kb.mp4
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/bb_and_grampy" group-title="Desenhos",Betty Boop And Grampy (1935)
+https://archive.org/download/bb_and_grampy/bb_and_grampy_512kb.mp4
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/bb_chess_nuts" group-title="Desenhos",Betty Boop: Chess Nuts (1932)
+https://archive.org/download/bb_chess_nuts/bb_chess_nuts_512kb.mp4
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/bb_happy_you" group-title="Desenhos",Betty Boop: Happy You And Merry Me (1936)
+https://archive.org/download/bb_happy_you/bb_happy_you_512kb.mp4
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/bb_rise_to_fame" group-title="Desenhos",Betty Boop's Rise To Fame (1934)
+https://archive.org/download/bb_rise_to_fame/bb_rise_to_fame_512kb.mp4
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/bb_house_cleaning_blues" group-title="Desenhos",Betty Boop: House Cleaning Blues (1937)
+https://archive.org/download/bb_house_cleaning_blues/bb_house_cleaning_blues_512kb.mp4
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/BettyBoopCartoons" group-title="Desenhos",Betty Boop Cartoons
+https://archive.org/download/BettyBoopCartoons/Betty_Boop_A_Song_a_Day_1936_512kb.mp4
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/bb_poor_cinderella" group-title="Desenhos",Betty Boop: Poor Cinderella (1934)
+https://archive.org/download/bb_poor_cinderella/bb_poor_cinderella_512kb.mp4
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/JackFrost_" group-title="Desenhos",Jack Frost (1934)
+https://archive.org/download/JackFrost_/JackFrost_512kb.mp4
 #EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Bosko%20the%20Doughboy%20190611%20LTGC.webm?width=240" group-title="Desenhos",Bosko the Doughboy (1931)
 https://commons.wikimedia.org/wiki/Special:FilePath/Bosko%20the%20Doughboy%20190611%20LTGC.webm
 #EXTINF:-1 tvg-logo="https://archive.org/services/img/Fantasmagori" group-title="Desenhos",Fantasmagorie (1908)
@@ -103,14 +103,46 @@ https://commons.wikimedia.org/wiki/Special:FilePath/013%20-%20Jungle%20Rhythm.we
 https://commons.wikimedia.org/wiki/Special:FilePath/Dinner%20Time%20%281928%29.webm
 #EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Katsud%C5%8D%20Shashin%20%281907%29.webm?width=240" group-title="Desenhos",Katsudō Shashin (1907)
 https://commons.wikimedia.org/wiki/Special:FilePath/Katsud%C5%8D%20Shashin%20%281907%29.webm
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/FreshHare_201409" group-title="Desenhos",Fresh Hare (1942)
-https://archive.org/download/FreshHare_201409/FreshHare.mp4
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/steamboat-willie_1928" group-title="Desenhos",Steamboat Willie (1928)
-https://archive.org/download/steamboat-willie_1928/steamboat-willie_1928.ia.mp4
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Springtime%20%281929%29.webm?width=240" group-title="Desenhos",Springtime (1929)
-https://commons.wikimedia.org/wiki/Special:FilePath/Springtime%20%281929%29.webm
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/The%20Barnyard%20Concert%20%281930%29.webm?width=240" group-title="Desenhos",The Barnyard Concert (1930)
-https://commons.wikimedia.org/wiki/Special:FilePath/The%20Barnyard%20Concert%20%281930%29.webm
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/die-abenteuer-des-prinzen-achmed" group-title="Desenhos",Die Abenteuer des Prinzen Achmed (1926)
+https://archive.org/download/die-abenteuer-des-prinzen-achmed/Die%20Abenteuer%20des%20Prinzen%20Achmed.mp4
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Alice%20Solves%20the%20Puzzle%20%281925%29.webm?width=240" group-title="Desenhos",Alice Solves the Puzzle (1925)
+https://commons.wikimedia.org/wiki/Special:FilePath/Alice%20Solves%20the%20Puzzle%20%281925%29.webm
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/The%20Picnic%20%281930%29.webm?width=240" group-title="Desenhos",The Picnic (1930)
+https://commons.wikimedia.org/wiki/Special:FilePath/The%20Picnic%20%281930%29.webm
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Pantry%20Panic.webm?width=240" group-title="Desenhos",Pantry Panic (1941)
+https://commons.wikimedia.org/wiki/Special:FilePath/Pantry%20Panic.webm
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/TheGallopinGaucho" group-title="Desenhos",The Gallopin' Gaucho (1928)
+https://archive.org/download/TheGallopinGaucho/The%20Gallopin%27%20Gaucho.mp4
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/Sinking_of_the_Lusitania" group-title="Desenhos",The Sinking of the Lusitania (1918)
+https://archive.org/download/Sinking_of_the_Lusitania/SinkingOfTheLusitania_512kb.mp4
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Three%20Brothers.ogv?width=240" group-title="Desenhos",Three Brothers (1944)
+https://commons.wikimedia.org/wiki/Special:FilePath/Three%20Brothers.ogv
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/To%20Spring%20%281936%29.webm?width=240" group-title="Desenhos",To Spring (1936)
+https://commons.wikimedia.org/wiki/Special:FilePath/To%20Spring%20%281936%29.webm
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Wacky%20Blackout%20190611%20LTGC.webm?width=240" group-title="Desenhos",Wacky Blackout (1942)
+https://commons.wikimedia.org/wiki/Special:FilePath/Wacky%20Blackout%20190611%20LTGC.webm
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Woos%20Whoopee.webm?width=240" group-title="Desenhos",Felix the Cat Woos Whoopee (1928)
+https://commons.wikimedia.org/wiki/Special:FilePath/Woos%20Whoopee.webm
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/FelixFortyWinks1929" group-title="Desenhos",Forty Winks (1930)
+https://archive.org/download/FelixFortyWinks1929/Felix%20Forty%20Winks%20%5B1929%5D.mp4
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/Betty_Boop_Judge_For_a_Day_1935" group-title="Desenhos",Judge for a Day (1935)
+https://archive.org/download/Betty_Boop_Judge_For_a_Day_1935/Betty_Boop_Judge_For_a_Day_1935_512kb.mp4
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Kapten%20Groggs%20underbara%20resa%20%281916%29.webm?width=240" group-title="Desenhos",Captain Grogg's Wonderful Journey (1916)
+https://commons.wikimedia.org/wiki/Special:FilePath/Kapten%20Groggs%20underbara%20resa%20%281916%29.webm
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/1951.%20%D0%A1%D0%BA%D0%B0%D0%B7%D0%BA%D0%B0%20%D0%BE%20%D0%BC%D0%B5%D1%80%D1%82%D0%B2%D0%BE%D0%B9%20%D1%86%D0%B0%D1%80%D0%B5%D0%B2%D0%BD%D0%B5%20%D0%B8%20%D0%BE%20%D1%81%D0%B5%D0%BC%D0%B8%20%D0%B1%D0%BE%D0%B3%D0%B0%D1%82%D1%8B%D1%80%D1%8F%D1%85.webm?width=240" group-title="Desenhos",The Tale of the Dead Princess and the Seven Knights (1951)
+https://commons.wikimedia.org/wiki/Special:FilePath/1951.%20%D0%A1%D0%BA%D0%B0%D0%B7%D0%BA%D0%B0%20%D0%BE%20%D0%BC%D0%B5%D1%80%D1%82%D0%B2%D0%BE%D0%B9%20%D1%86%D0%B0%D1%80%D0%B5%D0%B2%D0%BD%D0%B5%20%D0%B8%20%D0%BE%20%D1%81%D0%B5%D0%BC%D0%B8%20%D0%B1%D0%BE%D0%B3%D0%B0%D1%82%D1%8B%D1%80%D1%8F%D1%85.webm
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/StoryOfKingMidas" group-title="Desenhos",The Story of King Midas (1953)
+https://archive.org/download/StoryOfKingMidas/StoryOfKingMidas.mp4
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Alice%20in%20the%20Big%20League%20%281927%29%20HD%20%28Dutch%20intertitles%29.webm?width=240" group-title="Desenhos",Alice in the Big League (1927)
+https://commons.wikimedia.org/wiki/Special:FilePath/Alice%20in%20the%20Big%20League%20%281927%29%20HD%20%28Dutch%20intertitles%29.webm
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Battling%20Bosko.ogg?width=240" group-title="Desenhos",Battling Bosko (1932)
+https://commons.wikimedia.org/wiki/Special:FilePath/Battling%20Bosko.ogg
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Bosko%20At%20The%20Zoo.webm?width=240" group-title="Desenhos",Bosko at the Zoo (1932)
+https://commons.wikimedia.org/wiki/Special:FilePath/Bosko%20At%20The%20Zoo.webm
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/The%20Animal%20Olympics%20%281928%29.webm?width=240" group-title="Desenhos",Animal Olympic Games (1928)
+https://commons.wikimedia.org/wiki/Special:FilePath/The%20Animal%20Olympics%20%281928%29.webm
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Censored.ogv?width=240" group-title="Desenhos",Censored (1944)
+https://commons.wikimedia.org/wiki/Special:FilePath/Censored.ogv
 #EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Sinkin-In-The-Bathtub%20Full%20short%20Restored.webm?width=240" group-title="Desenhos",Sinkin' in the Bathtub (1930)
 https://commons.wikimedia.org/wiki/Special:FilePath/Sinkin-In-The-Bathtub%20Full%20short%20Restored.webm
 #EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Sky%20Scrappers%20%281928%29.webm?width=240" group-title="Desenhos",Sky Scrappers (1928)
@@ -137,6 +169,16 @@ https://archive.org/download/silent-tommy-tuckers-tooth/Tommy%20Tucker%27s%20Too
 https://commons.wikimedia.org/wiki/Special:FilePath/Ups%20%27N%20Downs.webm
 #EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/51%20-%20Weary%20Willies%20%28Winkler%2C%201929%29%20%28SILENT%29.webm?width=240" group-title="Desenhos",Weary Willies (1929)
 https://commons.wikimedia.org/wiki/Special:FilePath/51%20-%20Weary%20Willies%20%28Winkler%2C%201929%29%20%28SILENT%29.webm
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/When%20the%20Cat%27s%20Away%20%281929%29.webm?width=240" group-title="Desenhos",When the Cat's Away (1929)
+https://commons.wikimedia.org/wiki/Special:FilePath/When%20the%20Cat%27s%20Away%20%281929%29.webm
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Winter%20%281930%29%20%28SD%29.webm?width=240" group-title="Desenhos",Winter (1930)
+https://commons.wikimedia.org/wiki/Special:FilePath/Winter%20%281930%29%20%28SD%29.webm
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/The%20Ducktators%20190611%20LTGC.webm?width=240" group-title="Desenhos",The Ducktators (1942)
+https://commons.wikimedia.org/wiki/Special:FilePath/The%20Ducktators%20190611%20LTGC.webm
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Tokio%20Jokio%20%281943%29%20Remastered.webm?width=240" group-title="Desenhos",Tokio Jokio (1943)
+https://commons.wikimedia.org/wiki/Special:FilePath/Tokio%20Jokio%20%281943%29%20Remastered.webm
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Le%20Squelette%20Joyeux%20-%20Film%201898.webm?width=240" group-title="Desenhos",The Merry Skeleton (1898)
+https://commons.wikimedia.org/wiki/Special:FilePath/Le%20Squelette%20Joyeux%20-%20Film%201898.webm
 #EXTINF:-1 tvg-logo="https://archive.org/services/img/silent-felix-saves-the-day" group-title="Desenhos",Felix Saves the Day (1921)
 https://archive.org/download/silent-felix-saves-the-day/Felix%20Saves%20the%20Day.mp4
 #EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/1928.%20%D0%92%D0%B0%D0%B2%D0%B8%D0%BB%D0%B0%20%D0%B3%D1%80%D0%BE%D0%B7%D0%BD%D1%8B%D0%B9%20%D0%B8%20%D1%82%D0%B5%D1%82%D0%BA%D0%B0%20%D0%90%D1%80%D0%B8%D0%BD%D0%B0.webm?width=240" group-title="Desenhos",Terrible Vavila and Auntie Arina (1928)
@@ -201,68 +243,22 @@ https://commons.wikimedia.org/wiki/Special:FilePath/Seymour%20Kneitel%20-%20Scre
 https://commons.wikimedia.org/wiki/Special:FilePath/Bill%20Tytla%20-%20Noveltoons%20-%20Hector%27s%20Hectic%20Life%20%281948%29%20%28raw%20HD%20version%29.webm
 #EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Seymour%20Kneitel%20-%20Noveltoons%20-%20Saved%20by%20the%20Bell%20%281950%29%20%28restored%20raw%20HD%20version%29.webm?width=240" group-title="Desenhos",Saved by the Bell (1950)
 https://commons.wikimedia.org/wiki/Special:FilePath/Seymour%20Kneitel%20-%20Noveltoons%20-%20Saved%20by%20the%20Bell%20%281950%29%20%28restored%20raw%20HD%20version%29.webm
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/When%20the%20Cat%27s%20Away%20%281929%29.webm?width=240" group-title="Desenhos",When the Cat's Away (1929)
-https://commons.wikimedia.org/wiki/Special:FilePath/When%20the%20Cat%27s%20Away%20%281929%29.webm
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Winter%20%281930%29%20%28SD%29.webm?width=240" group-title="Desenhos",Winter (1930)
-https://commons.wikimedia.org/wiki/Special:FilePath/Winter%20%281930%29%20%28SD%29.webm
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/The%20Ducktators%20190611%20LTGC.webm?width=240" group-title="Desenhos",The Ducktators (1942)
-https://commons.wikimedia.org/wiki/Special:FilePath/The%20Ducktators%20190611%20LTGC.webm
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Tokio%20Jokio%20%281943%29%20Remastered.webm?width=240" group-title="Desenhos",Tokio Jokio (1943)
-https://commons.wikimedia.org/wiki/Special:FilePath/Tokio%20Jokio%20%281943%29%20Remastered.webm
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Le%20Squelette%20Joyeux%20-%20Film%201898.webm?width=240" group-title="Desenhos",The Merry Skeleton (1898)
-https://commons.wikimedia.org/wiki/Special:FilePath/Le%20Squelette%20Joyeux%20-%20Film%201898.webm
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/Sinking_of_the_Lusitania" group-title="Desenhos",The Sinking of the Lusitania (1918)
-https://archive.org/download/Sinking_of_the_Lusitania/SinkingOfTheLusitania_512kb.mp4
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Three%20Brothers.ogv?width=240" group-title="Desenhos",Three Brothers (1944)
-https://commons.wikimedia.org/wiki/Special:FilePath/Three%20Brothers.ogv
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/To%20Spring%20%281936%29.webm?width=240" group-title="Desenhos",To Spring (1936)
-https://commons.wikimedia.org/wiki/Special:FilePath/To%20Spring%20%281936%29.webm
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Wacky%20Blackout%20190611%20LTGC.webm?width=240" group-title="Desenhos",Wacky Blackout (1942)
-https://commons.wikimedia.org/wiki/Special:FilePath/Wacky%20Blackout%20190611%20LTGC.webm
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Woos%20Whoopee.webm?width=240" group-title="Desenhos",Felix the Cat Woos Whoopee (1928)
-https://commons.wikimedia.org/wiki/Special:FilePath/Woos%20Whoopee.webm
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/FelixFortyWinks1929" group-title="Desenhos",Forty Winks (1930)
-https://archive.org/download/FelixFortyWinks1929/Felix%20Forty%20Winks%20%5B1929%5D.mp4
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/Betty_Boop_Judge_For_a_Day_1935" group-title="Desenhos",Judge for a Day (1935)
-https://archive.org/download/Betty_Boop_Judge_For_a_Day_1935/Betty_Boop_Judge_For_a_Day_1935_512kb.mp4
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Kapten%20Groggs%20underbara%20resa%20%281916%29.webm?width=240" group-title="Desenhos",Captain Grogg's Wonderful Journey (1916)
-https://commons.wikimedia.org/wiki/Special:FilePath/Kapten%20Groggs%20underbara%20resa%20%281916%29.webm
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/1951.%20%D0%A1%D0%BA%D0%B0%D0%B7%D0%BA%D0%B0%20%D0%BE%20%D0%BC%D0%B5%D1%80%D1%82%D0%B2%D0%BE%D0%B9%20%D1%86%D0%B0%D1%80%D0%B5%D0%B2%D0%BD%D0%B5%20%D0%B8%20%D0%BE%20%D1%81%D0%B5%D0%BC%D0%B8%20%D0%B1%D0%BE%D0%B3%D0%B0%D1%82%D1%8B%D1%80%D1%8F%D1%85.webm?width=240" group-title="Desenhos",The Tale of the Dead Princess and the Seven Knights (1951)
-https://commons.wikimedia.org/wiki/Special:FilePath/1951.%20%D0%A1%D0%BA%D0%B0%D0%B7%D0%BA%D0%B0%20%D0%BE%20%D0%BC%D0%B5%D1%80%D1%82%D0%B2%D0%BE%D0%B9%20%D1%86%D0%B0%D1%80%D0%B5%D0%B2%D0%BD%D0%B5%20%D0%B8%20%D0%BE%20%D1%81%D0%B5%D0%BC%D0%B8%20%D0%B1%D0%BE%D0%B3%D0%B0%D1%82%D1%8B%D1%80%D1%8F%D1%85.webm
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/StoryOfKingMidas" group-title="Desenhos",The Story of King Midas (1953)
-https://archive.org/download/StoryOfKingMidas/StoryOfKingMidas.mp4
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Alice%20in%20the%20Big%20League%20%281927%29%20HD%20%28Dutch%20intertitles%29.webm?width=240" group-title="Desenhos",Alice in the Big League (1927)
-https://commons.wikimedia.org/wiki/Special:FilePath/Alice%20in%20the%20Big%20League%20%281927%29%20HD%20%28Dutch%20intertitles%29.webm
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Battling%20Bosko.ogg?width=240" group-title="Desenhos",Battling Bosko (1932)
-https://commons.wikimedia.org/wiki/Special:FilePath/Battling%20Bosko.ogg
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Bosko%20At%20The%20Zoo.webm?width=240" group-title="Desenhos",Bosko at the Zoo (1932)
-https://commons.wikimedia.org/wiki/Special:FilePath/Bosko%20At%20The%20Zoo.webm
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/The%20Animal%20Olympics%20%281928%29.webm?width=240" group-title="Desenhos",Animal Olympic Games (1928)
-https://commons.wikimedia.org/wiki/Special:FilePath/The%20Animal%20Olympics%20%281928%29.webm
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Censored.ogv?width=240" group-title="Desenhos",Censored (1944)
-https://commons.wikimedia.org/wiki/Special:FilePath/Censored.ogv
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/CATC_SycamoreLodge" group-title="Desenhos",Sycamore Lodge (1961)
-https://archive.org/download/CATC_SycamoreLodge/SycamoreLodge.mp4
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/1927.%20%D0%92%D0%B8%D0%BD%D1%82%D0%B8%D0%BA-%D1%88%D0%BF%D0%B8%D0%BD%D1%82%D0%B8%D0%BA.webm?width=240" group-title="Desenhos",Vintik-Shpintik (1927)
-https://commons.wikimedia.org/wiki/Special:FilePath/1927.%20%D0%92%D0%B8%D0%BD%D1%82%D0%B8%D0%BA-%D1%88%D0%BF%D0%B8%D0%BD%D1%82%D0%B8%D0%BA.webm
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/You%20Can%20Handle%20It%20%281958%29%20%28restored%20raw%20HD%20version%29.webm?width=240" group-title="Desenhos",You Can Handle It (1958)
-https://commons.wikimedia.org/wiki/Special:FilePath/You%20Can%20Handle%20It%20%281958%29%20%28restored%20raw%20HD%20version%29.webm
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Mannie%20Davis%20-%20Aesop%27s%20Fables%20-%20Opening%20Night%20%281933%29%20%28restored%20raw%20HD%20version%29.webm?width=240" group-title="Desenhos",Opening Night (1933)
-https://commons.wikimedia.org/wiki/Special:FilePath/Mannie%20Davis%20-%20Aesop%27s%20Fables%20-%20Opening%20Night%20%281933%29%20%28restored%20raw%20HD%20version%29.webm
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Mannie%20Davis%20-%20Aesop%27s%20Fables%20-%20Last%20Mail%2C%20The%20%281933%29%20%28restored%20raw%20HD%20version%29.webm?width=240" group-title="Desenhos",The Last Mail (1933)
-https://commons.wikimedia.org/wiki/Special:FilePath/Mannie%20Davis%20-%20Aesop%27s%20Fables%20-%20Last%20Mail%2C%20The%20%281933%29%20%28restored%20raw%20HD%20version%29.webm
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Vernon%20Stallings%20-%20Aesop%27s%20Fables%20-%20Goode%20Knight%20%281934%29%20%28restored%20raw%20HD%20version%29.webm?width=240" group-title="Desenhos",Goode Knight (1934)
-https://commons.wikimedia.org/wiki/Special:FilePath/Vernon%20Stallings%20-%20Aesop%27s%20Fables%20-%20Goode%20Knight%20%281934%29%20%28restored%20raw%20HD%20version%29.webm
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Sam%20Singer%20-%20Lil%27%20Daniel%20Boom%20-%20Trips%20the%20Trapper%20%281959%29%20%28restored%20raw%20HD%20version%29.webm?width=240" group-title="Desenhos",Trips the Trapper (1959)
-https://commons.wikimedia.org/wiki/Special:FilePath/Sam%20Singer%20-%20Lil%27%20Daniel%20Boom%20-%20Trips%20the%20Trapper%20%281959%29%20%28restored%20raw%20HD%20version%29.webm
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Bill%20Tytla%20-%20Noveltoons%20-%20Tarts%20and%20Flowers%20%281950%29%20%28raw%20version%29.webm?width=240" group-title="Desenhos",Tarts and Flowers (1950)
-https://commons.wikimedia.org/wiki/Special:FilePath/Bill%20Tytla%20-%20Noveltoons%20-%20Tarts%20and%20Flowers%20%281950%29%20%28raw%20version%29.webm
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/spree-for-all" group-title="Desenhos",Spree for All (1946)
-https://archive.org/download/spree-for-all/Spree%20For%20All.mp4
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Bill%20Tytla%20-%20Noveltoons%20-%20Lost%20Dream%2C%20The%20%281949%29%20%28UM%26M%20print%29%20%28raw%20version%29.webm?width=240" group-title="Desenhos",The Lost Dream (1949)
-https://commons.wikimedia.org/wiki/Special:FilePath/Bill%20Tytla%20-%20Noveltoons%20-%20Lost%20Dream%2C%20The%20%281949%29%20%28UM%26M%20print%29%20%28raw%20version%29.webm
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Bill%20Tytla%20-%20Noveltoons%20-%20Goofy%20Goofy%20Gander%20%281950%29%20%28raw%20version%29.webm?width=240" group-title="Desenhos",Goofy Goofy Gander (1950)
-https://commons.wikimedia.org/wiki/Special:FilePath/Bill%20Tytla%20-%20Noveltoons%20-%20Goofy%20Goofy%20Gander%20%281950%29%20%28raw%20version%29.webm
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/DerFuehrersFace" group-title="Desenhos",Der Fuehrer's Face (1943)
+https://archive.org/download/DerFuehrersFace/Wdp-1943BannedCartoons-DonaldDuck-DerFuehrersFace.mp4
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/BillSpragueCollection-THEMADDOCTOR-A1933PublicDomainMickeyMouse" group-title="Desenhos",The Mad Doctor (1933)
+https://archive.org/download/BillSpragueCollection-THEMADDOCTOR-A1933PublicDomainMickeyMouse/Mickey%20Mouse%20-%20The%20Mad%20Doctor%20-%201933.mp4
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/The%20Plowboy%20%281929%29.webm?width=240" group-title="Desenhos",The Plow Boy (1929)
+https://commons.wikimedia.org/wiki/Special:FilePath/The%20Plowboy%20%281929%29.webm
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/005%20-%20The%20Opry%20House.webm?width=240" group-title="Desenhos",The Opry House (1929)
+https://commons.wikimedia.org/wiki/Special:FilePath/005%20-%20The%20Opry%20House.webm
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/FreshHare_201409" group-title="Desenhos",Fresh Hare (1942)
+https://archive.org/download/FreshHare_201409/FreshHare.mp4
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/steamboat-willie_1928" group-title="Desenhos",Steamboat Willie (1928)
+https://archive.org/download/steamboat-willie_1928/steamboat-willie_1928.ia.mp4
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Springtime%20%281929%29.webm?width=240" group-title="Desenhos",Springtime (1929)
+https://commons.wikimedia.org/wiki/Special:FilePath/Springtime%20%281929%29.webm
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/The%20Barnyard%20Concert%20%281930%29.webm?width=240" group-title="Desenhos",The Barnyard Concert (1930)
+https://commons.wikimedia.org/wiki/Special:FilePath/The%20Barnyard%20Concert%20%281930%29.webm
 #EXTINF:-1 tvg-logo="https://archive.org/services/img/silent-aschenputtel-aka-cinderella" group-title="Desenhos",Cinderella (1922)
 https://archive.org/download/silent-aschenputtel-aka-cinderella/Aschenputtel%20AKA%20Cinderella.mp4
 #EXTINF:-1 tvg-logo="https://archive.org/services/img/silent-felix-in-the-swim" group-title="Desenhos",Felix in the Swim (1922)
@@ -321,56 +317,82 @@ https://commons.wikimedia.org/wiki/Special:FilePath/Flip%20the%20Frog%20-%20Flyi
 https://commons.wikimedia.org/wiki/Special:FilePath/Flip%20the%20Frog%20-%20The%20Village%20Barber%20%281930%29.webm
 #EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Flip%20the%20Frog%20-%20Litttle%20Orphan%20Willie%20%281930%29.webm?width=240" group-title="Desenhos",Little Orphan Willie (1930)
 https://commons.wikimedia.org/wiki/Special:FilePath/Flip%20the%20Frog%20-%20Litttle%20Orphan%20Willie%20%281930%29.webm
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/die-abenteuer-des-prinzen-achmed" group-title="Desenhos",Die Abenteuer des Prinzen Achmed (1926)
-https://archive.org/download/die-abenteuer-des-prinzen-achmed/Die%20Abenteuer%20des%20Prinzen%20Achmed.mp4
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Alice%20Solves%20the%20Puzzle%20%281925%29.webm?width=240" group-title="Desenhos",Alice Solves the Puzzle (1925)
-https://commons.wikimedia.org/wiki/Special:FilePath/Alice%20Solves%20the%20Puzzle%20%281925%29.webm
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/The%20Picnic%20%281930%29.webm?width=240" group-title="Desenhos",The Picnic (1930)
-https://commons.wikimedia.org/wiki/Special:FilePath/The%20Picnic%20%281930%29.webm
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Pantry%20Panic.webm?width=240" group-title="Desenhos",Pantry Panic (1941)
-https://commons.wikimedia.org/wiki/Special:FilePath/Pantry%20Panic.webm
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/TheGallopinGaucho" group-title="Desenhos",The Gallopin' Gaucho (1928)
-https://archive.org/download/TheGallopinGaucho/The%20Gallopin%27%20Gaucho.mp4
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/silent-the-original-movie-" group-title="Desenhos",The Original Movie (1922)
-https://archive.org/download/silent-the-original-movie-/The%20Original%20Movie..mp4
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Gabby%20All%27s%20Well%20%281941%29%20by%20Dave%20and%20Max%20Fleischer%2C%20Dailymotion.webm?width=240" group-title="Desenhos",All's Well (1941)
-https://commons.wikimedia.org/wiki/Special:FilePath/Gabby%20All%27s%20Well%20%281941%29%20by%20Dave%20and%20Max%20Fleischer%2C%20Dailymotion.webm
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Gabby%20-%20Swing%20Cleaning%20%281941%29%20by%20Dave%20and%20Max%20Fleischer.webm?width=240" group-title="Desenhos",Swing Cleaning (1941)
-https://commons.wikimedia.org/wiki/Special:FilePath/Gabby%20-%20Swing%20Cleaning%20%281941%29%20by%20Dave%20and%20Max%20Fleischer.webm
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Gabby%20Fire%20Cheese%20%281941%29%20by%20Dave%20and%20Max%20Fleischer.webm?width=240" group-title="Desenhos",Fire Cheese (1941)
-https://commons.wikimedia.org/wiki/Special:FilePath/Gabby%20Fire%20Cheese%20%281941%29%20by%20Dave%20and%20Max%20Fleischer.webm
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/1929.%20%D0%9F%D0%BE%D1%85%D0%BE%D0%B6%D0%B4%D0%B5%D0%BD%D0%B8%D1%8F%20%D0%9C%D1%8E%D0%BD%D1%85%D0%B3%D0%B0%D1%83%D0%B7%D0%B5%D0%BD%D0%B0.webm?width=240" group-title="Desenhos",The Adventures of Münchhausen (1929)
-https://commons.wikimedia.org/wiki/Special:FilePath/1929.%20%D0%9F%D0%BE%D1%85%D0%BE%D0%B6%D0%B4%D0%B5%D0%BD%D0%B8%D1%8F%20%D0%9C%D1%8E%D0%BD%D1%85%D0%B3%D0%B0%D1%83%D0%B7%D0%B5%D0%BD%D0%B0.webm
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Hot%20Dog%20%281930%29.webm?width=240" group-title="Desenhos",Hot Dog (1930)
-https://commons.wikimedia.org/wiki/Special:FilePath/Hot%20Dog%20%281930%29.webm
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Swing%20You%20Sinners%21%20Original%20Print.webm?width=240" group-title="Desenhos",Swing You Sinners! (1930)
-https://commons.wikimedia.org/wiki/Special:FilePath/Swing%20You%20Sinners%21%20Original%20Print.webm
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Minnie%27s%20Yoo%20Hoo.ogv?width=240" group-title="Desenhos",Minnie's Yoo Hoo (1930)
-https://commons.wikimedia.org/wiki/Special:FilePath/Minnie%27s%20Yoo%20Hoo.ogv
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Insect%20To%20Injury%20%281956%29.webm?width=240" group-title="Desenhos",Insect to Injury (1956)
-https://commons.wikimedia.org/wiki/Special:FilePath/Insect%20To%20Injury%20%281956%29.webm
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Tex%20Avery%20-%20Looney%20Tunes%20-%20Haunted%20Mouse%2C%20The%20%281941%29%20%28restored%20HD%20version%29.webm?width=240" group-title="Desenhos",The Haunted Mouse (1941)
-https://commons.wikimedia.org/wiki/Special:FilePath/Tex%20Avery%20-%20Looney%20Tunes%20-%20Haunted%20Mouse%2C%20The%20%281941%29%20%28restored%20HD%20version%29.webm
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/1936.%20%D0%9A%D0%BE%D0%BB%D0%BE%D0%B1%D0%BE%D0%BA.webm?width=240" group-title="Desenhos",Kolobok (1936)
-https://commons.wikimedia.org/wiki/Special:FilePath/1936.%20%D0%9A%D0%BE%D0%BB%D0%BE%D0%B1%D0%BE%D0%BA.webm
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Sport%20Chumpions.webm?width=240" group-title="Desenhos",Sport Chumpions (1941)
-https://commons.wikimedia.org/wiki/Special:FilePath/Sport%20Chumpions.webm
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Doggone%20Tired%20%281949%29%20HD.webm?width=240" group-title="Desenhos",Doggone Tired (1949)
-https://commons.wikimedia.org/wiki/Special:FilePath/Doggone%20Tired%20%281949%29%20HD.webm
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Bobby%20Bumps%20Starts%20For%20School%20%281917%29.webm?width=240" group-title="Desenhos",Bobby Bumps Starts for School (1917)
-https://commons.wikimedia.org/wiki/Special:FilePath/Bobby%20Bumps%20Starts%20For%20School%20%281917%29.webm
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/silent-the-tantalizing-fly" group-title="Desenhos",The Tantalizing Fly (1919)
-https://archive.org/download/silent-the-tantalizing-fly/The%20Tantalizing%20Fly.mp4
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Bars%20and%20Stripes%20Forever.webm?width=240" group-title="Desenhos",Bars and Stripes Forever (1939)
-https://commons.wikimedia.org/wiki/Special:FilePath/Bars%20and%20Stripes%20Forever.webm
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Newman%20Laugh-O-Gram%20%281921%29%20remastered.webm?width=240" group-title="Desenhos",Newman Laugh-O-Grams (1921)
-https://commons.wikimedia.org/wiki/Special:FilePath/Newman%20Laugh-O-Gram%20%281921%29%20remastered.webm
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/The%20Goldbrick.ogv?width=240" group-title="Desenhos",The Goldbrick (1943)
-https://commons.wikimedia.org/wiki/Special:FilePath/The%20Goldbrick.ogv
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Fighting%20Tools.ogv?width=240" group-title="Desenhos",Fighting Tools (1943)
-https://commons.wikimedia.org/wiki/Special:FilePath/Fighting%20Tools.ogv
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/silent-interplanetary-revolution" group-title="Desenhos",Interplanetary Revolution (1924)
-https://archive.org/download/silent-interplanetary-revolution/Interplanetary%20Revolution.mp4
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/The%20Chow%20Hound.ogv?width=240" group-title="Desenhos",The Chow Hound (1944)
+https://commons.wikimedia.org/wiki/Special:FilePath/The%20Chow%20Hound.ogv
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/silent-the-frogs-who-wanted-a-king" group-title="Desenhos",The Frogs Who Wanted a King (1922)
+https://archive.org/download/silent-the-frogs-who-wanted-a-king/The%20Frogs%20Who%20Wanted%20a%20King.mp4
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/silent-domestic-difficulties" group-title="Desenhos",Domestic Difficulties (1916)
+https://archive.org/download/silent-domestic-difficulties/Domestic%20Difficulties.mp4
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Flim%20Flam%20Films%20%281927%29.ogg?width=240" group-title="Desenhos",Flim Flam Films (1927)
+https://commons.wikimedia.org/wiki/Special:FilePath/Flim%20Flam%20Films%20%281927%29.ogg
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Gas.ogv?width=240" group-title="Desenhos",Gas (1944)
+https://commons.wikimedia.org/wiki/Special:FilePath/Gas.ogv
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/The%20Outpost.ogv?width=240" group-title="Desenhos",Outpost (1944)
+https://commons.wikimedia.org/wiki/Special:FilePath/The%20Outpost.ogv
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Payday.ogv?width=240" group-title="Desenhos",Pay Day (1944)
+https://commons.wikimedia.org/wiki/Special:FilePath/Payday.ogv
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Malaria%20Mike.ogv?width=240" group-title="Desenhos",Private Snafu vs. Malaria Mike (1944)
+https://commons.wikimedia.org/wiki/Special:FilePath/Malaria%20Mike.ogv
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Frank%20Tashlin%20-%20Looney%20Tunes%20-%20Puss%20n%27%20Booty%20%281943%29%20%28restored%20HD%20version%29.webm?width=240" group-title="Desenhos",Puss n' Booty (1943)
+https://commons.wikimedia.org/wiki/Special:FilePath/Frank%20Tashlin%20-%20Looney%20Tunes%20-%20Puss%20n%27%20Booty%20%281943%29%20%28restored%20HD%20version%29.webm
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/You%20Don%27t%20Know%20What%20You%27re%20Doin%27%20190611%20LTGC.webm?width=240" group-title="Desenhos",You Don't Know What You're Doin'! (1931)
+https://commons.wikimedia.org/wiki/Special:FilePath/You%20Don%27t%20Know%20What%20You%27re%20Doin%27%20190611%20LTGC.webm
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/In%20the%20Aleutians.ogv?width=240" group-title="Desenhos",In the Aleutians – Isles of Enchantment (1945)
+https://commons.wikimedia.org/wiki/Special:FilePath/In%20the%20Aleutians.ogv
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Lilla%20Kalles%20dr%C3%B6m%20om%20sin%20sn%C3%B6gubbe%20%281916%29.webm?width=240" group-title="Desenhos",Little Kalle’s Dream of His Snowman (1916)
+https://commons.wikimedia.org/wiki/Special:FilePath/Lilla%20Kalles%20dr%C3%B6m%20om%20sin%20sn%C3%B6gubbe%20%281916%29.webm
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/FoxPop" group-title="Desenhos",Raposa  A Última Moda (1942)
+https://archive.org/download/FoxPop/foxpop.mp4
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Bride%20and%20Gloom.ogv?width=240" group-title="Desenhos",Bride and Gloom (1954)
+https://commons.wikimedia.org/wiki/Special:FilePath/Bride%20and%20Gloom.ogv
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/The_Sunshine_Makers_1935" group-title="Desenhos",The Sunshine Makers (1935)
+https://archive.org/download/The_Sunshine_Makers_1935/The_Sunshine_Makers_1935_512kb.mp4
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Flop%20Goes%20the%20Weasel.webm?width=240" group-title="Desenhos",Flop Goes the Weasel (1943)
+https://commons.wikimedia.org/wiki/Special:FilePath/Flop%20Goes%20the%20Weasel.webm
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/silent-kitay-v-ogne-ruki-proch-ot-kitaya" group-title="Desenhos",China in Flames (1925)
+https://archive.org/download/silent-kitay-v-ogne-ruki-proch-ot-kitaya/Kitay%20v%20ogne%20%28Ruki%20proch%20ot%20Kitaya%21%29.mp4
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/MAKING%20GOOD%20%281932%29.webm?width=240" group-title="Desenhos",Making Good (1932)
+https://commons.wikimedia.org/wiki/Special:FilePath/MAKING%20GOOD%20%281932%29.webm
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Joe%20Glow%2C%20the%20Firefly.webm?width=240" group-title="Desenhos",Joe Glow  the Firefly (1941)
+https://commons.wikimedia.org/wiki/Special:FilePath/Joe%20Glow%2C%20the%20Firefly.webm
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Green%20Pastures%20%281926%29.webm?width=240" group-title="Desenhos",Green Pastures (1926)
+https://commons.wikimedia.org/wiki/Special:FilePath/Green%20Pastures%20%281926%29.webm
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Dan%20Gordon%20-%20Rainbow%20Parade%20-%20It%27s%20a%20Greek%20Life%20%281936%29.webm?width=240" group-title="Desenhos",It's a Greek Life (1936)
+https://commons.wikimedia.org/wiki/Special:FilePath/Dan%20Gordon%20-%20Rainbow%20Parade%20-%20It%27s%20a%20Greek%20Life%20%281936%29.webm
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Vernon%20Stallings%20-%20Aesop%27s%20Fables%20-%20Fiddlin%27%20Fun%20%281934%29.webm?width=240" group-title="Desenhos",Fiddlin' Fun (1934)
+https://commons.wikimedia.org/wiki/Special:FilePath/Vernon%20Stallings%20-%20Aesop%27s%20Fables%20-%20Fiddlin%27%20Fun%20%281934%29.webm
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Burt%20Gillett%20and%20Tom%20Palmer%20-%20Rainbow%20Parade%20-%20Molly%20Moo-Cow%20and%20Robinson%20Crusoe%20%281936%29.webm?width=240" group-title="Desenhos",Molly Moo-Cow and Robinson Crusoe (1936)
+https://commons.wikimedia.org/wiki/Special:FilePath/Burt%20Gillett%20and%20Tom%20Palmer%20-%20Rainbow%20Parade%20-%20Molly%20Moo-Cow%20and%20Robinson%20Crusoe%20%281936%29.webm
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Burt%20Gillett%20and%20Tom%20Palmer%20-%20Rainbow%20Parade%20-%20Molly%20Moo-Cow%20and%20Rip%20Van%20Winkle%20%281935%29.webm?width=240" group-title="Desenhos",Molly Moo-Cow and Rip Van Winkle (1935)
+https://commons.wikimedia.org/wiki/Special:FilePath/Burt%20Gillett%20and%20Tom%20Palmer%20-%20Rainbow%20Parade%20-%20Molly%20Moo-Cow%20and%20Rip%20Van%20Winkle%20%281935%29.webm
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Paul%20Terry%20and%20Harry%20Bailey%20-%20Aesop%27s%20Fables%20-%20Snapping%20the%20Whip%20%281929%29%20%28Commonwealth%20print%29.webm?width=240" group-title="Desenhos",Snapping the Whip (1929)
+https://commons.wikimedia.org/wiki/Special:FilePath/Paul%20Terry%20and%20Harry%20Bailey%20-%20Aesop%27s%20Fables%20-%20Snapping%20the%20Whip%20%281929%29%20%28Commonwealth%20print%29.webm
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Be%20Healthy%21%20Be%20Happy%21%20%281963%29%20%28restored%20raw%20HD%20version%29.webm?width=240" group-title="Desenhos",Be Healthy! Be Happy! (1963)
+https://commons.wikimedia.org/wiki/Special:FilePath/Be%20Healthy%21%20Be%20Happy%21%20%281963%29%20%28restored%20raw%20HD%20version%29.webm
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/John%20Foster%20and%20Harry%20Bailey%20-%20Aesop%27s%20Fables%20-%20Magic%20Art%20%281932%29.webm?width=240" group-title="Desenhos",Magic Art (1932)
+https://commons.wikimedia.org/wiki/Special:FilePath/John%20Foster%20and%20Harry%20Bailey%20-%20Aesop%27s%20Fables%20-%20Magic%20Art%20%281932%29.webm
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/William%20T.%20Hurtz%20-%20Look%20Who%27s%20Driving%20%281954%29.webm?width=240" group-title="Desenhos",Olha quem está dirigindo (1954)
+https://commons.wikimedia.org/wiki/Special:FilePath/William%20T.%20Hurtz%20-%20Look%20Who%27s%20Driving%20%281954%29.webm
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/OwlAndFredJones" group-title="Desenhos",The Owl and Fred Jones (1959)
+https://archive.org/download/OwlAndFredJones/OwlAndFredJones.mp4
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/1927.%20%D0%9E%D1%82%D1%80%D1%8B%D0%B2%D0%BE%D0%BA%20%D0%BC%D1%83%D0%BB%D1%8C%D1%82%D1%84%D0%B8%D0%BB%D1%8C%D0%BC%D0%B0%20%C2%AB%D0%9C%D0%BE%D0%B9%D0%B4%D0%BE%D0%B4%D1%8B%D1%80%C2%BB.webm?width=240" group-title="Desenhos",Wash-’Em-Clean (1927)
+https://commons.wikimedia.org/wiki/Special:FilePath/1927.%20%D0%9E%D1%82%D1%80%D1%8B%D0%B2%D0%BE%D0%BA%20%D0%BC%D1%83%D0%BB%D1%8C%D1%82%D1%84%D0%B8%D0%BB%D1%8C%D0%BC%D0%B0%20%C2%AB%D0%9C%D0%BE%D0%B9%D0%B4%D0%BE%D0%B4%D1%8B%D1%80%C2%BB.webm
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/ptp_trapped_dave-fleischer_mkv_x264_716x476_131046" group-title="Desenhos",Trapped (1923)
+https://archive.org/download/ptp_trapped_dave-fleischer_mkv_x264_716x476_131046/Trapped.mp4
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/The%20Karnival%20Kid%20%281929%29.webm?width=240" group-title="Desenhos",The Karnival Kid (1929)
+https://commons.wikimedia.org/wiki/Special:FilePath/The%20Karnival%20Kid%20%281929%29.webm
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/EducationForDeathTheMakingOfTheNazi" group-title="Desenhos",Education for Death (1943)
+https://archive.org/download/EducationForDeathTheMakingOfTheNazi/EducationForDeathTheMakingOfTheNazi.mp4
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/man-ray-emak-bakia-1927" group-title="Desenhos",Emak-Bakia (1926)
+https://archive.org/download/man-ray-emak-bakia-1927/Man-Ray_Emak-Bakia_1927.mp4
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/011theyankeedoodlemouse1943" group-title="Desenhos",The Yankee Doodle Mouse (1943)
+https://archive.org/download/011theyankeedoodlemouse1943/011%20%20%20The%20Yankee%20Doodle%20Mouse%20%5B1943%5D.mp4
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Going%20Home.ogv?width=240" group-title="Desenhos",Going Home (1944)
+https://commons.wikimedia.org/wiki/Special:FilePath/Going%20Home.ogv
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/superman_1941" group-title="Desenhos",Superman: The Mad Scientist (1941)
+https://archive.org/download/superman_1941/superman_1941_512kb.mp4
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/plane-crazy_1928" group-title="Desenhos",Avião Louco (1929)
+https://archive.org/download/plane-crazy_1928/plane-crazy_1928.ia.mp4
 #EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Flip%20the%20Frog%20-%20Funny%20Face%20%281932%29.webm?width=240" group-title="Desenhos",Funny Face (1932)
 https://commons.wikimedia.org/wiki/Special:FilePath/Flip%20the%20Frog%20-%20Funny%20Face%20%281932%29.webm
 #EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/I%20Never%20Changes%20My%20Altitude.webm?width=240" group-title="Desenhos",I Never Changes My Altitude (1937)
@@ -449,14 +471,6 @@ https://commons.wikimedia.org/wiki/Special:FilePath/Aladdin%20And%20His%20Wonder
 https://commons.wikimedia.org/wiki/Special:FilePath/Felix%20the%20Cat%20in%20April%20Maze%20%281930%29.webm
 #EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Balloon%20Land%20by%20Ub%20Iwerks%2C%201935.webm?width=240" group-title="Desenhos",Balloon Land (1935)
 https://commons.wikimedia.org/wiki/Special:FilePath/Balloon%20Land%20by%20Ub%20Iwerks%2C%201935.webm
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/silent-the-clown-and-his-donkey" group-title="Desenhos",The Clown and His Donkey (1910)
-https://archive.org/download/silent-the-clown-and-his-donkey/The%20Clown%20and%20His%20Donkey.mp4
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/silent-rhythmus-23" group-title="Desenhos",Rhythmus 23 (1925)
-https://archive.org/download/silent-rhythmus-23/Rhythmus%2023.mp4
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/silent-dreams-of-the-rarebit-fiend-the-pet" group-title="Desenhos",The Pet (1921)
-https://archive.org/download/silent-dreams-of-the-rarebit-fiend-the-pet/Dreams%20of%20the%20Rarebit%20Fiend%3A%20The%20Pet.mp4
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/silent-dreams-of-the-rarebit-fiend-bug-vaudeville" group-title="Desenhos",Bug Vaudeville (1921)
-https://archive.org/download/silent-dreams-of-the-rarebit-fiend-bug-vaudeville/Dreams%20of%20the%20Rarebit%20Fiend%3A%20Bug%20Vaudeville.mp4
 #EXTINF:-1 tvg-logo="https://archive.org/services/img/Cartoontheater1930sAnd1950s1" group-title="Desenhos",Pigs in a Polka (1943)
 https://archive.org/download/Cartoontheater1930sAnd1950s1/SuddenlyItsSpring1944raggedyAnn.mp4
 #EXTINF:-1 tvg-logo="https://archive.org/services/img/Popeye_meetsSinbadtheSailor" group-title="Desenhos",Popeye the Sailor Meets Sindbad the Sailor (1936)
@@ -485,44 +499,6 @@ https://commons.wikimedia.org/wiki/Special:FilePath/Alice%27s%20Orphan%20%281926
 https://archive.org/download/silent-alices-wild-west-show/Alice%27s%20Wild%20West%20Show.mp4
 #EXTINF:-1 tvg-logo="https://archive.org/services/img/silent-alices-tin-pony" group-title="Desenhos",Alice's Tin Pony (1925)
 https://archive.org/download/silent-alices-tin-pony/Alice%27s%20Tin%20Pony.mp4
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/The%20Chow%20Hound.ogv?width=240" group-title="Desenhos",The Chow Hound (1944)
-https://commons.wikimedia.org/wiki/Special:FilePath/The%20Chow%20Hound.ogv
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/silent-the-frogs-who-wanted-a-king" group-title="Desenhos",The Frogs Who Wanted a King (1922)
-https://archive.org/download/silent-the-frogs-who-wanted-a-king/The%20Frogs%20Who%20Wanted%20a%20King.mp4
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/silent-domestic-difficulties" group-title="Desenhos",Domestic Difficulties (1916)
-https://archive.org/download/silent-domestic-difficulties/Domestic%20Difficulties.mp4
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Flim%20Flam%20Films%20%281927%29.ogg?width=240" group-title="Desenhos",Flim Flam Films (1927)
-https://commons.wikimedia.org/wiki/Special:FilePath/Flim%20Flam%20Films%20%281927%29.ogg
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Gas.ogv?width=240" group-title="Desenhos",Gas (1944)
-https://commons.wikimedia.org/wiki/Special:FilePath/Gas.ogv
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/The%20Outpost.ogv?width=240" group-title="Desenhos",Outpost (1944)
-https://commons.wikimedia.org/wiki/Special:FilePath/The%20Outpost.ogv
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Payday.ogv?width=240" group-title="Desenhos",Pay Day (1944)
-https://commons.wikimedia.org/wiki/Special:FilePath/Payday.ogv
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Malaria%20Mike.ogv?width=240" group-title="Desenhos",Private Snafu vs. Malaria Mike (1944)
-https://commons.wikimedia.org/wiki/Special:FilePath/Malaria%20Mike.ogv
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Frank%20Tashlin%20-%20Looney%20Tunes%20-%20Puss%20n%27%20Booty%20%281943%29%20%28restored%20HD%20version%29.webm?width=240" group-title="Desenhos",Puss n' Booty (1943)
-https://commons.wikimedia.org/wiki/Special:FilePath/Frank%20Tashlin%20-%20Looney%20Tunes%20-%20Puss%20n%27%20Booty%20%281943%29%20%28restored%20HD%20version%29.webm
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/You%20Don%27t%20Know%20What%20You%27re%20Doin%27%20190611%20LTGC.webm?width=240" group-title="Desenhos",You Don't Know What You're Doin'! (1931)
-https://commons.wikimedia.org/wiki/Special:FilePath/You%20Don%27t%20Know%20What%20You%27re%20Doin%27%20190611%20LTGC.webm
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/In%20the%20Aleutians.ogv?width=240" group-title="Desenhos",In the Aleutians – Isles of Enchantment (1945)
-https://commons.wikimedia.org/wiki/Special:FilePath/In%20the%20Aleutians.ogv
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Lilla%20Kalles%20dr%C3%B6m%20om%20sin%20sn%C3%B6gubbe%20%281916%29.webm?width=240" group-title="Desenhos",Little Kalle’s Dream of His Snowman (1916)
-https://commons.wikimedia.org/wiki/Special:FilePath/Lilla%20Kalles%20dr%C3%B6m%20om%20sin%20sn%C3%B6gubbe%20%281916%29.webm
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/FoxPop" group-title="Desenhos",Raposa  A Última Moda (1942)
-https://archive.org/download/FoxPop/foxpop.mp4
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Bride%20and%20Gloom.ogv?width=240" group-title="Desenhos",Bride and Gloom (1954)
-https://commons.wikimedia.org/wiki/Special:FilePath/Bride%20and%20Gloom.ogv
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/The_Sunshine_Makers_1935" group-title="Desenhos",The Sunshine Makers (1935)
-https://archive.org/download/The_Sunshine_Makers_1935/The_Sunshine_Makers_1935_512kb.mp4
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Flop%20Goes%20the%20Weasel.webm?width=240" group-title="Desenhos",Flop Goes the Weasel (1943)
-https://commons.wikimedia.org/wiki/Special:FilePath/Flop%20Goes%20the%20Weasel.webm
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/silent-kitay-v-ogne-ruki-proch-ot-kitaya" group-title="Desenhos",China in Flames (1925)
-https://archive.org/download/silent-kitay-v-ogne-ruki-proch-ot-kitaya/Kitay%20v%20ogne%20%28Ruki%20proch%20ot%20Kitaya%21%29.mp4
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/MAKING%20GOOD%20%281932%29.webm?width=240" group-title="Desenhos",Making Good (1932)
-https://commons.wikimedia.org/wiki/Special:FilePath/MAKING%20GOOD%20%281932%29.webm
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Joe%20Glow%2C%20the%20Firefly.webm?width=240" group-title="Desenhos",Joe Glow  the Firefly (1941)
-https://commons.wikimedia.org/wiki/Special:FilePath/Joe%20Glow%2C%20the%20Firefly.webm
 #EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Dave%20Fleischer%20-%20Stone%20Age%20Cartoons%20-%20Way%20Back%20When%20a%20Nag%20Was%20Only%20a%20Horse%20%281940%29%20%28UM%26M%20print%29%20%28raw%20version%29.webm?width=240" group-title="Desenhos",Way Back When a Nag Was Only a Horse (1940)
 https://commons.wikimedia.org/wiki/Special:FilePath/Dave%20Fleischer%20-%20Stone%20Age%20Cartoons%20-%20Way%20Back%20When%20a%20Nag%20Was%20Only%20a%20Horse%20%281940%29%20%28UM%26M%20print%29%20%28raw%20version%29.webm
 #EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Dave%20Fleischer%20-%20Stone%20Age%20Cartoons%20-%20Way%20Back%20When%20Women%20Had%20Their%20Weigh%20%281940%29%20%28NTA%20print%29%20%28raw%20version%29.webm?width=240" group-title="Desenhos",Way Back When Women Had Their Weigh (1940)
@@ -603,52 +579,28 @@ https://archive.org/download/0861_Great_Rights_The_15_45_37_00/0861_Great_Rights
 https://commons.wikimedia.org/wiki/Special:FilePath/1928.%20%D0%9F%D1%80%D0%B8%D0%BA%D0%BB%D1%8E%D1%87%D0%B5%D0%BD%D0%B8%D1%8F%20%D0%BA%D0%B8%D1%82%D0%B0%D0%B9%D1%87%D0%B0%D1%82.webm
 #EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Calvin%20and%20the%20Colonel%20-%20Costume%20Ball%2C%20The%20%281961%29%20%28raw%20black-and-white%204K%20version%29.webm?width=240" group-title="Desenhos",The Costume Ball (1961)
 https://commons.wikimedia.org/wiki/Special:FilePath/Calvin%20and%20the%20Colonel%20-%20Costume%20Ball%2C%20The%20%281961%29%20%28raw%20black-and-white%204K%20version%29.webm
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/The%20Karnival%20Kid%20%281929%29.webm?width=240" group-title="Desenhos",The Karnival Kid (1929)
-https://commons.wikimedia.org/wiki/Special:FilePath/The%20Karnival%20Kid%20%281929%29.webm
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/EducationForDeathTheMakingOfTheNazi" group-title="Desenhos",Education for Death (1943)
-https://archive.org/download/EducationForDeathTheMakingOfTheNazi/EducationForDeathTheMakingOfTheNazi.mp4
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/man-ray-emak-bakia-1927" group-title="Desenhos",Emak-Bakia (1926)
-https://archive.org/download/man-ray-emak-bakia-1927/Man-Ray_Emak-Bakia_1927.mp4
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/011theyankeedoodlemouse1943" group-title="Desenhos",The Yankee Doodle Mouse (1943)
-https://archive.org/download/011theyankeedoodlemouse1943/011%20%20%20The%20Yankee%20Doodle%20Mouse%20%5B1943%5D.mp4
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Going%20Home.ogv?width=240" group-title="Desenhos",Going Home (1944)
-https://commons.wikimedia.org/wiki/Special:FilePath/Going%20Home.ogv
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/superman_1941" group-title="Desenhos",Superman: The Mad Scientist (1941)
-https://archive.org/download/superman_1941/superman_1941_512kb.mp4
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/plane-crazy_1928" group-title="Desenhos",Avião Louco (1929)
-https://archive.org/download/plane-crazy_1928/plane-crazy_1928.ia.mp4
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/DerFuehrersFace" group-title="Desenhos",Der Fuehrer's Face (1943)
-https://archive.org/download/DerFuehrersFace/Wdp-1943BannedCartoons-DonaldDuck-DerFuehrersFace.mp4
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/BillSpragueCollection-THEMADDOCTOR-A1933PublicDomainMickeyMouse" group-title="Desenhos",The Mad Doctor (1933)
-https://archive.org/download/BillSpragueCollection-THEMADDOCTOR-A1933PublicDomainMickeyMouse/Mickey%20Mouse%20-%20The%20Mad%20Doctor%20-%201933.mp4
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/The%20Plowboy%20%281929%29.webm?width=240" group-title="Desenhos",The Plow Boy (1929)
-https://commons.wikimedia.org/wiki/Special:FilePath/The%20Plowboy%20%281929%29.webm
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/005%20-%20The%20Opry%20House.webm?width=240" group-title="Desenhos",The Opry House (1929)
-https://commons.wikimedia.org/wiki/Special:FilePath/005%20-%20The%20Opry%20House.webm
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Big%20Man%20from%20the%20North.webm?width=240" group-title="Desenhos",Big Man from the North (1931)
-https://commons.wikimedia.org/wiki/Special:FilePath/Big%20Man%20from%20the%20North.webm
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Bosko%27s%20Fox%20Hunt.webm?width=240" group-title="Desenhos",Bosko's Fox Hunt (1931)
-https://commons.wikimedia.org/wiki/Special:FilePath/Bosko%27s%20Fox%20Hunt.webm
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Bosko%2C%20the%20Talk-Ink%20Kid%20190613%20LTPC.webm?width=240" group-title="Desenhos",Bosko  the Talk-Ink Kid (1929)
-https://commons.wikimedia.org/wiki/Special:FilePath/Bosko%2C%20the%20Talk-Ink%20Kid%20190613%20LTPC.webm
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Bosko%27s%20Holiday.webm?width=240" group-title="Desenhos",Bosko's Holiday (1931)
-https://commons.wikimedia.org/wiki/Special:FilePath/Bosko%27s%20Holiday.webm
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Bosko%27s%20Soda%20Fountain.webm?width=240" group-title="Desenhos",Bosko's Soda Fountain (1931)
-https://commons.wikimedia.org/wiki/Special:FilePath/Bosko%27s%20Soda%20Fountain.webm
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/007%20-%20The%20Barnyard%20Battle.webm?width=240" group-title="Desenhos",The Barnyard Battle (1929)
-https://commons.wikimedia.org/wiki/Special:FilePath/007%20-%20The%20Barnyard%20Battle.webm
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/Cinderella_189" group-title="Desenhos",Cinderella (1922)
-https://archive.org/download/Cinderella_189/CinderellaLaughOGram.mp4
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/The%20Fire%20Fighters%20%281930%29.webm?width=240" group-title="Desenhos",The Fire Fighters (1930)
-https://commons.wikimedia.org/wiki/Special:FilePath/The%20Fire%20Fighters%20%281930%29.webm
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Dumb%20Patrol.webm?width=240" group-title="Desenhos",Dumb Patrol (1931)
-https://commons.wikimedia.org/wiki/Special:FilePath/Dumb%20Patrol.webm
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/El%20Terrible%20Toreador%20%281929%29.webm?width=240" group-title="Desenhos",El Terrible Toreador (1929)
-https://commons.wikimedia.org/wiki/Special:FilePath/El%20Terrible%20Toreador%20%281929%29.webm
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Fiery%20Firemen%20%281928%29.webm?width=240" group-title="Desenhos",Fiery Firemen (1928)
-https://commons.wikimedia.org/wiki/Special:FilePath/Fiery%20Firemen%20%281928%29.webm
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/The%20Gorilla%20Mystery%20%281930%29.webm?width=240" group-title="Desenhos",The Gorilla Mystery (1930)
-https://commons.wikimedia.org/wiki/Special:FilePath/The%20Gorilla%20Mystery%20%281930%29.webm
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/CATC_SycamoreLodge" group-title="Desenhos",Sycamore Lodge (1961)
+https://archive.org/download/CATC_SycamoreLodge/SycamoreLodge.mp4
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/1927.%20%D0%92%D0%B8%D0%BD%D1%82%D0%B8%D0%BA-%D1%88%D0%BF%D0%B8%D0%BD%D1%82%D0%B8%D0%BA.webm?width=240" group-title="Desenhos",Vintik-Shpintik (1927)
+https://commons.wikimedia.org/wiki/Special:FilePath/1927.%20%D0%92%D0%B8%D0%BD%D1%82%D0%B8%D0%BA-%D1%88%D0%BF%D0%B8%D0%BD%D1%82%D0%B8%D0%BA.webm
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/You%20Can%20Handle%20It%20%281958%29%20%28restored%20raw%20HD%20version%29.webm?width=240" group-title="Desenhos",You Can Handle It (1958)
+https://commons.wikimedia.org/wiki/Special:FilePath/You%20Can%20Handle%20It%20%281958%29%20%28restored%20raw%20HD%20version%29.webm
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Mannie%20Davis%20-%20Aesop%27s%20Fables%20-%20Opening%20Night%20%281933%29%20%28restored%20raw%20HD%20version%29.webm?width=240" group-title="Desenhos",Opening Night (1933)
+https://commons.wikimedia.org/wiki/Special:FilePath/Mannie%20Davis%20-%20Aesop%27s%20Fables%20-%20Opening%20Night%20%281933%29%20%28restored%20raw%20HD%20version%29.webm
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Mannie%20Davis%20-%20Aesop%27s%20Fables%20-%20Last%20Mail%2C%20The%20%281933%29%20%28restored%20raw%20HD%20version%29.webm?width=240" group-title="Desenhos",The Last Mail (1933)
+https://commons.wikimedia.org/wiki/Special:FilePath/Mannie%20Davis%20-%20Aesop%27s%20Fables%20-%20Last%20Mail%2C%20The%20%281933%29%20%28restored%20raw%20HD%20version%29.webm
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Vernon%20Stallings%20-%20Aesop%27s%20Fables%20-%20Goode%20Knight%20%281934%29%20%28restored%20raw%20HD%20version%29.webm?width=240" group-title="Desenhos",Goode Knight (1934)
+https://commons.wikimedia.org/wiki/Special:FilePath/Vernon%20Stallings%20-%20Aesop%27s%20Fables%20-%20Goode%20Knight%20%281934%29%20%28restored%20raw%20HD%20version%29.webm
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Sam%20Singer%20-%20Lil%27%20Daniel%20Boom%20-%20Trips%20the%20Trapper%20%281959%29%20%28restored%20raw%20HD%20version%29.webm?width=240" group-title="Desenhos",Trips the Trapper (1959)
+https://commons.wikimedia.org/wiki/Special:FilePath/Sam%20Singer%20-%20Lil%27%20Daniel%20Boom%20-%20Trips%20the%20Trapper%20%281959%29%20%28restored%20raw%20HD%20version%29.webm
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Bill%20Tytla%20-%20Noveltoons%20-%20Tarts%20and%20Flowers%20%281950%29%20%28raw%20version%29.webm?width=240" group-title="Desenhos",Tarts and Flowers (1950)
+https://commons.wikimedia.org/wiki/Special:FilePath/Bill%20Tytla%20-%20Noveltoons%20-%20Tarts%20and%20Flowers%20%281950%29%20%28raw%20version%29.webm
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/spree-for-all" group-title="Desenhos",Spree for All (1946)
+https://archive.org/download/spree-for-all/Spree%20For%20All.mp4
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Bill%20Tytla%20-%20Noveltoons%20-%20Lost%20Dream%2C%20The%20%281949%29%20%28UM%26M%20print%29%20%28raw%20version%29.webm?width=240" group-title="Desenhos",The Lost Dream (1949)
+https://commons.wikimedia.org/wiki/Special:FilePath/Bill%20Tytla%20-%20Noveltoons%20-%20Lost%20Dream%2C%20The%20%281949%29%20%28UM%26M%20print%29%20%28raw%20version%29.webm
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Bill%20Tytla%20-%20Noveltoons%20-%20Goofy%20Goofy%20Gander%20%281950%29%20%28raw%20version%29.webm?width=240" group-title="Desenhos",Goofy Goofy Gander (1950)
+https://commons.wikimedia.org/wiki/Special:FilePath/Bill%20Tytla%20-%20Noveltoons%20-%20Goofy%20Goofy%20Gander%20%281950%29%20%28raw%20version%29.webm
 #EXTINF:-1 tvg-logo="https://archive.org/services/img/betty-boops-crazy-inventions-1933" group-title="Desenhos",Betty Boop's Crazy Inventions (1933)
 https://archive.org/download/betty-boops-crazy-inventions-1933/Betty%20Boop%27s%20Crazy%20Inventions%20%281933%29.ia.mp4
 #EXTINF:-1 tvg-logo="https://archive.org/services/img/BettyBoopsKerChoo" group-title="Desenhos",Betty Boop's Ker-Choo (1933)
@@ -673,34 +625,64 @@ https://commons.wikimedia.org/wiki/Special:FilePath/Ding%20Dong%20Daddy%20LTCC.w
 https://commons.wikimedia.org/wiki/Special:FilePath/Dizzy%20Dishes%20%281930%29.webm
 #EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Eveready%20Harton%20in%20Buried%20Treasure.ogv?width=240" group-title="Desenhos",Eveready Harton in Buried Treasure (1929)
 https://commons.wikimedia.org/wiki/Special:FilePath/Eveready%20Harton%20in%20Buried%20Treasure.ogv
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Mickey%20Mouse%20in%20Vietnam.webm?width=240" group-title="Desenhos",Mickey Mouse em Vietname (1969)
-https://commons.wikimedia.org/wiki/Special:FilePath/Mickey%20Mouse%20in%20Vietnam.webm
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Betty%20Boop%20-%20No%21%20No%21%20A%20Thousand%20Times%20No%21%21%20%281935%29.webm?width=240" group-title="Desenhos",No! No! A Thousand Times No!! (1935)
-https://commons.wikimedia.org/wiki/Special:FilePath/Betty%20Boop%20-%20No%21%20No%21%20A%20Thousand%20Times%20No%21%21%20%281935%29.webm
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Not%20So%20Quiet%20%281930%29.webm?width=240" group-title="Desenhos",Not So Quiet (1930)
-https://commons.wikimedia.org/wiki/Special:FilePath/Not%20So%20Quiet%20%281930%29.webm
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Nutty%20News.webm?width=240" group-title="Desenhos",Nutty News (1942)
-https://commons.wikimedia.org/wiki/Special:FilePath/Nutty%20News.webm
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/One%20More%20Time%20190611%20LTGC.webm?width=240" group-title="Desenhos",One More Time (1931)
-https://commons.wikimedia.org/wiki/Special:FilePath/One%20More%20Time%20190611%20LTGC.webm
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/PopeyeAliBaba" group-title="Desenhos",Popeye the Sailor Meets Ali Baba's Forty Thieves (1937)
-https://archive.org/download/PopeyeAliBaba/PopeyeAliBaba_512kb.mp4
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Port%20Whines%20%281929%29.webm?width=240" group-title="Desenhos",Port Whines (1929)
-https://commons.wikimedia.org/wiki/Special:FilePath/Port%20Whines%20%281929%29.webm
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Chuck%20Jones%20-%20Merrie%20Melodies%20-%20Robin%20Hood%20Makes%20Good%20%281939%29%20%28restored%20HD%20version%29.webm?width=240" group-title="Desenhos",Robin Hood Faz Sucesso (1939)
-https://commons.wikimedia.org/wiki/Special:FilePath/Chuck%20Jones%20-%20Merrie%20Melodies%20-%20Robin%20Hood%20Makes%20Good%20%281939%29%20%28restored%20HD%20version%29.webm
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Rumors%20-%20Snafu%201943.webm?width=240" group-title="Desenhos",Rumors (1943)
-https://commons.wikimedia.org/wiki/Special:FilePath/Rumors%20-%20Snafu%201943.webm
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Smile%2C%20Darn%20Ya%2C%20Smile%21%20%281931%29.webm?width=240" group-title="Desenhos",Smile  Darn Ya  Smile! (1931)
-https://commons.wikimedia.org/wiki/Special:FilePath/Smile%2C%20Darn%20Ya%2C%20Smile%21%20%281931%29.webm
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/PrivateSnafuSnafuperman" group-title="Desenhos",Snafuperman (1944)
-https://archive.org/download/PrivateSnafuSnafuperman/Private_Snafu_as_Snafuperman_512kb.mp4
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/private_snafu_spies" group-title="Desenhos",Spies (1943)
-https://archive.org/download/private_snafu_spies/private_snafu_spies_512kb.mp4
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Spooks%20%281930%29.webm?width=240" group-title="Desenhos",Spooks (1930)
-https://commons.wikimedia.org/wiki/Special:FilePath/Spooks%20%281930%29.webm
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Betty%20Boop%20-%20Stop%20That%20Noise%20%281935%29.webm?width=240" group-title="Desenhos",Stop That Noise (1935)
-https://commons.wikimedia.org/wiki/Special:FilePath/Betty%20Boop%20-%20Stop%20That%20Noise%20%281935%29.webm
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/silent-the-original-movie-" group-title="Desenhos",The Original Movie (1922)
+https://archive.org/download/silent-the-original-movie-/The%20Original%20Movie..mp4
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Gabby%20All%27s%20Well%20%281941%29%20by%20Dave%20and%20Max%20Fleischer%2C%20Dailymotion.webm?width=240" group-title="Desenhos",All's Well (1941)
+https://commons.wikimedia.org/wiki/Special:FilePath/Gabby%20All%27s%20Well%20%281941%29%20by%20Dave%20and%20Max%20Fleischer%2C%20Dailymotion.webm
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Gabby%20-%20Swing%20Cleaning%20%281941%29%20by%20Dave%20and%20Max%20Fleischer.webm?width=240" group-title="Desenhos",Swing Cleaning (1941)
+https://commons.wikimedia.org/wiki/Special:FilePath/Gabby%20-%20Swing%20Cleaning%20%281941%29%20by%20Dave%20and%20Max%20Fleischer.webm
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Gabby%20Fire%20Cheese%20%281941%29%20by%20Dave%20and%20Max%20Fleischer.webm?width=240" group-title="Desenhos",Fire Cheese (1941)
+https://commons.wikimedia.org/wiki/Special:FilePath/Gabby%20Fire%20Cheese%20%281941%29%20by%20Dave%20and%20Max%20Fleischer.webm
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/1929.%20%D0%9F%D0%BE%D1%85%D0%BE%D0%B6%D0%B4%D0%B5%D0%BD%D0%B8%D1%8F%20%D0%9C%D1%8E%D0%BD%D1%85%D0%B3%D0%B0%D1%83%D0%B7%D0%B5%D0%BD%D0%B0.webm?width=240" group-title="Desenhos",The Adventures of Münchhausen (1929)
+https://commons.wikimedia.org/wiki/Special:FilePath/1929.%20%D0%9F%D0%BE%D1%85%D0%BE%D0%B6%D0%B4%D0%B5%D0%BD%D0%B8%D1%8F%20%D0%9C%D1%8E%D0%BD%D1%85%D0%B3%D0%B0%D1%83%D0%B7%D0%B5%D0%BD%D0%B0.webm
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Hot%20Dog%20%281930%29.webm?width=240" group-title="Desenhos",Hot Dog (1930)
+https://commons.wikimedia.org/wiki/Special:FilePath/Hot%20Dog%20%281930%29.webm
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Swing%20You%20Sinners%21%20Original%20Print.webm?width=240" group-title="Desenhos",Swing You Sinners! (1930)
+https://commons.wikimedia.org/wiki/Special:FilePath/Swing%20You%20Sinners%21%20Original%20Print.webm
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Minnie%27s%20Yoo%20Hoo.ogv?width=240" group-title="Desenhos",Minnie's Yoo Hoo (1930)
+https://commons.wikimedia.org/wiki/Special:FilePath/Minnie%27s%20Yoo%20Hoo.ogv
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Insect%20To%20Injury%20%281956%29.webm?width=240" group-title="Desenhos",Insect to Injury (1956)
+https://commons.wikimedia.org/wiki/Special:FilePath/Insect%20To%20Injury%20%281956%29.webm
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Tex%20Avery%20-%20Looney%20Tunes%20-%20Haunted%20Mouse%2C%20The%20%281941%29%20%28restored%20HD%20version%29.webm?width=240" group-title="Desenhos",The Haunted Mouse (1941)
+https://commons.wikimedia.org/wiki/Special:FilePath/Tex%20Avery%20-%20Looney%20Tunes%20-%20Haunted%20Mouse%2C%20The%20%281941%29%20%28restored%20HD%20version%29.webm
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/1936.%20%D0%9A%D0%BE%D0%BB%D0%BE%D0%B1%D0%BE%D0%BA.webm?width=240" group-title="Desenhos",Kolobok (1936)
+https://commons.wikimedia.org/wiki/Special:FilePath/1936.%20%D0%9A%D0%BE%D0%BB%D0%BE%D0%B1%D0%BE%D0%BA.webm
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Sport%20Chumpions.webm?width=240" group-title="Desenhos",Sport Chumpions (1941)
+https://commons.wikimedia.org/wiki/Special:FilePath/Sport%20Chumpions.webm
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Doggone%20Tired%20%281949%29%20HD.webm?width=240" group-title="Desenhos",Doggone Tired (1949)
+https://commons.wikimedia.org/wiki/Special:FilePath/Doggone%20Tired%20%281949%29%20HD.webm
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Bobby%20Bumps%20Starts%20For%20School%20%281917%29.webm?width=240" group-title="Desenhos",Bobby Bumps Starts for School (1917)
+https://commons.wikimedia.org/wiki/Special:FilePath/Bobby%20Bumps%20Starts%20For%20School%20%281917%29.webm
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/silent-the-tantalizing-fly" group-title="Desenhos",The Tantalizing Fly (1919)
+https://archive.org/download/silent-the-tantalizing-fly/The%20Tantalizing%20Fly.mp4
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Bars%20and%20Stripes%20Forever.webm?width=240" group-title="Desenhos",Bars and Stripes Forever (1939)
+https://commons.wikimedia.org/wiki/Special:FilePath/Bars%20and%20Stripes%20Forever.webm
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Newman%20Laugh-O-Gram%20%281921%29%20remastered.webm?width=240" group-title="Desenhos",Newman Laugh-O-Grams (1921)
+https://commons.wikimedia.org/wiki/Special:FilePath/Newman%20Laugh-O-Gram%20%281921%29%20remastered.webm
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/The%20Goldbrick.ogv?width=240" group-title="Desenhos",The Goldbrick (1943)
+https://commons.wikimedia.org/wiki/Special:FilePath/The%20Goldbrick.ogv
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Fighting%20Tools.ogv?width=240" group-title="Desenhos",Fighting Tools (1943)
+https://commons.wikimedia.org/wiki/Special:FilePath/Fighting%20Tools.ogv
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/silent-interplanetary-revolution" group-title="Desenhos",Interplanetary Revolution (1924)
+https://archive.org/download/silent-interplanetary-revolution/Interplanetary%20Revolution.mp4
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/silent-the-clown-and-his-donkey" group-title="Desenhos",The Clown and His Donkey (1910)
+https://archive.org/download/silent-the-clown-and-his-donkey/The%20Clown%20and%20His%20Donkey.mp4
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/silent-rhythmus-23" group-title="Desenhos",Rhythmus 23 (1925)
+https://archive.org/download/silent-rhythmus-23/Rhythmus%2023.mp4
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/silent-dreams-of-the-rarebit-fiend-the-pet" group-title="Desenhos",The Pet (1921)
+https://archive.org/download/silent-dreams-of-the-rarebit-fiend-the-pet/Dreams%20of%20the%20Rarebit%20Fiend%3A%20The%20Pet.mp4
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/silent-dreams-of-the-rarebit-fiend-bug-vaudeville" group-title="Desenhos",Bug Vaudeville (1921)
+https://archive.org/download/silent-dreams-of-the-rarebit-fiend-bug-vaudeville/Dreams%20of%20the%20Rarebit%20Fiend%3A%20Bug%20Vaudeville.mp4
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/AlicesWonderland" group-title="Desenhos",Alice's Wonderland (1923)
+https://archive.org/download/AlicesWonderland/AlicesWonderland_512kb.mp4
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/The%20Chain%20Gang%20%281930%29.webm?width=240" group-title="Desenhos",The Chain Gang (1930)
+https://commons.wikimedia.org/wiki/Special:FilePath/The%20Chain%20Gang%20%281930%29.webm
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/TheBarnDance" group-title="Desenhos",The Barn Dance (1929)
+https://archive.org/download/TheBarnDance/The%20Barn%20Dance.mp4
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/silent-little-red-riding-hood" group-title="Desenhos",Little Red Riding Hood (1922)
+https://archive.org/download/silent-little-red-riding-hood/Little%20Red%20Riding%20Hood.mp4
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/OswaldTheLuckyRabbitInAMerryOldSoul" group-title="Desenhos",The Merry Old Soul (1933)
+https://archive.org/download/OswaldTheLuckyRabbitInAMerryOldSoul/oswald_the_lucky_rabbit_80_merry_old_soul_DVDRip.XviD-moonsong.sharethefiles.com.mp4
 #EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Hobby%20Horse-Laffs.webm?width=240" group-title="Desenhos",Hobby Horse-Laffs (1942)
 https://commons.wikimedia.org/wiki/Special:FilePath/Hobby%20Horse-Laffs.webm
 #EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Bosko%20At%20The%20Beach%201932%20Hugh%20Harman%2C%20Rudolf%20Ising.webm?width=240" group-title="Desenhos",Bosko at the Beach (1932)
@@ -735,6 +717,84 @@ https://archive.org/download/silent-opus-iv/Opus%20IV.mp4
 https://archive.org/download/silent-opus-iii/Opus%20III.mp4
 #EXTINF:-1 tvg-logo="https://archive.org/services/img/silent-invisible-ink" group-title="Desenhos",Invisible Ink (1921)
 https://archive.org/download/silent-invisible-ink/Invisible%20Ink.mp4
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Bob%20Clampett%20-%20Merrie%20Melodies%20-%20Farm%20Frolics%20%281941%29.webm?width=240" group-title="Desenhos",Farm Frolics (1941)
+https://commons.wikimedia.org/wiki/Special:FilePath/Bob%20Clampett%20-%20Merrie%20Melodies%20-%20Farm%20Frolics%20%281941%29.webm
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/silent-felix-in-hollywood" group-title="Desenhos",Felix in Hollywood (1923)
+https://archive.org/download/silent-felix-in-hollywood/Felix%20in%20Hollywood.mp4
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/FLIP_FROG-FIDDLESTICKS" group-title="Desenhos",Fiddlesticks (1930)
+https://archive.org/download/FLIP_FROG-FIDDLESTICKS/FLIP_FROG-FIDDLESTICKS_64k.mp4
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Gold%20Rush%20Daze%20%281939%2C%20restored%29.webm?width=240" group-title="Desenhos",Gold Rush Daze (1939)
+https://commons.wikimedia.org/wiki/Special:FilePath/Gold%20Rush%20Daze%20%281939%2C%20restored%29.webm
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/GoofyGoatAntics1933" group-title="Desenhos",Goofy Goat Antics (1931)
+https://archive.org/download/GoofyGoatAntics1933/Goofy_Goat_Antics_1933_512kb.mp4
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/silent-feline-follies" group-title="Desenhos",Feline Follies (1919)
+https://archive.org/download/silent-feline-follies/Feline%20Follies.mp4
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/MerrieMelodies-HittinTheTrailForHallelujahLand" group-title="Desenhos",Hittin' the Trail for Hallelujah Land (1931)
+https://archive.org/download/MerrieMelodies-HittinTheTrailForHallelujahLand/1931-11-28-HittinTheTrailForHallelujahLandcensored11_512kb.mp4
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Hold%20Anything%20%281930%29.webm?width=240" group-title="Desenhos",Hold Anything (1930)
+https://commons.wikimedia.org/wiki/Special:FilePath/Hold%20Anything%20%281930%29.webm
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Looney%20Tunes%20-%20Hop%20and%20Go%20%281943%2C%20restored%20with%20original%20soundtrack%29.webm?width=240" group-title="Desenhos",Hop and Go (1943)
+https://commons.wikimedia.org/wiki/Special:FilePath/Looney%20Tunes%20-%20Hop%20and%20Go%20%281943%2C%20restored%20with%20original%20soundtrack%29.webm
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/HystericalHistory" group-title="Desenhos",Hysterical History (1953)
+https://archive.org/download/HystericalHistory/Hysterical_History1953.mp4
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Friz%20Freleng%20-%20Merrie%20Melodies%20-%20Jungle%20Jitters%20%281938%29.webm?width=240" group-title="Desenhos",Jungle Jitters (1938)
+https://commons.wikimedia.org/wiki/Special:FilePath/Friz%20Freleng%20-%20Merrie%20Melodies%20-%20Jungle%20Jitters%20%281938%29.webm
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Kounty%20Fair%20%281930%29%20%28no%20soundtrack%29.webm?width=240" group-title="Desenhos",Kounty Fair (1930)
+https://commons.wikimedia.org/wiki/Special:FilePath/Kounty%20Fair%20%281930%29%20%28no%20soundtrack%29.webm
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Lady%2C%20Play%20Your%20Mandolin%21%20Full%20short%20restored.webm?width=240" group-title="Desenhos",Lady  Play Your Mandolin! (1931)
+https://commons.wikimedia.org/wiki/Special:FilePath/Lady%2C%20Play%20Your%20Mandolin%21%20Full%20short%20restored.webm
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Making%20Stars%20%281935%29.webm?width=240" group-title="Desenhos",Making Stars (1935)
+https://commons.wikimedia.org/wiki/Special:FilePath/Making%20Stars%20%281935%29.webm
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/William%20T.%20Hurtz%20-%20Man%20Alive%21%20%281952%29%20%28restored%20raw%20HD%20version%29.webm?width=240" group-title="Desenhos",Man Alive! (1952)
+https://commons.wikimedia.org/wiki/Special:FilePath/William%20T.%20Hurtz%20-%20Man%20Alive%21%20%281952%29%20%28restored%20raw%20HD%20version%29.webm
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Mickey%20Mouse%20in%20Vietnam.webm?width=240" group-title="Desenhos",Mickey Mouse em Vietname (1969)
+https://commons.wikimedia.org/wiki/Special:FilePath/Mickey%20Mouse%20in%20Vietnam.webm
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Betty%20Boop%20-%20No%21%20No%21%20A%20Thousand%20Times%20No%21%21%20%281935%29.webm?width=240" group-title="Desenhos",No! No! A Thousand Times No!! (1935)
+https://commons.wikimedia.org/wiki/Special:FilePath/Betty%20Boop%20-%20No%21%20No%21%20A%20Thousand%20Times%20No%21%21%20%281935%29.webm
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Not%20So%20Quiet%20%281930%29.webm?width=240" group-title="Desenhos",Not So Quiet (1930)
+https://commons.wikimedia.org/wiki/Special:FilePath/Not%20So%20Quiet%20%281930%29.webm
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Nutty%20News.webm?width=240" group-title="Desenhos",Nutty News (1942)
+https://commons.wikimedia.org/wiki/Special:FilePath/Nutty%20News.webm
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/One%20More%20Time%20190611%20LTGC.webm?width=240" group-title="Desenhos",One More Time (1931)
+https://commons.wikimedia.org/wiki/Special:FilePath/One%20More%20Time%20190611%20LTGC.webm
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/PopeyeAliBaba" group-title="Desenhos",Popeye the Sailor Meets Ali Baba's Forty Thieves (1937)
+https://archive.org/download/PopeyeAliBaba/PopeyeAliBaba_512kb.mp4
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Port%20Whines%20%281929%29.webm?width=240" group-title="Desenhos",Port Whines (1929)
+https://commons.wikimedia.org/wiki/Special:FilePath/Port%20Whines%20%281929%29.webm
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Chuck%20Jones%20-%20Merrie%20Melodies%20-%20Robin%20Hood%20Makes%20Good%20%281939%29%20%28restored%20HD%20version%29.webm?width=240" group-title="Desenhos",Robin Hood Faz Sucesso (1939)
+https://commons.wikimedia.org/wiki/Special:FilePath/Chuck%20Jones%20-%20Merrie%20Melodies%20-%20Robin%20Hood%20Makes%20Good%20%281939%29%20%28restored%20HD%20version%29.webm
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Rumors%20-%20Snafu%201943.webm?width=240" group-title="Desenhos",Rumors (1943)
+https://commons.wikimedia.org/wiki/Special:FilePath/Rumors%20-%20Snafu%201943.webm
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Smile%2C%20Darn%20Ya%2C%20Smile%21%20%281931%29.webm?width=240" group-title="Desenhos",Smile  Darn Ya  Smile! (1931)
+https://commons.wikimedia.org/wiki/Special:FilePath/Smile%2C%20Darn%20Ya%2C%20Smile%21%20%281931%29.webm
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/PrivateSnafuSnafuperman" group-title="Desenhos",Snafuperman (1944)
+https://archive.org/download/PrivateSnafuSnafuperman/Private_Snafu_as_Snafuperman_512kb.mp4
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/private_snafu_spies" group-title="Desenhos",Spies (1943)
+https://archive.org/download/private_snafu_spies/private_snafu_spies_512kb.mp4
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Spooks%20%281930%29.webm?width=240" group-title="Desenhos",Spooks (1930)
+https://commons.wikimedia.org/wiki/Special:FilePath/Spooks%20%281930%29.webm
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Betty%20Boop%20-%20Stop%20That%20Noise%20%281935%29.webm?width=240" group-title="Desenhos",Stop That Noise (1935)
+https://commons.wikimedia.org/wiki/Special:FilePath/Betty%20Boop%20-%20Stop%20That%20Noise%20%281935%29.webm
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/The%20Arctic%20Giant%20%281942%29.webm?width=240" group-title="Desenhos",The Arctic Giant (1942)
+https://commons.wikimedia.org/wiki/Special:FilePath/The%20Arctic%20Giant%20%281942%29.webm
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/The%20Bandmaster%20%281931%29.webm?width=240" group-title="Desenhos",The Bandmaster (1931)
+https://commons.wikimedia.org/wiki/Special:FilePath/The%20Bandmaster%20%281931%29.webm
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/The%20Booze%20Hangs%20High%20190611%20LTGC.webm?width=240" group-title="Desenhos",The Booze Hangs High (1930)
+https://commons.wikimedia.org/wiki/Special:FilePath/The%20Booze%20Hangs%20High%20190611%20LTGC.webm
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/The%20Bulleteers.webm?width=240" group-title="Desenhos",The Bulleteers (1942)
+https://commons.wikimedia.org/wiki/Special:FilePath/The%20Bulleteers.webm
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Fifth-Column%20Mouse%20190611%20LTGC.webm?width=240" group-title="Desenhos",The Fifth-Column Mouse (1943)
+https://commons.wikimedia.org/wiki/Special:FilePath/Fifth-Column%20Mouse%20190611%20LTGC.webm
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Betty%20Boop%20-%20The%20Hot%20Air%20Salesman%20%281937%29.webm?width=240" group-title="Desenhos",The Hot Air Salesman (1937)
+https://commons.wikimedia.org/wiki/Special:FilePath/Betty%20Boop%20-%20The%20Hot%20Air%20Salesman%20%281937%29.webm
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/The%20Mechanical%20Monsters.webm?width=240" group-title="Desenhos",The Mechanical Monsters (1941)
+https://commons.wikimedia.org/wiki/Special:FilePath/The%20Mechanical%20Monsters.webm
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/Popeye_ThePanelessWindowWasher" group-title="Desenhos",The Paneless Window Washer (1937)
+https://archive.org/download/Popeye_ThePanelessWindowWasher/Popeye_ThePanelessWindowWasher_512kb.mp4
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/PhantomShip" group-title="Desenhos",The Phantom Ship (1936)
+https://archive.org/download/PhantomShip/MoviePowderPresentsPhantomShip.mp4
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/Princess1939" group-title="Desenhos",The Princess and the Pauper (1939)
+https://archive.org/download/Princess1939/Princess1939.mp4
 #EXTINF:-1 tvg-logo="https://archive.org/services/img/silent-alices-spooky-adventure" group-title="Desenhos",Alice's Spooky Adventure (1924)
 https://archive.org/download/silent-alices-spooky-adventure/Alice%27s%20Spooky%20Adventure.mp4
 #EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Alice%20Chops%20the%20Suey%20%281925%29.webm?width=240" group-title="Desenhos",Alice Chops the Suey (1925)
@@ -767,102 +827,30 @@ https://commons.wikimedia.org/wiki/Special:FilePath/Any%20Bonds%20Today%20%28194
 https://commons.wikimedia.org/wiki/Special:FilePath/Autumn%20%281930%29.webm
 #EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/The%20Dover%20Boys%20at%20Pimento%20University%20%281942%29.webm?width=240" group-title="Desenhos",The Dover Boys at Pimento University (1942)
 https://commons.wikimedia.org/wiki/Special:FilePath/The%20Dover%20Boys%20at%20Pimento%20University%20%281942%29.webm
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Bob%20Clampett%20-%20Merrie%20Melodies%20-%20Farm%20Frolics%20%281941%29.webm?width=240" group-title="Desenhos",Farm Frolics (1941)
-https://commons.wikimedia.org/wiki/Special:FilePath/Bob%20Clampett%20-%20Merrie%20Melodies%20-%20Farm%20Frolics%20%281941%29.webm
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/silent-felix-in-hollywood" group-title="Desenhos",Felix in Hollywood (1923)
-https://archive.org/download/silent-felix-in-hollywood/Felix%20in%20Hollywood.mp4
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/FLIP_FROG-FIDDLESTICKS" group-title="Desenhos",Fiddlesticks (1930)
-https://archive.org/download/FLIP_FROG-FIDDLESTICKS/FLIP_FROG-FIDDLESTICKS_64k.mp4
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Gold%20Rush%20Daze%20%281939%2C%20restored%29.webm?width=240" group-title="Desenhos",Gold Rush Daze (1939)
-https://commons.wikimedia.org/wiki/Special:FilePath/Gold%20Rush%20Daze%20%281939%2C%20restored%29.webm
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/GoofyGoatAntics1933" group-title="Desenhos",Goofy Goat Antics (1931)
-https://archive.org/download/GoofyGoatAntics1933/Goofy_Goat_Antics_1933_512kb.mp4
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/silent-feline-follies" group-title="Desenhos",Feline Follies (1919)
-https://archive.org/download/silent-feline-follies/Feline%20Follies.mp4
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/MerrieMelodies-HittinTheTrailForHallelujahLand" group-title="Desenhos",Hittin' the Trail for Hallelujah Land (1931)
-https://archive.org/download/MerrieMelodies-HittinTheTrailForHallelujahLand/1931-11-28-HittinTheTrailForHallelujahLandcensored11_512kb.mp4
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Hold%20Anything%20%281930%29.webm?width=240" group-title="Desenhos",Hold Anything (1930)
-https://commons.wikimedia.org/wiki/Special:FilePath/Hold%20Anything%20%281930%29.webm
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Looney%20Tunes%20-%20Hop%20and%20Go%20%281943%2C%20restored%20with%20original%20soundtrack%29.webm?width=240" group-title="Desenhos",Hop and Go (1943)
-https://commons.wikimedia.org/wiki/Special:FilePath/Looney%20Tunes%20-%20Hop%20and%20Go%20%281943%2C%20restored%20with%20original%20soundtrack%29.webm
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/HystericalHistory" group-title="Desenhos",Hysterical History (1953)
-https://archive.org/download/HystericalHistory/Hysterical_History1953.mp4
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Friz%20Freleng%20-%20Merrie%20Melodies%20-%20Jungle%20Jitters%20%281938%29.webm?width=240" group-title="Desenhos",Jungle Jitters (1938)
-https://commons.wikimedia.org/wiki/Special:FilePath/Friz%20Freleng%20-%20Merrie%20Melodies%20-%20Jungle%20Jitters%20%281938%29.webm
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Kounty%20Fair%20%281930%29%20%28no%20soundtrack%29.webm?width=240" group-title="Desenhos",Kounty Fair (1930)
-https://commons.wikimedia.org/wiki/Special:FilePath/Kounty%20Fair%20%281930%29%20%28no%20soundtrack%29.webm
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Lady%2C%20Play%20Your%20Mandolin%21%20Full%20short%20restored.webm?width=240" group-title="Desenhos",Lady  Play Your Mandolin! (1931)
-https://commons.wikimedia.org/wiki/Special:FilePath/Lady%2C%20Play%20Your%20Mandolin%21%20Full%20short%20restored.webm
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Making%20Stars%20%281935%29.webm?width=240" group-title="Desenhos",Making Stars (1935)
-https://commons.wikimedia.org/wiki/Special:FilePath/Making%20Stars%20%281935%29.webm
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/William%20T.%20Hurtz%20-%20Man%20Alive%21%20%281952%29%20%28restored%20raw%20HD%20version%29.webm?width=240" group-title="Desenhos",Man Alive! (1952)
-https://commons.wikimedia.org/wiki/Special:FilePath/William%20T.%20Hurtz%20-%20Man%20Alive%21%20%281952%29%20%28restored%20raw%20HD%20version%29.webm
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Green%20Pastures%20%281926%29.webm?width=240" group-title="Desenhos",Green Pastures (1926)
-https://commons.wikimedia.org/wiki/Special:FilePath/Green%20Pastures%20%281926%29.webm
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Dan%20Gordon%20-%20Rainbow%20Parade%20-%20It%27s%20a%20Greek%20Life%20%281936%29.webm?width=240" group-title="Desenhos",It's a Greek Life (1936)
-https://commons.wikimedia.org/wiki/Special:FilePath/Dan%20Gordon%20-%20Rainbow%20Parade%20-%20It%27s%20a%20Greek%20Life%20%281936%29.webm
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Vernon%20Stallings%20-%20Aesop%27s%20Fables%20-%20Fiddlin%27%20Fun%20%281934%29.webm?width=240" group-title="Desenhos",Fiddlin' Fun (1934)
-https://commons.wikimedia.org/wiki/Special:FilePath/Vernon%20Stallings%20-%20Aesop%27s%20Fables%20-%20Fiddlin%27%20Fun%20%281934%29.webm
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Burt%20Gillett%20and%20Tom%20Palmer%20-%20Rainbow%20Parade%20-%20Molly%20Moo-Cow%20and%20Robinson%20Crusoe%20%281936%29.webm?width=240" group-title="Desenhos",Molly Moo-Cow and Robinson Crusoe (1936)
-https://commons.wikimedia.org/wiki/Special:FilePath/Burt%20Gillett%20and%20Tom%20Palmer%20-%20Rainbow%20Parade%20-%20Molly%20Moo-Cow%20and%20Robinson%20Crusoe%20%281936%29.webm
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Burt%20Gillett%20and%20Tom%20Palmer%20-%20Rainbow%20Parade%20-%20Molly%20Moo-Cow%20and%20Rip%20Van%20Winkle%20%281935%29.webm?width=240" group-title="Desenhos",Molly Moo-Cow and Rip Van Winkle (1935)
-https://commons.wikimedia.org/wiki/Special:FilePath/Burt%20Gillett%20and%20Tom%20Palmer%20-%20Rainbow%20Parade%20-%20Molly%20Moo-Cow%20and%20Rip%20Van%20Winkle%20%281935%29.webm
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Paul%20Terry%20and%20Harry%20Bailey%20-%20Aesop%27s%20Fables%20-%20Snapping%20the%20Whip%20%281929%29%20%28Commonwealth%20print%29.webm?width=240" group-title="Desenhos",Snapping the Whip (1929)
-https://commons.wikimedia.org/wiki/Special:FilePath/Paul%20Terry%20and%20Harry%20Bailey%20-%20Aesop%27s%20Fables%20-%20Snapping%20the%20Whip%20%281929%29%20%28Commonwealth%20print%29.webm
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Be%20Healthy%21%20Be%20Happy%21%20%281963%29%20%28restored%20raw%20HD%20version%29.webm?width=240" group-title="Desenhos",Be Healthy! Be Happy! (1963)
-https://commons.wikimedia.org/wiki/Special:FilePath/Be%20Healthy%21%20Be%20Happy%21%20%281963%29%20%28restored%20raw%20HD%20version%29.webm
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/John%20Foster%20and%20Harry%20Bailey%20-%20Aesop%27s%20Fables%20-%20Magic%20Art%20%281932%29.webm?width=240" group-title="Desenhos",Magic Art (1932)
-https://commons.wikimedia.org/wiki/Special:FilePath/John%20Foster%20and%20Harry%20Bailey%20-%20Aesop%27s%20Fables%20-%20Magic%20Art%20%281932%29.webm
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/William%20T.%20Hurtz%20-%20Look%20Who%27s%20Driving%20%281954%29.webm?width=240" group-title="Desenhos",Olha quem está dirigindo (1954)
-https://commons.wikimedia.org/wiki/Special:FilePath/William%20T.%20Hurtz%20-%20Look%20Who%27s%20Driving%20%281954%29.webm
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/OwlAndFredJones" group-title="Desenhos",The Owl and Fred Jones (1959)
-https://archive.org/download/OwlAndFredJones/OwlAndFredJones.mp4
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/1927.%20%D0%9E%D1%82%D1%80%D1%8B%D0%B2%D0%BE%D0%BA%20%D0%BC%D1%83%D0%BB%D1%8C%D1%82%D1%84%D0%B8%D0%BB%D1%8C%D0%BC%D0%B0%20%C2%AB%D0%9C%D0%BE%D0%B9%D0%B4%D0%BE%D0%B4%D1%8B%D1%80%C2%BB.webm?width=240" group-title="Desenhos",Wash-’Em-Clean (1927)
-https://commons.wikimedia.org/wiki/Special:FilePath/1927.%20%D0%9E%D1%82%D1%80%D1%8B%D0%B2%D0%BE%D0%BA%20%D0%BC%D1%83%D0%BB%D1%8C%D1%82%D1%84%D0%B8%D0%BB%D1%8C%D0%BC%D0%B0%20%C2%AB%D0%9C%D0%BE%D0%B9%D0%B4%D0%BE%D0%B4%D1%8B%D1%80%C2%BB.webm
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/ptp_trapped_dave-fleischer_mkv_x264_716x476_131046" group-title="Desenhos",Trapped (1923)
-https://archive.org/download/ptp_trapped_dave-fleischer_mkv_x264_716x476_131046/Trapped.mp4
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/The%20Arctic%20Giant%20%281942%29.webm?width=240" group-title="Desenhos",The Arctic Giant (1942)
-https://commons.wikimedia.org/wiki/Special:FilePath/The%20Arctic%20Giant%20%281942%29.webm
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/The%20Bandmaster%20%281931%29.webm?width=240" group-title="Desenhos",The Bandmaster (1931)
-https://commons.wikimedia.org/wiki/Special:FilePath/The%20Bandmaster%20%281931%29.webm
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/The%20Booze%20Hangs%20High%20190611%20LTGC.webm?width=240" group-title="Desenhos",The Booze Hangs High (1930)
-https://commons.wikimedia.org/wiki/Special:FilePath/The%20Booze%20Hangs%20High%20190611%20LTGC.webm
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/015%20-%20Wild%20Waves.webm?width=240" group-title="Desenhos",Wild Waves (1929)
-https://commons.wikimedia.org/wiki/Special:FilePath/015%20-%20Wild%20Waves.webm
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Mickey%27s%20Follies%20%281929%29.webm?width=240" group-title="Desenhos",Mickey's Follies (1929)
-https://commons.wikimedia.org/wiki/Special:FilePath/Mickey%27s%20Follies%20%281929%29.webm
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Pioneer%20Days%20%281930%29.webm?width=240" group-title="Desenhos",Pioneer Days (1930)
-https://commons.wikimedia.org/wiki/Special:FilePath/Pioneer%20Days%20%281930%29.webm
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/silent-puss-in-boots" group-title="Desenhos",Puss in Boots (1922)
-https://archive.org/download/silent-puss-in-boots/Puss%20in%20Boots.mp4
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/The%20Cactus%20Kid%20%281930%29.webm?width=240" group-title="Desenhos",The Cactus Kid (1930)
-https://commons.wikimedia.org/wiki/Special:FilePath/The%20Cactus%20Kid%20%281930%29.webm
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Sick%20Cylinders%20%281929%29.webm?width=240" group-title="Desenhos",Sick Cylinders (1929)
-https://commons.wikimedia.org/wiki/Special:FilePath/Sick%20Cylinders%20%281929%29.webm
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/AlicesWonderland" group-title="Desenhos",Alice's Wonderland (1923)
-https://archive.org/download/AlicesWonderland/AlicesWonderland_512kb.mp4
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/The%20Chain%20Gang%20%281930%29.webm?width=240" group-title="Desenhos",The Chain Gang (1930)
-https://commons.wikimedia.org/wiki/Special:FilePath/The%20Chain%20Gang%20%281930%29.webm
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/TheBarnDance" group-title="Desenhos",The Barn Dance (1929)
-https://archive.org/download/TheBarnDance/The%20Barn%20Dance.mp4
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/silent-little-red-riding-hood" group-title="Desenhos",Little Red Riding Hood (1922)
-https://archive.org/download/silent-little-red-riding-hood/Little%20Red%20Riding%20Hood.mp4
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/OswaldTheLuckyRabbitInAMerryOldSoul" group-title="Desenhos",The Merry Old Soul (1933)
-https://archive.org/download/OswaldTheLuckyRabbitInAMerryOldSoul/oswald_the_lucky_rabbit_80_merry_old_soul_DVDRip.XviD-moonsong.sharethefiles.com.mp4
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/The%20Bulleteers.webm?width=240" group-title="Desenhos",The Bulleteers (1942)
-https://commons.wikimedia.org/wiki/Special:FilePath/The%20Bulleteers.webm
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Fifth-Column%20Mouse%20190611%20LTGC.webm?width=240" group-title="Desenhos",The Fifth-Column Mouse (1943)
-https://commons.wikimedia.org/wiki/Special:FilePath/Fifth-Column%20Mouse%20190611%20LTGC.webm
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Betty%20Boop%20-%20The%20Hot%20Air%20Salesman%20%281937%29.webm?width=240" group-title="Desenhos",The Hot Air Salesman (1937)
-https://commons.wikimedia.org/wiki/Special:FilePath/Betty%20Boop%20-%20The%20Hot%20Air%20Salesman%20%281937%29.webm
-#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/The%20Mechanical%20Monsters.webm?width=240" group-title="Desenhos",The Mechanical Monsters (1941)
-https://commons.wikimedia.org/wiki/Special:FilePath/The%20Mechanical%20Monsters.webm
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/Popeye_ThePanelessWindowWasher" group-title="Desenhos",The Paneless Window Washer (1937)
-https://archive.org/download/Popeye_ThePanelessWindowWasher/Popeye_ThePanelessWindowWasher_512kb.mp4
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/PhantomShip" group-title="Desenhos",The Phantom Ship (1936)
-https://archive.org/download/PhantomShip/MoviePowderPresentsPhantomShip.mp4
-#EXTINF:-1 tvg-logo="https://archive.org/services/img/Princess1939" group-title="Desenhos",The Princess and the Pauper (1939)
-https://archive.org/download/Princess1939/Princess1939.mp4
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Big%20Man%20from%20the%20North.webm?width=240" group-title="Desenhos",Big Man from the North (1931)
+https://commons.wikimedia.org/wiki/Special:FilePath/Big%20Man%20from%20the%20North.webm
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Bosko%27s%20Fox%20Hunt.webm?width=240" group-title="Desenhos",Bosko's Fox Hunt (1931)
+https://commons.wikimedia.org/wiki/Special:FilePath/Bosko%27s%20Fox%20Hunt.webm
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Bosko%2C%20the%20Talk-Ink%20Kid%20190613%20LTPC.webm?width=240" group-title="Desenhos",Bosko  the Talk-Ink Kid (1929)
+https://commons.wikimedia.org/wiki/Special:FilePath/Bosko%2C%20the%20Talk-Ink%20Kid%20190613%20LTPC.webm
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Bosko%27s%20Holiday.webm?width=240" group-title="Desenhos",Bosko's Holiday (1931)
+https://commons.wikimedia.org/wiki/Special:FilePath/Bosko%27s%20Holiday.webm
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Bosko%27s%20Soda%20Fountain.webm?width=240" group-title="Desenhos",Bosko's Soda Fountain (1931)
+https://commons.wikimedia.org/wiki/Special:FilePath/Bosko%27s%20Soda%20Fountain.webm
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/007%20-%20The%20Barnyard%20Battle.webm?width=240" group-title="Desenhos",The Barnyard Battle (1929)
+https://commons.wikimedia.org/wiki/Special:FilePath/007%20-%20The%20Barnyard%20Battle.webm
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/Cinderella_189" group-title="Desenhos",Cinderella (1922)
+https://archive.org/download/Cinderella_189/CinderellaLaughOGram.mp4
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/The%20Fire%20Fighters%20%281930%29.webm?width=240" group-title="Desenhos",The Fire Fighters (1930)
+https://commons.wikimedia.org/wiki/Special:FilePath/The%20Fire%20Fighters%20%281930%29.webm
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Dumb%20Patrol.webm?width=240" group-title="Desenhos",Dumb Patrol (1931)
+https://commons.wikimedia.org/wiki/Special:FilePath/Dumb%20Patrol.webm
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/El%20Terrible%20Toreador%20%281929%29.webm?width=240" group-title="Desenhos",El Terrible Toreador (1929)
+https://commons.wikimedia.org/wiki/Special:FilePath/El%20Terrible%20Toreador%20%281929%29.webm
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Fiery%20Firemen%20%281928%29.webm?width=240" group-title="Desenhos",Fiery Firemen (1928)
+https://commons.wikimedia.org/wiki/Special:FilePath/Fiery%20Firemen%20%281928%29.webm
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/The%20Gorilla%20Mystery%20%281930%29.webm?width=240" group-title="Desenhos",The Gorilla Mystery (1930)
+https://commons.wikimedia.org/wiki/Special:FilePath/The%20Gorilla%20Mystery%20%281930%29.webm
 #EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Hells%20Heels%20%281930%29.webm?width=240" group-title="Desenhos",Hells Heels (1930)
 https://commons.wikimedia.org/wiki/Special:FilePath/Hells%20Heels%20%281930%29.webm
 #EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/High%20Up%20%281928%29.webm?width=240" group-title="Desenhos",High Up (1928)
@@ -883,6 +871,18 @@ https://commons.wikimedia.org/wiki/Special:FilePath/011%20-%20Mickey%27s%20Choo-
 https://commons.wikimedia.org/wiki/Special:FilePath/012%20-%20The%20Jazz%20Fool.webm
 #EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Hell%27s%20Bells%20%281929%29.webm?width=240" group-title="Desenhos",Hell's Bells (1929)
 https://commons.wikimedia.org/wiki/Special:FilePath/Hell%27s%20Bells%20%281929%29.webm
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/015%20-%20Wild%20Waves.webm?width=240" group-title="Desenhos",Wild Waves (1929)
+https://commons.wikimedia.org/wiki/Special:FilePath/015%20-%20Wild%20Waves.webm
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Mickey%27s%20Follies%20%281929%29.webm?width=240" group-title="Desenhos",Mickey's Follies (1929)
+https://commons.wikimedia.org/wiki/Special:FilePath/Mickey%27s%20Follies%20%281929%29.webm
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Pioneer%20Days%20%281930%29.webm?width=240" group-title="Desenhos",Pioneer Days (1930)
+https://commons.wikimedia.org/wiki/Special:FilePath/Pioneer%20Days%20%281930%29.webm
+#EXTINF:-1 tvg-logo="https://archive.org/services/img/silent-puss-in-boots" group-title="Desenhos",Puss in Boots (1922)
+https://archive.org/download/silent-puss-in-boots/Puss%20in%20Boots.mp4
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/The%20Cactus%20Kid%20%281930%29.webm?width=240" group-title="Desenhos",The Cactus Kid (1930)
+https://commons.wikimedia.org/wiki/Special:FilePath/The%20Cactus%20Kid%20%281930%29.webm
+#EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Sick%20Cylinders%20%281929%29.webm?width=240" group-title="Desenhos",Sick Cylinders (1929)
+https://commons.wikimedia.org/wiki/Special:FilePath/Sick%20Cylinders%20%281929%29.webm
 #EXTINF:-1 tvg-logo="https://commons.wikimedia.org/wiki/Special:FilePath/Pauvre%20Pierrot%20%28Emile%20Reynaud%2C%201892%29.webm?width=240" group-title="Desenhos",Pauvre Pierrot (1892)
 https://commons.wikimedia.org/wiki/Special:FilePath/Pauvre%20Pierrot%20%28Emile%20Reynaud%2C%201892%29.webm
 #EXTINF:-1 tvg-logo="https://archive.org/services/img/silent-humorous-phases-of-funny-faces" group-title="Desenhos",Humorous Phases of Funny Faces (1906)

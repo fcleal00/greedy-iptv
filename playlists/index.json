@@ -1,0 +1,23 @@
+{
+  "generated_utc": "2026-12-10T07:02:35+00:00",
+  "live": [
+    "greedy-all.m3u",
+    "greedy-br.m3u",
+    "greedy-clipes.m3u",
+    "greedy-filmes.m3u",
+    "greedy-series.m3u",
+    "greedy-us.m3u",
+    "greedy-world.m3u"
+  ],
+  "vod": [
+    "greedy-clipes-vod.m3u",
+    "greedy-desenhos-vod.m3u",
+    "greedy-filmes-vod.m3u",
+    "greedy-loc-vod.m3u",
+    "greedy-series-vod.m3u",
+    "greedy-wikiflix-vod.m3u"
+  ],
+  "epg": [
+    "epg.xml.gz"
+  ]
+}
