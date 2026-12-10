@@ -26,5 +26,5 @@
      "urls": ["https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_netherlands.m3u8"]},
     {"id": "iptv-org-nl", "country": "NL", "enabled": false, "urls": ["https://iptv-org.github.io/iptv/countries/nl.m3u"]}
   ],
-  "blocked_names": []
+#  "blocked_names": []
 }
