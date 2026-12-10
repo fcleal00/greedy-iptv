@@ -9,16 +9,23 @@ Steps: download -> drop web pages (YouTube...) and adult channels -> classify by
 Outputs (in --out): greedy-all.m3u, greedy-br.m3u, greedy-us.m3u, greedy-filmes.m3u,
                     greedy-series.m3u, report.json
 Usage: python3 greedy_refresh.py --out playlists [--check] [--drop-geo]
+
+📘 COMO LER ESTE ARQUIVO (comentários marcados com 📘 são explicações para o Fred)
+   - Linhas que começam com # são comentários: o Python ignora, servem só para pessoas.
+   - Isto é código Python, não JSON. As diferenças que mais derrubam a rotina:
+       Python: True / False / None      JSON (sources.json): true / false / null
+   - Para incluir ou desligar listas NÃO edite este arquivo: edite o sources.json.
+     Este arquivo é o "motor"; o sources.json é o "cardápio" de listas.
+   - Se a rotina der ❌, abra Actions → o job → o passo vermelho: a última linha
+     do erro (ex.: NameError, SyntaxError) diz o arquivo e a linha do problema.
 """
 import argparse, concurrent.futures as cf, csv, io, json, os, re, sys, urllib.request, urllib.error
 from datetime import datetime, timezone
 
+# 📘 SOURCES é a lista PADRÃO, usada só se o sources.json não existir ou estiver vazio.
+#    Quando existe, a função load_sources() (mais abaixo) troca esta lista pela do sources.json.
+#    Repare na sintaxe Python: cada lista é um dicionário {"chave": valor}, separados por vírgula.
 SOURCES = [
-    {"id": "iptv-br-1", "country": "BR", "urls": ["https://raw.githubusercontent.com/Ramys/Iptv-Brasil-2026/refs/heads/master/CanaisBR01.m3u8"]},
-    {"id": "iptv-br-2", "country": "BR", "urls": ["https://raw.githubusercontent.com/Ramys/Iptv-Brasil-2026/refs/heads/master/CanaisBR02.m3u8"]},
-    {"id": "iptv-br-3", "country": "BR", "urls": ["https://raw.githubusercontent.com/Ramys/Iptv-Brasil-2026/refs/heads/master/CanaisBR03.m3u8"]},
-    {"id": "iptv-br-4", "country": "BR", "urls": ["https://raw.githubusercontent.com/Ramys/Iptv-Brasil-2026/refs/heads/master/CanaisBR04.m3u8"]},
-    {"id": "iptv-org-us", "country": "US", "urls": ["https://iptv-org.github.io/iptv/countries/us.m3u", "https://raw.githubusercontent.com/iptv-org/iptv/master/streams/us.m3u"]},  
     {"id": "free-tv-br", "country": "BR", "urls": ["https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_brazil.m3u8"]},
     {"id": "free-tv-us", "country": "US", "urls": ["https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_usa.m3u8"]},
     {"id": "iptv-org-br", "country": "BR", "urls": ["https://iptv-org.github.io/iptv/countries/br.m3u",
@@ -29,40 +36,54 @@ SOURCES = [
     {"id": "iptv-org-movies", "country": "*", "urls": ["https://iptv-org.github.io/iptv/categories/movies.m3u"]},
     {"id": "iptv-org-series", "country": "*", "urls": ["https://iptv-org.github.io/iptv/categories/series.m3u"]},
     {"id": "iptv-org-music", "country": "*", "urls": ["https://iptv-org.github.io/iptv/categories/music.m3u"]},
-    {"id": "movie-br", "country": "*", "urls": ["https://raw.githubusercontent.com/Ramys/Iptv-Brasil-2026/refs/heads/master/Filmes-Series.m3u8"]},
 ]
 LABEL_OTHER = "Mundo"
 
+# 📘 FILTRO LEGAL — por que existe:
+#    Canais pagos (Telecine, HBO, ESPN...) não são distribuídos de graça pelos donos. Quando
+#    aparecem em listas "grátis", são retransmissões não autorizadas. Duas regras simples pegam
+#    quase todos esses casos:
+#      1) IP_HOST: links que usam só um endereço numérico (ex.: http://45.185.15.154:9080/...).
+#         Emissoras oficiais usam domínio próprio ou CDN (ex.: cdn.emissora.com).
+#      2) PAY_TV: nome de canal pago fora dos serviços oficiais grátis com anúncios (FAST_HOSTS,
+#         como Pluto TV e Samsung TV Plus), que têm licença para exibir esses conteúdos.
+#    re.compile(...) "compila" uma expressão regular (regex): um padrão de texto.
+#      \b = início/fim de palavra · | = "ou" · re.I = ignora maiúsculas/minúsculas.
+#    Atenção: re.compile() precisa SEMPRE de um padrão dentro dos parênteses; vazio dá erro.
 # Legal filter: pay-TV channels only reach free lists through unauthorised restreams.
-#PAY_TV = re.compile(r"\b(xxx)\b", re.I)
-#r"\b(telecine|hbo|cinemax|showtime|starz|axn|espn|sportv|premiere|combate|megapix|tnt|warner channel|"
-#                    r"space|sony channel|universal tv|studio universal|fox( sports| channel|\b)|discovery|history( channel)?|a&e|"
-#                    r"lifetime|globonews|multishow|gnt|canal brasil|gloob|cartoon network|disney( channel| junior| xd)?|"
-#                    r"nickelodeon|paramount network|star channel|amc|bandsports|dazn|sky sports|bein|eleven sports)\b", re.I)
-
-#FAST_HOSTS = ("xxx.tv")
-#"jmp2.uk", "pluto.tv", "amagi.tv", "samsung", "roku", "plex.tv", "wurl", "xumo", "tubi", "stirr",
-#              "redbox", "lg", "vizio", "rakuten", "youtube", "akamaized.net")
-#IP_HOST = re.compile(r"^[a-z]+://(\d{1,3}\.){3}\d{1,3}([:/]|$)", re.I)
-
-# Legal filter: pay-TV channels only reach free lists through unauthorised restreams.
-#PAY_TV = re.compile(r"\b(telecine|hbo|cinemax|showtime|starz|axn|espn|sportv|premiere|combate|megapix|tnt|warner channel|"
-#                    r"space|sony channel|universal tv|studio universal|fox( sports| channel|\b)|discovery|history( channel)?|a&e|"
-#                    r"lifetime|globonews|multishow|gnt|canal brasil|gloob|cartoon network|disney( channel| junior| xd)?|"
-#                    r"nickelodeon|paramount network|star channel|amc|bandsports|dazn|sky sports|bein|eleven sports)\b", re.I)
-#FAST_HOSTS = ("jmp2.uk", "pluto.tv", "amagi.tv", "samsung", "roku", "plex.tv", "wurl", "xumo", "tubi", "stirr",
-#              "redbox", "lg", "vizio", "rakuten", "youtube", "akamaized.net")
-#IP_HOST = re.compile(r"^[a-z]+://(\d{1,3}\.){3}\d{1,3}([:/]|$)", re.I)
+PAY_TV = re.compile(r"\b(telecine|hbo|cinemax|showtime|starz|axn|espn|sportv|premiere|combate|megapix|tnt|warner channel|"
+                    r"space|sony channel|universal tv|studio universal|fox( sports| channel|\b)|discovery|history( channel)?|a&e|"
+                    r"lifetime|globonews|multishow|gnt|canal brasil|gloob|cartoon network|disney( channel| junior| xd)?|"
+                    r"nickelodeon|paramount network|star channel|amc|bandsports|dazn|sky sports|bein|eleven sports)\b", re.I)
+FAST_HOSTS = ("jmp2.uk", "pluto.tv", "amagi.tv", "samsung", "roku", "plex.tv", "wurl", "xumo", "tubi", "stirr",
+              "redbox", "lg", "vizio", "rakuten", "youtube", "akamaized.net")
+IP_HOST = re.compile(r"^[a-z]+://(\d{1,3}\.){3}\d{1,3}([:/]|$)", re.I)
+# 📘 3) XTREAM_PANEL: formato de painel "Xtream Codes" de IPTV revendido, com usuário e senha no link:
+#       http://servidor:80/USUARIO/SENHA/81599.ts        (canal ao vivo)
+#       http://servidor:80/movie/USUARIO/SENHA/123.mp4   (filme)   /series/... (episódio)
+#    Painéis assim vendem acesso a canais pagos e filmes atuais sem licença, então ficam de fora.
+#    (O app continua aceitando um Xtream SEU, contratado, pela aba Listas → Xtream.)
+#    \d{1,7} = id de 1 a 7 dígitos; (?!streams?/) evita confundir com servidores de vídeo legítimos
+#    (Wowza, Ant Media) que usam caminhos parecidos, como /live/tvhugo/stream/2.m3u8.
+XTREAM_PANEL = re.compile(r"^https?://[^/]+(/(movie|series)/[^/]+/[^/]+/\d{1,7}\.\w+"
+                          r"|:\d+/(live/)?[^/]+/(?!streams?/)[^/]+/\d{1,7}(\.ts|\.m3u8)?)$", re.I)
 
 
-#def legal_issue(name, url):
-#    """'ip' for bare-IP restream hosts, 'pay' for pay-TV channels outside official FAST hosts, else None."""
-#    if IP_HOST.match(url): return "ip"
-#    host = re.sub(r"^[a-z]+://", "", url.lower()).split("/")[0]
-#    if PAY_TV.search(name) and not any(h in host for h in FAST_HOSTS): return "pay"
-#    return None
+# 📘 Função = bloco de código reutilizável. Recebe o nome e o link do canal e devolve
+#    o motivo do bloqueio ("ip", "xtream" ou "pay") ou None (Python para "nada") quando está tudo certo.
+def legal_issue(name, url):
+    """'ip' for bare-IP restream hosts, 'pay' for pay-TV channels outside official FAST hosts, else None."""
+    if IP_HOST.match(url): return "ip"
+    if XTREAM_PANEL.match(url): return "xtream"
+    host = re.sub(r"^[a-z]+://", "", url.lower()).split("/")[0]
+    if PAY_TV.search(name) and not any(h in host for h in FAST_HOSTS): return "pay"
+    return None
 
 
+# 📘 Lê o sources.json. json.load() converte o texto JSON (true/false) em Python (True/False)
+#    automaticamente — por isso no sources.json se escreve true minúsculo e aqui não.
+#    "global SOURCES" avisa que vamos substituir a lista padrão definida no topo.
+#    Só entram listas com "enabled": true e com pelo menos uma URL.
 def load_sources(path):
     """sources.json in the repo root lets you add/remove GitHub M3U lists without touching the code."""
     global SOURCES
@@ -190,6 +211,8 @@ def to_m3u(chs, epg=OWN_EPG):
     return "\n".join(lines) + "\n"
 
 
+# 📘 index.json é o "sumário" que o app lê ao abrir: quais listas existem e a data da versão.
+#    O iPhone compara essa data com a última que baixou e só baixa tudo de novo se mudou.
 def write_index(out, report=None):
     """index.json: what the app loads at startup (lists, on-demand files, guide) and when it was built."""
     files = sorted(f for f in os.listdir(out) if f.endswith((".m3u", ".xml.gz")))
@@ -208,6 +231,9 @@ def main():
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--drop-geo", action="store_true")
     ap.add_argument("--workers", type=int, default=24)
+    # 📘 argparse lê as opções da linha de comando. No workflow (.yml) chamamos:
+    #    python tools/greedy_refresh.py --out playlists --sources sources.json --check
+    #    Cada "--algo" usado lá precisa estar declarado aqui; senão o Python recusa.
     ap.add_argument("--sources", default="sources.json")
     a = ap.parse_args()
     load_sources(a.sources)
@@ -215,12 +241,8 @@ def main():
     db = load_database()
     report = {"generated_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
               "database_channels": len(db), "sources": {}, "adult_removed": 0,
-              "duplicates_removed": 0, "invalid_links": 0,}
-    #          "unauthorised_removed": {"ip": 0, "pay": 0, "blocked": 0}}
-    #report = {"generated_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-    #          "database_channels": len(db), "sources": {}, "adult_removed": 0,
-    #          "duplicates_removed": 0, "invalid_links": 0,
-    #          "unauthorised_removed": {"ip": 0, "pay": 0, "blocked": 0}}
+              "duplicates_removed": 0, "invalid_links": 0,
+              "unauthorised_removed": {"ip": 0, "pay": 0, "xtream": 0, "blocked": 0}}
     merged, seen_url, seen_id = [], set(), {}
     for src in SOURCES:
         text = used = err = None
@@ -238,8 +260,10 @@ def main():
             if a.drop_geo and geo: continue
             clean = re.sub(r"\s*(\[(Geo-blocked|Not 24/7)\]|[ⒼⓈⓎ])", "", name).strip()
             clean = re.sub(r"\s*\((\d{3,4}p|SD|HD)\)$", "", clean).strip() or name
-            #issue = legal_issue(clean, url) or ("blocked" if any(b in clean.lower() for b in BLOCKED) else None)
-            #if issue: report["unauthorised_removed"][issue] += 1; continue
+            # 📘 Cada canal passa pelo filtro legal antes de ser classificado. Se tiver problema,
+            #    soma no relatório (report.json → unauthorised_removed) e "continue" pula para o próximo.
+            issue = legal_issue(clean, url) or ("blocked" if any(b in clean.lower() for b in BLOCKED) else None)
+            if issue: report["unauthorised_removed"][issue] += 1; continue
             typ, types, nsfw = classify(clean, at.get("tvg-id", ""), at.get("group-title", ""), db)
             if nsfw: report["adult_removed"] += 1; continue
             key = url.split("?")[0].rstrip("/").lower()
