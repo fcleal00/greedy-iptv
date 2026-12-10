@@ -1,0 +1,87 @@
+{
+  "_help": "Listas M3U do GitHub que a rotina diária baixa, limpa e publica em playlists/. Use só repositórios de fontes legais e abertas. Para desligar uma lista, mude enabled para false. country: BR, US, ou * (país tirado do tvg-id).",
+  "_como_funciona": [
+    "JSON não aceita comentários com #, por isso as explicações ficam em campos que começam com _ (o script ignora).",
+    "Cada bloco em playlists é uma lista M3U: id = apelido, country = país (BR, US, NL ou * para usar o tvg-id), enabled = true/false, urls = link Raw do GitHub (o 2º link é reserva).",
+    "Em JSON: true/false minúsculos, aspas duplas, vírgula entre blocos e NENHUMA vírgula depois do último.",
+    "O filtro legal (tools/greedy_refresh.py) descarta canais pagos, links com IP numérico e painéis Xtream revendidos. Uma lista pirata incluída aqui sai praticamente vazia e só deixa a rotina mais lenta.",
+    "Para testar se o JSON está válido antes de salvar, cole o conteúdo em jsonlint.com."
+  ],
+  "playlists": [
+    {
+      "id": "free-tv-br",
+      "country": "BR",
+      "enabled": true,
+      "urls": [
+        "https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_brazil.m3u8"
+      ]
+    },
+    {
+      "id": "free-tv-us",
+      "country": "US",
+      "enabled": true,
+      "urls": [
+        "https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_usa.m3u8"
+      ]
+    },
+    {
+      "id": "iptv-org-br",
+      "country": "BR",
+      "enabled": true,
+      "urls": [
+        "https://iptv-org.github.io/iptv/countries/br.m3u",
+        "https://raw.githubusercontent.com/iptv-org/iptv/master/streams/br.m3u"
+      ]
+    },
+    {
+      "id": "iptv-org-us",
+      "country": "US",
+      "enabled": true,
+      "urls": [
+        "https://iptv-org.github.io/iptv/countries/us.m3u",
+        "https://raw.githubusercontent.com/iptv-org/iptv/master/streams/us.m3u"
+      ]
+    },
+    {
+      "id": "iptv-org-movies",
+      "country": "*",
+      "enabled": true,
+      "urls": [
+        "https://iptv-org.github.io/iptv/categories/movies.m3u"
+      ]
+    },
+    {
+      "id": "iptv-org-series",
+      "country": "*",
+      "enabled": true,
+      "urls": [
+        "https://iptv-org.github.io/iptv/categories/series.m3u"
+      ]
+    },
+    {
+      "id": "iptv-org-music",
+      "country": "*",
+      "enabled": true,
+      "urls": [
+        "https://iptv-org.github.io/iptv/categories/music.m3u"
+      ]
+    },
+    {
+      "id": "free-tv-nl",
+      "country": "NL",
+      "enabled": false,
+      "urls": [
+        "https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_netherlands.m3u8"
+      ]
+    },
+    {
+      "id": "iptv-org-nl",
+      "country": "NL",
+      "enabled": false,
+      "urls": [
+        "https://iptv-org.github.io/iptv/countries/nl.m3u"
+      ]
+    }
+  ],
+  "blocked_names": []
+}
