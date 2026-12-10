@@ -1,3 +1,7 @@
+# 📘 Workflow do GitHub Actions: uma "receita" que o GitHub executa num computador temporário (Ubuntu).
+#    YAML usa indentação com ESPAÇOS (nunca Tab) para dizer o que está dentro de quê.
+#    on:    QUANDO roda (horário, botão "Run workflow" e quando o sources.json muda)
+#    steps: O QUE roda, em ordem. Um passo com continue-on-error: true pode falhar sem derrubar tudo.
 name: Greedy IPTV daily refresh (TV, films, series, on-demand, EPG, link check)
 on:
   schedule:
@@ -19,6 +23,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: "20" }
 
+      # 📘 Passo principal: se este falhar, o ❌ aparece em poucos segundos (foi o caso da execução #5).
       - name: Channels from GitHub lists + legal filter + link check
         run: python tools/greedy_refresh.py --out playlists --sources sources.json --check
 
@@ -46,6 +51,7 @@ jobs:
       - name: Index for the app (what to load at startup)
         run: python tools/greedy_refresh.py --index-only playlists
 
+      # 📘 Grava os arquivos novos de playlists/ no próprio repositório (por isso a permissão contents: write).
       - name: Commit
         run: |
           git config user.name "greedy-bot"
