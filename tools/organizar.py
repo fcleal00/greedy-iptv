@@ -395,7 +395,7 @@ def to_vod_m3u(items, epg=""):
 # 📘 COMO RODA: pelo workflow, depois do vod_export.py:
 #       python tools/organizar.py --tmdb playlists
 #    Ele passa por todos os playlists/*-vod.m3u (menos clipes, que o TMDB não cataloga) e regrava cada um.
-import json, os, sys, urllib.parse, urllib.request
+import json, os, sys, urllib.error, urllib.parse, urllib.request
 import concurrent.futures as cf
 
 TMDB_API = "https://api.themoviedb.org/3"
@@ -403,8 +403,21 @@ TMDB_IMG = "https://image.tmdb.org/t/p/w342"
 # 📘 Palavras comuns em nomes de arquivo que atrapalham a busca ("Nosferatu_DVD_quality", "Metropolis restored full movie").
 FILE_NOISE = re.compile(r"(?<![\w])(dvd|vhs|quality|qualidade|version|vers[aã]o|restored|restaurad[oa]|remastered|remasterizad[oa]|"
                         r"full movie|filme completo|complete|completo|colorized|colorid[oa]|silent|mudo|public domain|"
-                        r"dom[ií]nio p[uú]blico|feature|cut|edit|edition|edi[cç][aã]o|trailer|mp4|avi|mkv|ogv)(?![\w])", re.I)
+                        r"dom[ií]nio p[uú]blico|feature|cut|edit|edition|edi[cç][aã]o|mp4|avi|mkv|ogv)(?![\w])", re.I)
 VOD_ATTR = re.compile(r'([\w-]+)="([^"]*)"')
+# 📘 FAKE: nomes que NÃO são o filme ou a série, mesmo que o TMDB ache um título parecido — trailer, prévia,
+#    cena solta, making of, crítica, reação, paródia, "fan edit", resumo, amostra, teste. Esses itens são apagados.
+FAKE = re.compile(r"(?<![\w])(trailers?|teasers?|preview|pr[eé]via|sample|amostra|scene|"
+                  r"making[ -]of|bastidores|behind the scenes|featurette|review|cr[ií]tica|reaction|rea[cç][aã]o|"
+                  r"parod(?:y|ia)|fan[ -]?(?:edit|made|film)|recap|resumo|explained|explica[cç][aã]o|"
+                  r"tribute|homenagem|compilation|compila[cç][aã]o|bloopers?|erros de grava[cç][aã]o|deleted scenes?|"
+                  r"countdown|top ?\d+|re-?upload)(?![\w])", re.I)
+# 📘 PD_FILES / PD_MAX_YEAR: listas dos acervos de domínio público (Internet Archive, WikiFlix, Library of Congress).
+#    Um filme recente nelas quase sempre é cópia pirata ou arquivo falso com nome de filme famoso → apagado.
+#    1990 cobre os clássicos que caíram em domínio público (ex.: A Noite dos Mortos-Vivos, 1968; Charada, 1963).
+PD_FILES = {"greedy-filmes-vod.m3u", "greedy-series-vod.m3u", "greedy-wikiflix-vod.m3u", "greedy-loc-vod.m3u",
+            "greedy-desenhos-vod.m3u"}
+PD_MAX_YEAR = 1990
 
 
 # 📘 TMDB: guarda a chave, o cache e a lista de gêneros; get() faz uma chamada à API (aceita chave v3 ou token v4).
@@ -546,8 +559,8 @@ def _write_vod(path, head, items):
         f.write("\n".join(out) + "\n")
 
 
-# 📘 _apply(attrs, info): copia os dados do TMDB para os atributos do item. Pôster do TMDB só entra se o item
-#    não tiver um próprio (ou se o dele for a miniatura genérica do Internet Archive).
+# 📘 _apply(attrs, info): copia os dados do TMDB para os atributos do item. O pôster vem SEMPRE do TMDB
+#    (regra do Fred: só fontes do TMDB) — as miniaturas dos acervos falhavam ou eram genéricas.
 def _apply(attrs, info):
     attrs["tmdb-id"] = info["id"]
     if info["year"]:
@@ -556,8 +569,7 @@ def _apply(attrs, info):
         attrs["tvg-genre"] = ", ".join(info["genres"])
     if info["rating"]:
         attrs["tvg-rating"] = info["rating"]
-    if info["poster"] and (not attrs.get("tvg-logo") or "archive.org/services/img" in attrs.get("tvg-logo", "")):
-        attrs["tvg-logo"] = info["poster"]
+    attrs["tvg-logo"] = info["poster"]
 
 
 # 📘 Palavras que aparecem em títulos de COLEÇÕES de episódios ("Bonanza public domain episodes", "Dragnet Collection").
@@ -571,6 +583,8 @@ SHOW_NOISE = re.compile(r"(?<![\w])(episodes?|epis[oó]dios?|collection|cole[cç
 #    os episódios, + título de cada episódio quando há S01E02. Devolve (com_metadados, total, removidos).
 def enrich_file(path, tmdb):
     head, items = _read_vod(path)
+    pd = os.path.basename(path) in PD_FILES
+    why = {"falso": 0, "sem_poster": 0, "ano_suspeito": 0}            # motivos extras de remoção (para o relatório)
     shows, films = {}, []
     for it in items:
         g = it["attrs"].get("group-title", "")
@@ -580,6 +594,9 @@ def enrich_file(path, tmdb):
 
     def do_film(it):
         name = re.sub(r"[_\.]+", " ", it["name"])
+        if FAKE.search(name):                                   # trailer, cena, crítica... não é o filme
+            drop.add(id(it)); why["falso"] += 1
+            return 0
         y = YEAR.search(name)
         year = int(y.group(1)) if y else 0
         title = _title_part(FILE_NOISE.sub(" ", QUALITY_RX.sub(" ", NOISE_RX.sub(" ", YEAR.sub(" ", name))))) or name
@@ -597,6 +614,12 @@ def enrich_file(path, tmdb):
             if r:
                 info = r
                 break
+        if info and not info.get("poster"):                     # sem pôster no TMDB: cadastro incompleto → fora
+            drop.add(id(it)); why["sem_poster"] += 1
+            return 0
+        if info and pd and (info["year"] or 0) > PD_MAX_YEAR:      # filme recente num acervo de domínio público
+            drop.add(id(it)); why["ano_suspeito"] += 1
+            return 0
         if info:
             _apply(it["attrs"], info)
             y2 = info["year"] or year
@@ -612,11 +635,19 @@ def enrich_file(path, tmdb):
         info = tmdb.find(base, int(y.group(1)) if y else 0, "tv")
         if info == TMDB.ERROR:
             return 0
-        if not info:
+        if FAKE.search(show):
+            drop.update(id(ep) for ep in eps); why["falso"] += len(eps)
+            return 0
+        if not info or not info.get("poster"):
             drop.update(id(ep) for ep in eps)
+            if info:
+                why["sem_poster"] += len(eps)
             return 0
         n = 0
         for ep in eps:
+            if FAKE.search(re.sub(r"[_\.]+", " ", ep["name"])):        # episódio que é trailer/resumo/cena
+                drop.add(id(ep)); why["falso"] += 1
+                continue
             _apply(ep["attrs"], info)
             ep["attrs"]["group-title"] = re.sub(r"·\s*.+$", f"· {info['title']}", ep["attrs"]["group-title"])
             plain = re.sub(r"[_\.]+", " ", ep["name"])                    # "bonanza_ep_03.mp4" → "bonanza ep 03 mp4"
@@ -632,7 +663,7 @@ def enrich_file(path, tmdb):
         done = sum(ex.map(do_film, films)) + sum(ex.map(lambda kv: do_show(*kv), shows.items()))
     kept = [it for it in items if id(it) not in drop]
     _write_vod(path, head, kept)
-    return done, len(items), len(items) - len(kept)
+    return done, len(items), len(items) - len(kept), why
 
 
 # 📘 Ordem de preferência quando o MESMO título (mesmo tmdb-id) aparece em várias listas: a primeira lista vence.
@@ -660,15 +691,25 @@ def dedupe_across(folder):
         for tid, n in count.items():
             if tid not in best_show or n > best_show[tid][1]:
                 best_show[tid] = (f, n)
-    seen_film, removed = set(), {}
+    seen_film, seen_url, seen_ep, removed = set(), set(), set(), {}
     for f in files:
         head, items = data[f]
         kept = []
         for it in items:
             tid = it["attrs"].get("tmdb-id")
+            u = it["url"].split("?")[0].rstrip("/").lower()
+            if u in seen_url:                                   # o MESMO arquivo com outro nome
+                continue
+            seen_url.add(u)
             if tid and is_ep(it):
                 if best_show[tid][0] != f:
                     continue
+                code = re.search(r"S(\d+)E(\d+)", it["name"])      # mesmo episódio (S01E03) duas vezes
+                if code:
+                    k = (tid, int(code.group(1)), int(code.group(2)))
+                    if k in seen_ep:
+                        continue
+                    seen_ep.add(k)
             elif tid:
                 if tid in seen_film:
                     continue
@@ -680,6 +721,56 @@ def dedupe_across(folder):
     return removed
 
 
+# 📘 check_links(folder): testa cada vídeo sob demanda (inclusive clipes) e APAGA os desconectados.
+#    Pede só o 1º byte do arquivo (Range: bytes=0-0), então não baixa o filme. Respostas:
+#      200/206 → ok · 404/410 → link morto · 401/403/451 → acesso bloqueado (não toca para ninguém) → apagados.
+#    Tempo esgotado ou erro 5xx/rede → o item FICA (pode ser instabilidade; testa de novo amanhã).
+#    Links ok ficam guardados 7 dias em playlists/link-cache.json para a rotina não testar tudo todo dia.
+LINK_TIMEOUT, LINK_DAYS = 8, 7
+
+
+def _probe(url):
+    req = urllib.request.Request(url, headers={"Range": "bytes=0-0", "User-Agent": "Mozilla/5.0 GreedyIPTV/1.0"})
+    try:
+        with urllib.request.urlopen(req, timeout=LINK_TIMEOUT) as r:
+            r.read(1)
+            return "ok" if r.status in (200, 206) else "?"
+    except urllib.error.HTTPError as e:
+        return "dead" if e.code in (401, 403, 404, 410, 451) else "?"
+    except Exception:
+        return "?"
+
+
+def check_links(folder):
+    import time
+    cpath = os.path.join(folder, "link-cache.json")
+    try:
+        with open(cpath, encoding="utf-8") as f:
+            cache = json.load(f)
+    except Exception:
+        cache = {}
+    now = time.time()
+    files = sorted(f for f in os.listdir(folder) if f.endswith("-vod.m3u"))
+    data = {f: _read_vod(os.path.join(folder, f)) for f in files}
+    todo = sorted({it["url"] for f in files for it in data[f][1] if now - cache.get(it["url"], 0) > LINK_DAYS * 86400})
+    with cf.ThreadPoolExecutor(16) as ex:
+        result = dict(zip(todo, ex.map(_probe, todo)))
+    removed = {}
+    for f in files:
+        head, items = data[f]
+        kept = [it for it in items if result.get(it["url"]) != "dead"]
+        for it in kept:
+            if result.get(it["url"]) == "ok":
+                cache[it["url"]] = now
+        removed[f] = len(items) - len(kept)
+        if removed[f]:
+            _write_vod(os.path.join(folder, f), head, kept)
+    cache = {u: t for u, t in cache.items() if now - t < LINK_DAYS * 86400}
+    with open(cpath, "w", encoding="utf-8") as f:
+        json.dump(cache, f)
+    return removed, len(todo)
+
+
 # 📘 main(): uso pela linha de comando — python tools/organizar.py --tmdb playlists
 #    1) enriquece cada lista e apaga o que o TMDB não reconhece; 2) tira repetidos entre listas pelo tmdb-id;
 #    3) grava o resumo em playlists/tmdb-report.json. Sem a chave TMDB_API_KEY, só avisa e sai (nada é apagado).
@@ -689,19 +780,28 @@ def main():
     folder, key = sys.argv[2], os.environ.get("TMDB_API_KEY", "").strip()
     if not key:
         print("! TMDB_API_KEY não configurada — metadados do TMDB não foram adicionados.")
+        dead, tested = check_links(folder)                      # o teste de links roda mesmo sem a chave
+        print(f"✓ links testados: {tested}; desconectados removidos: {sum(dead.values())}")
         return
     tmdb = TMDB(key, os.path.join(folder, "tmdb-cache.json"))
     tmdb.load_genres()
     report = {}
     for fn in sorted(os.listdir(folder)):
         if fn.endswith("-vod.m3u") and "clipes" not in fn:
-            done, total, gone = enrich_file(os.path.join(folder, fn), tmdb)
-            report[fn] = {"com_metadados": done, "itens": total, "removidos_sem_tmdb": gone}
-            print(f"✓ TMDB {fn}: {done}/{total} com metadados, {gone} removidos (não encontrados no TMDB)")
+            done, total, gone, why = enrich_file(os.path.join(folder, fn), tmdb)
+            report[fn] = {"com_metadados": done, "itens": total, "removidos_total": gone,
+                          "removidos_falsos": why["falso"], "removidos_sem_poster": why["sem_poster"],
+                          "removidos_ano_suspeito": why["ano_suspeito"],
+                          "removidos_sem_tmdb": gone - sum(why.values())}
+            print(f"✓ TMDB {fn}: {done}/{total} com metadados, {gone} removidos {why}")
     dup = dedupe_across(folder)
     for fn, n in dup.items():
         report.setdefault(fn, {})["repetidos_entre_listas"] = n
-    print(f"✓ repetidos entre listas removidos: {sum(dup.values())} {dup}")
+    print(f"✓ repetidos removidos: {sum(dup.values())} {dup}")
+    dead, tested = check_links(folder)                          # por último: só testa o que sobrou
+    for fn, n in dead.items():
+        report.setdefault(fn, {})["removidos_link_morto"] = n
+    print(f"✓ links testados: {tested}; desconectados removidos: {sum(dead.values())} {dead}")
     tmdb.save()
     report["consultas_tmdb"] = tmdb.calls
     with open(os.path.join(folder, "tmdb-report.json"), "w", encoding="utf-8") as f:
