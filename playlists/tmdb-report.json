@@ -1,31 +1,51 @@
 {
   "greedy-desenhos-vod.m3u": {
-    "com_metadados": 501,
-    "itens": 509
+    "com_metadados": 347,
+    "itens": 509,
+    "removidos_sem_tmdb": 162,
+    "repetidos_entre_listas": 27
   },
   "greedy-extra-desenhos-vod.m3u": {
     "com_metadados": 0,
-    "itens": 0
+    "itens": 0,
+    "removidos_sem_tmdb": 0,
+    "repetidos_entre_listas": 0
   },
   "greedy-extra-filmes-vod.m3u": {
     "com_metadados": 0,
-    "itens": 0
+    "itens": 0,
+    "removidos_sem_tmdb": 0,
+    "repetidos_entre_listas": 0
   },
   "greedy-extra-series-vod.m3u": {
     "com_metadados": 0,
-    "itens": 0
+    "itens": 0,
+    "removidos_sem_tmdb": 0,
+    "repetidos_entre_listas": 0
   },
   "greedy-filmes-vod.m3u": {
-    "com_metadados": 297,
-    "itens": 299
+    "com_metadados": 231,
+    "itens": 299,
+    "removidos_sem_tmdb": 68,
+    "repetidos_entre_listas": 17
+  },
+  "greedy-loc-vod.m3u": {
+    "com_metadados": 777,
+    "itens": 1200,
+    "removidos_sem_tmdb": 423,
+    "repetidos_entre_listas": 12
   },
   "greedy-series-vod.m3u": {
-    "com_metadados": 42,
-    "itens": 217
+    "com_metadados": 113,
+    "itens": 217,
+    "removidos_sem_tmdb": 104,
+    "repetidos_entre_listas": 0
   },
   "greedy-wikiflix-vod.m3u": {
-    "com_metadados": 1207,
-    "itens": 1286
+    "com_metadados": 1174,
+    "itens": 1286,
+    "removidos_sem_tmdb": 112,
+    "repetidos_entre_listas": 95
   },
-  "consultas_tmdb": 3404
+  "consultas_tmdb": 6123
 }
