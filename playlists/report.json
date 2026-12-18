@@ -1,0 +1,107 @@
+{
+  "generated_utc": "2026-12-18T16:08:46+00:00",
+  "database_channels": 32259,
+  "sources": {
+    "free-tv-br": {
+      "ok": true,
+      "url": "https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_brazil.m3u8",
+      "entries": 11,
+      "new_channels": 7
+    },
+    "free-tv-us": {
+      "ok": true,
+      "url": "https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_usa.m3u8",
+      "entries": 28,
+      "new_channels": 26
+    },
+    "iptv-org-br": {
+      "ok": true,
+      "url": "https://iptv-org.github.io/iptv/countries/br.m3u",
+      "entries": 415,
+      "new_channels": 310
+    },
+    "iptv-org-us": {
+      "ok": true,
+      "url": "https://iptv-org.github.io/iptv/countries/us.m3u",
+      "entries": 1538,
+      "new_channels": 1233
+    },
+    "iptv-org-movies": {
+      "ok": true,
+      "url": "https://iptv-org.github.io/iptv/categories/movies.m3u",
+      "entries": 772,
+      "new_channels": 355
+    },
+    "iptv-org-series": {
+      "ok": true,
+      "url": "https://iptv-org.github.io/iptv/categories/series.m3u",
+      "entries": 474,
+      "new_channels": 176
+    },
+    "iptv-org-music": {
+      "ok": true,
+      "url": "https://iptv-org.github.io/iptv/categories/music.m3u",
+      "entries": 781,
+      "new_channels": 612
+    }
+  },
+  "adult_removed": 0,
+  "duplicates_removed": 686,
+  "invalid_links": 0,
+  "unauthorised_removed": {
+    "ip": 506,
+    "pay": 105,
+    "xtream": 0,
+    "blocked": 0
+  },
+  "organizador": {
+    "ao_vivo": 2700,
+    "variantes_unidas": 11,
+    "filmes": 0,
+    "filmes_duplicados": 0,
+    "series": 0,
+    "episodios": 0,
+    "episodios_duplicados": 0,
+    "desenhos": 0,
+    "desenhos_pos_2000": 0,
+    "clipes": 8,
+    "clipes_duplicados": 0
+  },
+  "greedy-all.m3u": 2700,
+  "greedy-br.m3u": 318,
+  "greedy-us.m3u": 1340,
+  "greedy-world.m3u": 1042,
+  "greedy-filmes.m3u": 509,
+  "greedy-series.m3u": 338,
+  "greedy-clipes.m3u": 667,
+  "by_type": {
+    "Filmes": 470,
+    "Séries": 306,
+    "Infantil": 70,
+    "Animação": 34,
+    "Esportes": 65,
+    "Notícias": 114,
+    "Documentários": 40,
+    "Música": 656,
+    "Religioso": 135,
+    "Clássicos": 28,
+    "Comédia": 38,
+    "Entretenimento": 132,
+    "Culinária": 15,
+    "Estilo de vida": 25,
+    "Educação": 53,
+    "Ciência": 2,
+    "Viagem": 11,
+    "Cultura": 19,
+    "Negócios": 9,
+    "Compras": 13,
+    "Clima": 7,
+    "Família": 7,
+    "Público": 1,
+    "Legislativo": 97,
+    "Ar livre": 12,
+    "Relax": 2,
+    "Automóveis": 5,
+    "Geral": 334
+  }
+}

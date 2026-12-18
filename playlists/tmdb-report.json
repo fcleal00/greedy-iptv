@@ -1,0 +1,31 @@
+{
+  "greedy-desenhos-vod.m3u": {
+    "com_metadados": 501,
+    "itens": 509
+  },
+  "greedy-extra-desenhos-vod.m3u": {
+    "com_metadados": 0,
+    "itens": 0
+  },
+  "greedy-extra-filmes-vod.m3u": {
+    "com_metadados": 0,
+    "itens": 0
+  },
+  "greedy-extra-series-vod.m3u": {
+    "com_metadados": 0,
+    "itens": 0
+  },
+  "greedy-filmes-vod.m3u": {
+    "com_metadados": 297,
+    "itens": 299
+  },
+  "greedy-series-vod.m3u": {
+    "com_metadados": 42,
+    "itens": 217
+  },
+  "greedy-wikiflix-vod.m3u": {
+    "com_metadados": 1207,
+    "itens": 1286
+  },
+  "consultas_tmdb": 3404
+}
