@@ -168,3 +168,15 @@ Passo do workflow logo depois do `vod_export.py`. Para cada filme, série e dese
 (menos clipes), consulta o TMDB e grava na lista: nome oficial em português, ano, pôster, gênero, nota, `tmdb-id`
 e o título de cada episódio ("Bonanza S01E03 · A Volta do Xerife"). Precisa do segredo `TMDB_API_KEY`
 (Settings → Secrets and variables → Actions). Cache em `playlists/tmdb-cache.json`; resumo em `playlists/tmdb-report.json`.
+
+## Atualização 18/12 — TMDB rigoroso, categorias e erros de reprodução
+- **TMDB rigoroso** (`organizar.py --tmdb`): só aceita o título do TMDB se nome E ano baterem (±1 ano); versões encurtadas
+  do nome só valem com o ano igual. Itens **não encontrados no TMDB são apagados** das listas (erros de rede não apagam nada).
+  Depois, o mesmo título (mesmo `tmdb-id`) fica **uma vez só** entre todas as listas — Archive > LoC > WikiFlix > extras.
+  Resumo em `playlists/tmdb-report.json` (`removidos_sem_tmdb`, `repetidos_entre_listas`).
+- **Categorias**: Filmes, Séries e Desenhos ganharam botões de gênero (Ação, Comédia, Drama, Romance, Suspense, Thriller,
+  Terror, Crime, Ficção científica, Faroeste, Guerra, Infantil, Documentário, Musical, História) e grade de pôsteres.
+- **Erro de reprodução** (web): o app testa o link e diz o motivo real (bloqueio geográfico 403, link morto 404, servidor que
+  não libera navegadores/CORS, link http, canal que exige cabeçalhos) e tenta o player nativo antes de desistir.
+- **VLC**: iPhone abre pelo `vlc-x-callback://`, Android por `intent:`; no computador o botão baixa um `.m3u`
+  (com os cabeçalhos do canal) que abre no VLC — o link `vlc://` não funciona em Windows/Mac.
