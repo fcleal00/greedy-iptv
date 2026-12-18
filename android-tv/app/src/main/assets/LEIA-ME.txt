@@ -1,0 +1,1 @@
+📘 Esta pasta recebe o Greedy-IPTV.html (como index.html) na hora de gerar o APK — ver .github/workflows/build-apk.yml.
