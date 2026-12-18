@@ -1,0 +1,104 @@
+# 📘 WORKFLOW DO GITHUB ACTIONS — a "receita" que o GitHub executa sozinho num computador temporário (Ubuntu).
+#    Onde fica: .github/workflows/daily-refresh.yml (o GitHub só lê workflows NESSA pasta).
+#    YAML usa indentação com ESPAÇOS (nunca Tab) para dizer o que está dentro de quê.
+#    Para acompanhar: aba Actions do repositório → clique na execução → clique no passo para ver o log.
+
+name: Greedy IPTV daily refresh (TV, films, series, on-demand, EPG, link check)
+
+# 📘 on: QUANDO a rotina roda.
+on:
+  schedule:
+    - cron: "17 4 * * *"      # 📘 todo dia às 04:17 UTC (minuto hora dia mês dia-da-semana)
+  workflow_dispatch: {}        # 📘 libera o botão "Run workflow" para rodar na hora, manualmente
+  push:
+    paths: ["sources.json"]    # 📘 roda também quando você salva (commit) o sources.json
+
+# 📘 permissions: a rotina precisa ESCREVER no repositório para gravar a pasta playlists/.
+permissions:
+  contents: write
+
+# 📘 concurrency: se duas execuções coincidirem, a segunda espera a primeira terminar (evita conflito no commit).
+concurrency: { group: daily-refresh, cancel-in-progress: false }
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest      # 📘 o "computador emprestado" do GitHub
+    timeout-minutes: 90         # 📘 limite de segurança: passa disso, o GitHub encerra
+    steps:
+      # 📘 Preparação: baixa o seu repositório e instala Python e Node nas versões atuais
+      #    (v5/v6 já usam Node 24 — remove o aviso amarelo "Node.js 20 is deprecated").
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v5
+        with: { node-version: "22" }
+
+      # 📘 TRAVA DO FILTRO LEGAL: antes de baixar qualquer lista, confere que
+      #    1) a chamada do filtro (issue = legal_issue ...) está ativa, sem # na frente, no greedy_refresh.py;
+      #    2) a função legal_issue e as regras IP_HOST e XTREAM_PANEL existem;
+      #    3) o sources.json não aponta para catálogos já identificados como piratas.
+      #    Se algo falhar, a rotina PARA aqui e nada é publicado (aparece ❌ com a explicação no log).
+      - name: Legal filter lock
+        run: |
+          grep -Eq '^\s+issue = legal_issue\(' tools/greedy_refresh.py || { echo "❌ Filtro legal desativado em tools/greedy_refresh.py"; exit 1; }
+          grep -Eq '^def legal_issue\(' tools/greedy_refresh.py && grep -Eq '^IP_HOST = ' tools/greedy_refresh.py && grep -Eq '^XTREAM_PANEL = ' tools/greedy_refresh.py || { echo "❌ Regras do filtro legal ausentes"; exit 1; }
+          ! grep -Eiq 'Ramys/|tech-cdn\.top' sources.json || { echo "❌ sources.json contém catálogo pirata conhecido"; exit 1; }
+          echo "✓ filtro legal ativo"
+
+      # 📘 PASSO PRINCIPAL — canais ao vivo. Roda tools/greedy_refresh.py:
+      #    lê o sources.json, baixa as listas, aplica o FILTRO LEGAL (único do projeto), tira adulto e
+      #    duplicados, classifica por tipo, testa os links (--check) e grava playlists/*.m3u + report.json.
+      #    Se este passo falhar, o ❌ aparece em segundos: veja a última linha do log (arquivo e linha do erro).
+      - name: Channels from GitHub lists + legal filter + link check
+        run: python tools/greedy_refresh.py --out playlists --sources sources.json
+
+      # 📘 Filmes, séries, desenhos (até 2000) e clipes sob demanda, só de acervos de domínio público/licença livre.
+      #    continue-on-error: se um acervo estiver fora do ar, a rotina segue sem ele.
+      #    TMDB_API_KEY é opcional (Settings → Secrets → Actions) e só adiciona pôsteres.
+      - name: On-demand films, series, cartoons and music videos
+        continue-on-error: true
+        env:
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+        run: python tools/vod_export.py --out playlists --films 300 --series 60
+
+      # 📘 Metadados do TMDB (tools/organizar.py --tmdb): nome oficial, ano, pôster, gênero, nota e título dos episódios
+      #    para TODAS as listas sob demanda (*-vod.m3u, menos clipes). Usa o segredo TMDB_API_KEY; sem ele, só avisa.
+      #    As respostas ficam em playlists/tmdb-cache.json, então nos dias seguintes só os títulos novos são consultados.
+      - name: TMDB metadata for on-demand lists
+        continue-on-error: true
+        env:
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+        run: python tools/organizar.py --tmdb playlists
+
+      # 📘 Guia de TV do Brasil: usa a ferramenta oficial do projeto iptv-org/epg para coletar 2 dias de programação.
+      - name: Brazil EPG with iptv-org/epg
+        continue-on-error: true
+        timeout-minutes: 60
+        run: |
+          git clone --depth 1 https://github.com/iptv-org/epg.git /tmp/epg
+          cd /tmp/epg && npm install --no-audit --no-fund
+          npm run grab --- --sites=claro.com.br,vivoplay.com.br --days=1 --maxConnections=10 --output=/tmp/epg-br.xml
+
+      # 📘 Junta o guia dos EUA (epg.kanya.io) com o do Brasil e guarda só os canais das suas listas
+      #    (tools/epg_build.py) → playlists/epg.xml.gz, que o app baixa ao abrir.
+      - name: Trim EPG to our channels
+        continue-on-error: true
+        run: |
+          SRC="--source https://epg.kanya.io/us/guide.xml.gz"
+          [ -f /tmp/epg-br.xml ] && SRC="$SRC --source /tmp/epg-br.xml"
+          python tools/epg_build.py --playlist playlists/greedy-all.m3u $SRC --out playlists/epg.xml
+
+      # 📘 index.json: o "sumário" com a data da versão e os arquivos gerados. O app lê ao abrir para saber se há novidade.
+      - name: Index for the app (what to load at startup)
+        run: python tools/greedy_refresh.py --index-only playlists
+
+      # 📘 Grava (commit) a pasta playlists/ no repositório como "greedy-bot". Se nada mudou, não faz commit.
+      #    pull --rebase evita erro se você editou algo no repositório enquanto a rotina rodava.
+      - name: Commit
+        run: |
+          git config user.name "greedy-bot"
+          git config user.email "greedy-bot@users.noreply.github.com"
+          git add playlists
+          git diff --cached --quiet || git commit -m "Daily refresh $(date -u +%F)"
+          git pull --rebase -X ours || true
+          git push
