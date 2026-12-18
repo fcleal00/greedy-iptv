@@ -184,6 +184,7 @@ struct VODListView: View {
     @State private var sortRaw = VODSort.popular.rawValue
     @State private var decade = 0
     @State private var source = "all"
+    @State private var genre = "Todos"                  // 📘 categoria por gênero (usa os gêneros gravados pelo TMDB)
     @State private var query = ""
     @State private var showPlayer = false
     @State private var loadingID: String?
@@ -193,10 +194,32 @@ struct VODListView: View {
     private var all: [IAItem] {
         switch kind { case "series": return store.vodSeries; case "desenhos": return store.vodDesenhos; case "clipes": return store.vodClipes; default: return store.vodFilmes }
     }
+    // 📘 Botões de categoria: cada um junta os nomes que o TMDB usa (pt-BR e inglês) para o mesmo gênero.
+    static let genreChips: [(String, String)] = [
+        ("Ação", "ação|action|action & adventure"), ("Aventura", "aventura|adventure|action & adventure"), ("Comédia", "comédia|comedy"),
+        ("Drama", "drama"), ("Romance", "romance"), ("Suspense", "mistério|mystery|suspense"), ("Thriller", "thriller"),
+        ("Terror", "terror|horror"), ("Crime", "crime"), ("Ficção científica", "ficção científica|science fiction|sci-fi & fantasy|fantasia|fantasy"),
+        ("Faroeste", "faroeste|western"), ("Guerra", "guerra|war|war & politics"), ("Infantil", "família|family|animação|animation|kids|infantil"),
+        ("Documentário", "documentário|documentary"), ("Musical", "música|music"), ("História", "história|history")]
+    // 📘 Compara gênero a gênero (a lista do TMDB vem como "Comédia, Romance"): "Animação" não conta como "Ação".
+    static func matches(_ genre: String?, _ alts: String) -> Bool {
+        let opts = Set(alts.split(separator: "|").map { String($0) })
+        return (genre ?? "").split(separator: ",").contains { opts.contains($0.trimmingCharacters(in: .whitespaces).lowercased()) }
+    }
+    // 📘 Só mostra as categorias que têm pelo menos um título nesta aba, com a contagem.
+    struct GenreCount: Identifiable { let name: String; let count: Int; var id: String { name } }
+    private var availableGenres: [GenreCount] {
+        VODListView.genreChips.compactMap { chip in
+            let n = all.filter { VODListView.matches($0.genre, chip.1) }.count
+            return n > 0 ? GenreCount(name: chip.0, count: n) : nil
+        }
+    }
     private var decades: [Int] { Array(Set(all.compactMap { $0.year > 0 ? $0.year / 10 * 10 : nil })).sorted() }
     private var items: [IAItem] {
+        let gx = VODListView.genreChips.first { $0.0 == genre }?.1
         var list = all.filter { (decade == 0 || ($0.year / 10 * 10) == decade)
-            && (source == "all" || ($0.source ?? "ia") == source) }
+            && (source == "all" || ($0.source ?? "ia") == source)
+            && (gx == nil || VODListView.matches($0.genre, gx!)) }
         if !query.isEmpty { list = list.filter { $0.title.localizedCaseInsensitiveContains(query) || ($0.subtitle?.localizedCaseInsensitiveContains(query) ?? false) } }
         let name: (IAItem, IAItem) -> Bool = { $0.title.localizedCaseInsensitiveCompare($1.title) == .orderedAscending }
         switch VODSort(rawValue: sortRaw) ?? .popular {
@@ -256,11 +279,26 @@ struct VODListView: View {
         .searchable(text: $query, prompt: kind == "series" ? "Buscar série (Enter busca no acervo todo)" : kind == "desenhos" ? "Buscar desenho" : kind == "clipes" ? "Buscar clipe ou artista" : "Buscar filme (Enter busca no acervo todo)")
         .onSubmit(of: .search) { let q = query; if kind == "filmes" || kind == "series" { Task { await store.searchVOD(kind, q) } } }
         .safeAreaInset(edge: .top) {
+          VStack(spacing: 0) {
+            if kind != "clipes" && !availableGenres.isEmpty {
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 6) {
+                        ForEach([GenreCount(name: "Todos", count: all.count)] + availableGenres) { g in
+                            Button { genre = g.name } label: {
+                                Text("\(g.name) \(g.count)").font(.subheadline.weight(genre == g.name ? .semibold : .regular))
+                                    .padding(.horizontal, 12).padding(.vertical, 6)
+                                    .background(genre == g.name ? Color.teal : Color.secondary.opacity(0.15), in: Capsule())
+                                    .foregroundStyle(genre == g.name ? Color.black : Color.primary)
+                            }.buttonStyle(.plain)
+                        }
+                    }.padding(.horizontal, 10).padding(.vertical, 6)
+                }
+            }
             HStack(spacing: 8) {
                 if kind == "filmes" || kind == "desenhos" {
                     Picker("Fonte", selection: $source) {
                         Text("Todas as fontes").tag("all"); Text("Internet Archive").tag("ia")
-                        Text("WikiFlix").tag("wd"); Text("Library of Congress").tag("loc")
+                        Text("WikiFlix").tag("wd"); Text("Library of Congress").tag("loc"); Text("GitHub (organizado)").tag("repo")
                     }
                 }
                 Picker("Década", selection: $decade) {
@@ -272,7 +310,8 @@ struct VODListView: View {
                 }
             }
             .pickerStyle(.menu).font(.subheadline).frame(maxWidth: .infinity)
-            .padding(.vertical, 4).background(.bar)
+            .padding(.vertical, 4)
+          }.background(.bar)
         }
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {

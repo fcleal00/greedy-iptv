@@ -160,19 +160,22 @@ final class AppStore {
                             out[idx].eps?.append(IAVideo(name: name, url: line, length: 0))
                         } else {
                             out.append(IAItem(id: key, title: show.isEmpty ? title : show, year: year, downloads: 0, kind: "series",
-                                              source: "repo", poster: a["tvg-logo"], eps: [IAVideo(name: name, url: line, length: 0)]))
+                                              source: "repo", poster: a["tvg-logo"], eps: [IAVideo(name: name, url: line, length: 0)],
+                                              genre: a["tvg-genre"]))
                         }
                         continue
                     }
                     guard seen.insert(ia).inserted else { continue }
-                    out.append(IAItem(id: ia, title: show.isEmpty ? title : show, year: 0, downloads: 0, kind: "series", poster: a["tvg-logo"]))
+                    out.append(IAItem(id: ia, title: show.isEmpty ? title : show, year: year, downloads: 0, kind: "series", poster: a["tvg-logo"],
+                                      genre: a["tvg-genre"]))
                     continue
                 }
                 guard seen.insert(line).inserted else { continue }
                 let src = line.contains("archive.org") ? "ia" : line.contains("loc.gov") ? "loc" : line.contains("wikimedia") ? (kind == "clipes" ? "commons" : "wd") : "repo"
                 let sub = [a["tvg-artist"], a["tvg-license"].flatMap { $0.hasPrefix("http") ? nil : $0 }].compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: " · ")
                 out.append(IAItem(id: ia.isEmpty ? "r:" + line : ia + ":" + String(out.count), title: title, year: year, downloads: 0, kind: kind,
-                                  source: src, directURL: line, poster: a["tvg-logo"], subtitle: sub.isEmpty ? nil : sub))
+                                  source: src, directURL: line, poster: a["tvg-logo"], subtitle: sub.isEmpty ? nil : sub,
+                                  genre: a["tvg-genre"]))
             }
             return out
         }

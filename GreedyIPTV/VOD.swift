@@ -14,6 +14,7 @@ struct IAItem: Identifiable, Codable, Hashable {
     var poster: String? = nil
     var subtitle: String? = nil   // clipes: artista · licença
     var eps: [IAVideo]? = nil     // séries organizadas pelo organizar.py: episódios já listados (sem consultar o Archive)
+    var genre: String? = nil      // gêneros gravados pelo TMDB (tvg-genre), ex.: "Comédia, Romance"
     var thumb: URL? { URL(string: poster ?? "https://archive.org/services/img/\(id)") }
     var favKey: String { (source == "loc" ? "" : "ia:") + id }
     var sourceLabel: String {
