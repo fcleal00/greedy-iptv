@@ -441,13 +441,23 @@ class TMDB:
             except Exception:
                 pass
 
-    # 📘 find(title, year, kind): procura um filme ("movie") ou série ("tv") e devolve um resumo, ou None.
-    #    Tenta com ano e, se não achar, sem ano. Só aceita o resultado se o título "bater" (evita casar errado).
-    def find(self, title, year, kind):
-        ck = f"{kind}|{norm(title)}|{year or ''}"
+    # 📘 find(title, year, kind, strict=False): procura um filme ("movie") ou série ("tv") e devolve um resumo,
+    #    None (não existe no TMDB) ou TMDB.ERROR (falha de rede — o item NÃO é apagado nesse caso).
+    #    Para não "batizar" um filme com o nome de outro, cada candidato ganha uma nota:
+    #      título  → 3 se igual (título ou título original), 2 se um contém o outro e são parecidos no tamanho;
+    #                 qualquer outro caso é recusado;
+    #      ano     → +2 se bate (±1 ano); se o item tem ano e o candidato está a mais de 1 ano (2 em séries), recusa.
+    #    strict=True (usado nas tentativas com título encurtado) só aceita se o ano do item existir e bater.
+    ERROR = "ERR"
+
+    def find(self, title, year, kind, strict=False):
+        if strict and not year:
+            return None
+        ck = f"{kind}|{norm(title)}|{year or ''}|{int(strict)}"
         if ck in self.cache:
             return self.cache[ck] or None
-        best = None
+        want, tol = norm(title), (1 if kind == "movie" else 2)
+        best, best_score = None, 0
         for y in ([year, None] if year else [None]):
             params = {"query": title, "include_adult": "false"}
             if y:
@@ -455,13 +465,27 @@ class TMDB:
             try:
                 res = self.get(f"/search/{kind}", **params).get("results", [])
             except Exception:
-                return None                                   # erro de rede: não grava no cache, tenta amanhã
-            for r in res[:8]:
-                names = {norm(r.get("title") or r.get("name") or ""), norm(r.get("original_title") or r.get("original_name") or "")}
-                if norm(title) in names or any(n and (n in norm(title) or norm(title) in n) for n in names):
-                    best = r
-                    break
-            if best:
+                return self.ERROR                              # erro de rede: não grava no cache, tenta amanhã
+            for r in res[:10]:
+                names = [norm(r.get("title") or r.get("name") or ""), norm(r.get("original_title") or r.get("original_name") or "")]
+                if want in names:
+                    score = 3
+                elif any(n and (n in want or want in n) and min(len(n), len(want)) >= 0.7 * max(len(n), len(want)) for n in names):
+                    score = 2
+                else:
+                    continue
+                date = r.get("release_date") or r.get("first_air_date") or ""
+                ry = int(date[:4]) if date[:4].isdigit() else 0
+                if year and ry:
+                    if abs(ry - year) > tol:
+                        continue
+                    score += 2
+                elif strict:
+                    continue
+                score += min(r.get("vote_count", 0), 1000) / 10000          # desempate: o mais conhecido
+                if score > best_score:
+                    best, best_score = r, score
+            if best and best_score >= 4:                       # título e ano batendo: não precisa tentar sem ano
                 break
         info = None
         if best:
@@ -469,7 +493,7 @@ class TMDB:
             info = {"id": best["id"], "title": best.get("title") or best.get("name") or title,
                     "year": int(date[:4]) if date[:4].isdigit() else 0,
                     "poster": TMDB_IMG + best["poster_path"] if best.get("poster_path") else "",
-                    "genres": [self.genres.get(g, "") for g in best.get("genre_ids", [])[:2] if self.genres.get(g)],
+                    "genres": [self.genres.get(g, "") for g in best.get("genre_ids", [])[:3] if self.genres.get(g)],
                     "rating": round(best.get("vote_average") or 0, 1)}
         self.cache[ck] = info or 0
         return info
@@ -536,43 +560,60 @@ def _apply(attrs, info):
         attrs["tvg-logo"] = info["poster"]
 
 
-# 📘 enrich_file(path, tmdb): enriquece UMA lista. Filmes/desenhos avulsos: um a um. Séries: uma busca por série
-#    (pelo group-title "Séries · Nome"), aplicada a todos os episódios, + título de cada episódio quando há S01E02.
-#    Devolve quantos itens ganharam metadados.
+# 📘 Palavras que aparecem em títulos de COLEÇÕES de episódios ("Bonanza public domain episodes", "Dragnet Collection").
+SHOW_NOISE = re.compile(r"(?<![\w])(episodes?|epis[oó]dios?|collection|cole[cç][aã]o|complete series|s[eé]rie completa|"
+                        r"season\s*\d+|temporada\s*\d+|vol(?:ume)?\.?\s*\d+|tv series|tv show|series|s[eé]rie|show)(?![\w])", re.I)
+
+
+# 📘 enrich_file(path, tmdb): enriquece UMA lista e APAGA o que o TMDB não reconhece (pedido do Fred:
+#    "fontes não encontradas no TMDB devem ser excluídas"). Se a consulta falhou por erro de rede, o item fica.
+#    Filmes/desenhos avulsos: um a um. Séries: uma busca por série (group-title "Séries · Nome"), aplicada a todos
+#    os episódios, + título de cada episódio quando há S01E02. Devolve (com_metadados, total, removidos).
 def enrich_file(path, tmdb):
     head, items = _read_vod(path)
-    done = 0
     shows, films = {}, []
     for it in items:
         g = it["attrs"].get("group-title", "")
         m = re.match(r"^(S[eé]ries|Desenhos)\s*·\s*(?!Anos\b)(.+)$", g)
         (shows.setdefault(m.group(2).strip(), []) if m else films).append(it)
+    drop = set()                                               # ids (id(item)) dos itens a apagar
 
     def do_film(it):
         name = re.sub(r"[_\.]+", " ", it["name"])
         y = YEAR.search(name)
+        year = int(y.group(1)) if y else 0
         title = _title_part(FILE_NOISE.sub(" ", QUALITY_RX.sub(" ", NOISE_RX.sub(" ", YEAR.sub(" ", name))))) or name
-        # 📘 Tentativas: título limpo → sem o que estiver entre parênteses → só as primeiras palavras (nomes de arquivo
-        #    costumam ter "lixo" no fim). Para na primeira que o TMDB reconhecer.
+        # 📘 1ª tentativa: título limpo; 2ª: sem parênteses; depois só as primeiras palavras (nomes de arquivo têm
+        #    "lixo" no fim) — essas versões encurtadas só valem se o ANO bater (strict), para não trocar de filme.
         words = title.split()
-        tries = [title, _title_part(re.sub(r"\([^)]*\)", " ", title))] + [" ".join(words[:n]) for n in (3, 2, 1) if n < len(words)]
-        info = None
-        for t in dict.fromkeys(x for x in tries if x and (len(x) >= 4 or x == title)):
-            info = tmdb.find(t, int(y.group(1)) if y else 0, "movie")
-            if info:
+        tries = [(title, False), (_title_part(re.sub(r"\([^)]*\)", " ", title)), False)]
+        tries += [(" ".join(words[:n]), True) for n in (4, 3, 2) if n < len(words)]
+        info, had_error = None, False
+        for t, strict in dict.fromkeys(x for x in tries if x[0] and len(x[0]) >= 3):
+            r = tmdb.find(t, year, "movie", strict=strict)
+            if r == TMDB.ERROR:
+                had_error = True
+                continue
+            if r:
+                info = r
                 break
         if info:
             _apply(it["attrs"], info)
-            year = info["year"] or (int(y.group(1)) if y else 0)
-            it["name"] = f"{info['title']} ({year})" if year else info["title"]
+            y2 = info["year"] or year
+            it["name"] = f"{info['title']} ({y2})" if y2 else info["title"]
             return 1
+        if not had_error:
+            drop.add(id(it))
         return 0
 
     def do_show(show, eps):
-        clean_show = re.sub(r"\(\s*(?:18|19|20)\d{2}\s*\)", "", show).strip()
         y = YEAR.search(show)
-        info = tmdb.find(clean_show, int(y.group(1)) if y else 0, "tv")
+        base = _title_part(SHOW_NOISE.sub(" ", FILE_NOISE.sub(" ", YEAR.sub(" ", re.sub(r"[_\.]+", " ", show))))) or show
+        info = tmdb.find(base, int(y.group(1)) if y else 0, "tv")
+        if info == TMDB.ERROR:
+            return 0
         if not info:
+            drop.update(id(ep) for ep in eps)
             return 0
         n = 0
         for ep in eps:
@@ -588,14 +629,60 @@ def enrich_file(path, tmdb):
         return n
 
     with cf.ThreadPoolExecutor(6) as ex:                      # 6 consultas ao mesmo tempo (o TMDB aceita bem)
-        done += sum(ex.map(do_film, films))
-        done += sum(ex.map(lambda kv: do_show(*kv), shows.items()))
-    _write_vod(path, head, items)
-    return done, len(items)
+        done = sum(ex.map(do_film, films)) + sum(ex.map(lambda kv: do_show(*kv), shows.items()))
+    kept = [it for it in items if id(it) not in drop]
+    _write_vod(path, head, kept)
+    return done, len(items), len(items) - len(kept)
+
+
+# 📘 Ordem de preferência quando o MESMO título (mesmo tmdb-id) aparece em várias listas: a primeira lista vence.
+#    Internet Archive (MP4 h.264, toca em tudo) → Library of Congress → WikiFlix → listas extras do organizador.
+PRIORITY = ["greedy-filmes-vod.m3u", "greedy-loc-vod.m3u", "greedy-wikiflix-vod.m3u", "greedy-desenhos-vod.m3u",
+            "greedy-series-vod.m3u", "greedy-extra-filmes-vod.m3u", "greedy-extra-desenhos-vod.m3u", "greedy-extra-series-vod.m3u"]
+
+
+# 📘 dedupe_across(folder): depois do TMDB, cada título tem um tmdb-id — o "CPF" do filme. Esta função percorre
+#    TODAS as listas sob demanda e deixa cada filme UMA vez só (na lista de maior prioridade), e cada série numa
+#    lista só (a que tem mais episódios). Pega, por exemplo, o mesmo "Nosferatu" vindo do Archive e do WikiFlix.
+def dedupe_across(folder):
+    files = [f for f in PRIORITY if os.path.exists(os.path.join(folder, f))]
+    files += sorted(f for f in os.listdir(folder) if f.endswith("-vod.m3u") and "clipes" not in f and f not in files)
+    data = {f: _read_vod(os.path.join(folder, f)) for f in files}
+    is_ep = lambda it: re.match(r"^(S[eé]ries|Desenhos)\s*·\s*(?!Anos\b)", it["attrs"].get("group-title", ""))
+    # séries: escolhe, para cada tmdb-id, a lista com mais episódios
+    best_show = {}
+    for f in files:
+        count = {}
+        for it in data[f][1]:
+            tid = it["attrs"].get("tmdb-id")
+            if tid and is_ep(it):
+                count[tid] = count.get(tid, 0) + 1
+        for tid, n in count.items():
+            if tid not in best_show or n > best_show[tid][1]:
+                best_show[tid] = (f, n)
+    seen_film, removed = set(), {}
+    for f in files:
+        head, items = data[f]
+        kept = []
+        for it in items:
+            tid = it["attrs"].get("tmdb-id")
+            if tid and is_ep(it):
+                if best_show[tid][0] != f:
+                    continue
+            elif tid:
+                if tid in seen_film:
+                    continue
+                seen_film.add(tid)
+            kept.append(it)
+        removed[f] = len(items) - len(kept)
+        if removed[f]:
+            _write_vod(os.path.join(folder, f), head, kept)
+    return removed
 
 
 # 📘 main(): uso pela linha de comando — python tools/organizar.py --tmdb playlists
-#    Sem a chave TMDB_API_KEY, apenas avisa e sai sem erro (a rotina continua).
+#    1) enriquece cada lista e apaga o que o TMDB não reconhece; 2) tira repetidos entre listas pelo tmdb-id;
+#    3) grava o resumo em playlists/tmdb-report.json. Sem a chave TMDB_API_KEY, só avisa e sai (nada é apagado).
 def main():
     if len(sys.argv) < 3 or sys.argv[1] != "--tmdb":
         sys.exit("uso: python tools/organizar.py --tmdb <pasta das listas>")
@@ -608,9 +695,13 @@ def main():
     report = {}
     for fn in sorted(os.listdir(folder)):
         if fn.endswith("-vod.m3u") and "clipes" not in fn:
-            done, total = enrich_file(os.path.join(folder, fn), tmdb)
-            report[fn] = {"com_metadados": done, "itens": total}
-            print(f"✓ TMDB {fn}: {done}/{total} itens com metadados")
+            done, total, gone = enrich_file(os.path.join(folder, fn), tmdb)
+            report[fn] = {"com_metadados": done, "itens": total, "removidos_sem_tmdb": gone}
+            print(f"✓ TMDB {fn}: {done}/{total} com metadados, {gone} removidos (não encontrados no TMDB)")
+    dup = dedupe_across(folder)
+    for fn, n in dup.items():
+        report.setdefault(fn, {})["repetidos_entre_listas"] = n
+    print(f"✓ repetidos entre listas removidos: {sum(dup.values())} {dup}")
     tmdb.save()
     report["consultas_tmdb"] = tmdb.calls
     with open(os.path.join(folder, "tmdb-report.json"), "w", encoding="utf-8") as f:
