@@ -1,1 +1,44 @@
+# 📘 build-roku.yml: empacota o canal Roku (pasta roku/) num .zip pronto para instalar na TV.
+#    Roda em Actions → "Build Roku channel" → Run workflow, e sozinho quando algo muda em roku/.
+#    Resultado: Releases → "Greedy IPTV para Roku" → greedy-roku.zip. Link fixo:
+#      https://github.com/<seu-usuario>/greedy-iptv/releases/download/roku-latest/greedy-roku.zip
+#    O Roku não baixa o canal sozinho: o zip é enviado pelo navegador do computador (ver manual).
+name: Build Roku channel
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "roku/**"
+      - ".github/workflows/build-roku.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  roku:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      # 📘 o manifest leva o número da versão; o zip tem os arquivos na raiz (exigência do Roku)
+      - name: Package
+        run: |
+          sed -i "s/^build_version=.*/build_version=${{ github.run_number }}/" roku/manifest
+          cd roku && zip -r -9 ../greedy-roku.zip manifest source components images -x "*.DS_Store"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: greedy-roku
+          path: greedy-roku.zip
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: roku-latest
+          name: Greedy IPTV para Roku
+          make_latest: false
+          files: greedy-roku.zip
+          body: |
+            Canal Roku (versão ${{ github.run_number }}). Instale pelo modo desenvolvedor do Roku: abra o
+            endereço IP da TV no navegador, entre com rokudev e a sua senha, envie este zip e clique em Install.
 
