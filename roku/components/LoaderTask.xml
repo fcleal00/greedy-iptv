@@ -4,6 +4,8 @@
     <interface>
         <field id="content" type="node" />
         <field id="stamp" type="string" />
+        <field id="guide" type="assocarray" />
+        <field id="discover" type="node" />
     </interface>
     <script type="text/brightscript" uri="pkg:/components/LoaderTask.brs" />
 </component>

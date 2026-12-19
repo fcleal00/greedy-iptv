@@ -31,6 +31,13 @@ sub load()
     m.reShow = CreateObject("roRegex", "^(Séries|Series|Desenhos)\s*·\s*(.+)$", "")
     m.reYear = CreateObject("roRegex", "\s*\((\d{4})\)\s*$", "")
     m.reTag = CreateObject("roRegex", "\s*[\[(]([^\])]+)[\])]\s*$", "")
+    ' 📘 guia (guide.json) e Descobrir (discover.json): gerados pela rotina do GitHub (tools/tv_extras.py)
+    g = ParseJson(fetch(base() + "guide.json"))
+    if type(g) <> "roAssociativeArray" then g = { ids: {}, names: {} }
+    if type(g.ids) <> "roAssociativeArray" then g.ids = {}
+    if type(g.names) <> "roAssociativeArray" then g.names = {}
+    m.guide = g
+    m.top.discover = buildDiscover(ParseJson(fetch(base() + "discover.json")))
     root = CreateObject("roSGNode", "ContentNode")
     nLive = 0
     nVod = 0
@@ -79,6 +86,7 @@ sub load()
         end if
     end for
     m.top.stamp = nLive.ToStr() + " canais · " + nVod.ToStr() + " títulos sob demanda"
+    m.top.guide = g.ids
     m.top.content = root
 end sub
 
@@ -138,7 +146,7 @@ function parseInf(inf as String) as Object
     it = {
         name: name, logo: get(a, "tvg-logo"), group: get(a, "group-title"), year: get(a, "tvg-year"),
         genre: get(a, "tvg-genre"), rating: get(a, "tvg-rating"), country: get(a, "tvg-country"),
-        artist: get(a, "tvg-artist"), show: ""
+        artist: get(a, "tvg-artist"), show: "", tvgid: LCase(get(a, "tvg-id"))
     }
     ' 📘 "Séries · Bonanza" / "Desenhos · Popeye" = episódio de uma série organizada ("Desenhos · Anos 30" não é série)
     sm = m.reShow.Match(it.group)
@@ -199,7 +207,15 @@ sub fill(node as Object, it as Object, fmt as String, kind as String)
         sub1 = it.group
         if tag <> "" then sub1 = sub1 + " · " + tag
         node.description = sub1
-        node.addFields({ initials: initials(it.name) })
+        ' 📘 liga o canal ao guia: pelo tvg-id (sem o "@...") ou, se não tiver, pelo nome simplificado
+        gid = it.tvgid
+        at = gid.Instr("@")
+        if at >= 0 then gid = gid.Left(at)
+        if not m.guide.ids.DoesExist(gid) then
+            nk = simpleKey(it.name)
+            if m.guide.names.DoesExist(nk) then gid = m.guide.names[nk] else gid = ""
+        end if
+        node.addFields({ initials: initials(it.name), epg: gid, nowText: "" })
     else
         node.title = it.name
         node.description = vodLine(it, false)
@@ -237,4 +253,49 @@ function initials(s as String) as String
         if out.Len() < 2 and w.Len() > 0 then out = out + UCase(w.Left(1))
     end for
     return out
+end function
+
+function simpleKey(s as String) as String
+    r = CreateObject("roRegex", "[^a-z0-9]", "")
+    return r.ReplaceAll(LCase(s), "")
+end function
+
+' 📘 buildDiscover(json): monta "Descobrir filmes" e "Descobrir séries" com pôster, nota, sinopse e onde assistir
+function buildDiscover(d as Dynamic) as Object
+    root = CreateObject("roSGNode", "ContentNode")
+    if type(d) <> "roAssociativeArray" then return root
+    for each pair in [["filmes", "Descobrir filmes"], ["series", "Descobrir séries"]]
+        list = d[pair[0]]
+        if type(list) = "roArray" and list.Count() > 0 then
+            sec = root.createChild("ContentNode")
+            sec.title = pair[1]
+            sec.addFields({ kind: "disc" })
+            for each r in list
+                n = sec.createChild("ContentNode")
+                n.title = r.name
+                n.HDPosterUrl = "https://image.tmdb.org/t/p/w342" + r.poster
+                n.FHDPosterUrl = n.HDPosterUrl
+                parts = []
+                if r.vote <> invalid and r.vote > 0 then parts.Push("Nota " + Str(r.vote).Trim())
+                if r.year <> invalid and r.year > 0 then parts.Push(r.year.ToStr())
+                meta = ""
+                for each p in parts
+                    if meta <> "" then meta = meta + " · "
+                    meta = meta + p
+                end for
+                n.description = meta
+                prov = ""
+                if type(r.prov) = "roArray" then
+                    for each p in r.prov
+                        if prov <> "" then prov = prov + ", "
+                        prov = prov + p
+                    end for
+                end if
+                url = ""
+                if r.url <> invalid then url = r.url
+                n.addFields({ kind: "disc", key: "tmdb:" + r.t + r.id.ToStr(), overview: r.overview, prov: prov, playurl: url, greedy: (r.greedy <> invalid) })
+            end for
+        end if
+    end for
+    return root
 end function

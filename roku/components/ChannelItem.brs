@@ -2,7 +2,9 @@ sub showContent()
     c = m.top.itemContent
     if c = invalid then return
     m.top.findNode("title").text = c.title
-    m.top.findNode("sub").text = c.description
+    sub1 = c.description
+    if c.nowText <> invalid and c.nowText <> "" then sub1 = c.nowText
+    m.top.findNode("sub").text = sub1
     logo = m.top.findNode("logo")
     bg = m.top.findNode("logoBg")
     ini = m.top.findNode("ini")

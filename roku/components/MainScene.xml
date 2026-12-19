@@ -22,7 +22,7 @@
         <MarkupGrid id="vodGrid" translation="[560,150]" itemComponentName="PosterItem" itemSize="[220,420]" itemSpacing="[30,30]"
             numColumns="5" numRows="2" drawFocusFeedback="false" vertFocusAnimationStyle="floatingFocus" visible="false" />
 
-        <Label id="hint" translation="[560,1010]" width="1280" text="OK abre  ·  seta esquerda volta ao menu  ·  botão * favorita  ·  Voltar sai"
+        <Label id="hint" translation="[560,1010]" width="1280" text="OK abre  ·  seta esquerda volta ao menu  ·  botão * favorita  ·  Buscar fica no fim do menu"
             color="0xF3C9CBAA" font="font:SmallestSystemFont" />
 
         <Group id="epsPanel" visible="false">
@@ -32,6 +32,17 @@
                 color="0xFFFFFFDD" focusedColor="0x9A121AFF" font="font:SmallSystemFont" focusedFont="font:SmallBoldSystemFont" />
         </Group>
 
+        <!-- 📘 painel de informações do Descobrir: pôster, nota, sinopse e onde assistir -->
+        <Group id="infoPanel" visible="false">
+            <Rectangle translation="[540,120]" width="1320" height="900" color="0x3D070BF5" />
+            <Poster id="infoPoster" translation="[580,160]" width="360" height="540" loadDisplayMode="scaleToFill" />
+            <Label id="infoTitle" translation="[980,160]" width="840" wrap="true" maxLines="2" color="0xFFFFFFFF" font="font:LargeBoldSystemFont" />
+            <Label id="infoMeta" translation="[980,290]" width="840" color="0xFFD166FF" font="font:SmallBoldSystemFont" />
+            <Label id="infoOverview" translation="[980,350]" width="840" height="380" wrap="true" maxLines="10" color="0xFFFFFFDD" font="font:SmallSystemFont" />
+            <Label id="infoProv" translation="[980,750]" width="840" wrap="true" maxLines="2" color="0xF3C9CBFF" font="font:SmallSystemFont" />
+            <Label id="infoHint" translation="[980,880]" width="840" color="0xFFFFFFFF" font="font:SmallBoldSystemFont" />
+        </Group>
+
         <Video id="video" width="1920" height="1080" visible="false" />
 
         <Group id="toast" visible="false">
@@ -39,5 +50,6 @@
             <Label id="toastText" translation="[480,960]" width="960" height="70" horizAlign="center" vertAlign="center" text="" color="0x7A0D12FF" font="font:SmallSystemFont" />
         </Group>
         <Timer id="toastTimer" duration="3" />
+        <Timer id="guideTimer" duration="60" repeat="true" />
     </children>
 </component>

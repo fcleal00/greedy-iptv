@@ -247,10 +247,58 @@ select.f{background:#1b1e23;border-color:transparent;border-radius:9px;padding:6
 .app.catalog.playing .pclose{display:inline-flex;position:fixed;top:14px;left:20px;width:auto;z-index:8;align-items:center;gap:8px;background:#ffffff14;border:1px solid #ffffff22;color:var(--ink);border-radius:999px;padding:8px 16px;font-weight:600}
 .app.catalog.playing .pclose:hover{background:#ffffff24}
 @media(max-width:640px){.app.catalog .tools,.app.catalog .gchips,.app.catalog .brl,.app.catalog .crumb{padding-left:14px;padding-right:14px}#list.grid{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:18px 10px;padding:8px 14px 30px}#list.grid.wide{grid-template-columns:1fr 1fr}.app.catalog .sels{width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.app.catalog .sel{flex:none}.app.catalog .gchips{flex-wrap:nowrap;overflow-x:auto}.app.catalog #list.grid,.app.catalog #list.eps{padding:8px 14px 30px}.app.catalog #list.eps{grid-template-columns:1fr}.app.catalog.playing main{padding:64px 0 0}.app.catalog.playing .now,.app.catalog.playing .epg{padding:14px}.app.catalog.playing .stage{border-radius:0}.pclose span{display:none}}
+/* ---------- tema "sala de TV" vermelho (18/12) ---------- */
+:root{--bg:#5a0a0f;--panel:#3d070b;--line:#ffffff1c;--ink:#ffffff;--mute:#f3c9cb;--chip:#ffffff14;--acc:#ffffff;--acc2:#ffd166}
+body{background:radial-gradient(1100px 620px at 12% -12%,#d0222b 0%,transparent 62%),radial-gradient(900px 700px at 100% 110%,#2a0306 0%,transparent 60%),linear-gradient(155deg,#9a121a 0%,#5a0a0f 55%,#3a0508 100%);background-attachment:fixed}
+header{background:transparent;border-bottom:0;padding:0 24px}
+.mark{background:#fff;color:#b3121b;border-radius:9px}.logo b{color:#ffd166}
+#clock{font:700 20px Archivo,Inter,system-ui,sans-serif;letter-spacing:.02em;margin-right:6px}
+.btn{background:#ffffff14;border-color:#ffffff26;color:#fff;border-radius:999px}.btn:hover{background:#ffffff24;border-color:#ffffff40}
+.btn.pri{background:#fff;border-color:#fff;color:#9a121a}
+.cats{border-bottom:0;padding:0 24px;gap:10px;align-items:center}
+.cat{border:2px solid transparent;border-radius:999px;padding:6px 20px;font:700 17px Archivo,Inter,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.03em;color:#ffffffcc}
+.cat:hover{color:#fff}.cat.on{color:#fff;border-color:#fff;background:#ffffff10!important}
+.cat small{color:#ffffffa0}
+#q{background:#00000033}.seg,.srcsw{background:#00000033}.seg button.on,.srcsw button.on{background:#ffffff26}
+.gchips button{border-color:#ffffff30;color:#ffffffd0}.gchips button.on{background:#fff;color:#9a121a;border-color:#fff}
+select.f,.app.catalog .sel{background:#00000033}
+.lhead{display:flex;align-items:baseline;justify-content:center;gap:10px;padding:14px 14px 4px;font:700 18px Archivo,Inter,system-ui,sans-serif}
+.lhead span{font:500 12px Inter,system-ui,sans-serif;color:var(--mute)}
+.app.catalog .lhead{display:none}
+@media(min-width:1001px){
+ .app:not(.catalog){grid-template-columns:440px minmax(0,1fr);gap:0 18px;padding:0 24px 20px}
+ .app:not(.catalog) header,.app:not(.catalog) .cats{margin:0 -24px}
+ .app:not(.catalog) aside{grid-column:1;grid-row:3;border:0;background:#00000038;border-radius:16px;overflow:hidden;box-shadow:inset 0 0 0 1px #ffffff14}
+ .app:not(.catalog) main{grid-column:2;grid-row:3;background:#00000038;border-radius:16px;box-shadow:inset 0 0 0 1px #ffffff14}
+ .app:not(.catalog) .stage{margin:14px 14px 0;width:auto;border-radius:12px;overflow:hidden}
+}
+.app:not(.catalog) #list .ch.live{grid-template-columns:76px minmax(0,1fr) 30px;margin:0;border-radius:0;padding:9px 14px;border-top:1px solid #ffffff10}
+.app:not(.catalog) #list .ch.live:nth-child(odd){background:#00000018}
+.app:not(.catalog) #list .ch.live:hover{background:#ffffff12}
+.app:not(.catalog) #list .ch.live.on{background:#ffffff24;box-shadow:inset 4px 0 #fff}
+.app:not(.catalog) .ch.live .lg{width:72px;height:42px;border-radius:7px;background:#0000004d;color:#fff;font-size:13px;box-shadow:inset 0 0 0 1px #ffffff1a}
+.app:not(.catalog) .ch.live .lg.img{background:#1d2a4a}
+.app:not(.catalog) .ch.live .lg img{padding:4px}
+.cn{font-style:normal;font-weight:700;color:#ffffffb0;margin-right:8px;font-size:14px}
+.ch .nm small{color:var(--mute)}.ch .nm small b{color:#ffd166}
+.tg{color:#ffd166;background:#00000030}
+.now{border-bottom:0;margin:0 14px;padding:14px 4px}
+.now h2{font-size:21px}.tag{background:#00000040;color:#fff}
+.url{color:#ffffff80}
+.epg{border-bottom:0;margin:0 14px 14px;background:#00000030;border-radius:12px}
+.epg .t{color:var(--mute)}.bar{background:#ffffff26}.bar i{background:#ffd166}
+.msg{background:#000;color:#ffffffc0}.tvlogo{display:block;margin:0 auto 14px;max-width:180px;max-height:90px}
+.fav.on{color:#ffd166}
+dialog,.tmd{background:#3d070b;border-color:#ffffff26}
+.tab.on{background:#fff;color:#9a121a}
+.app.catalog.playing main{background:#2a0306f5}
+#list.grid .ch.vod .ps{box-shadow:0 8px 24px #0008}
+.toast{background:#fff;color:#7a0d12}
+@media(max-width:640px){#clock{display:none}.logo{white-space:nowrap;font-size:19px}}
 /* ---------- modo TV (APK) ---------- */
 .tvmode body{font-size:16px}
 .tvmode :focus{outline:none}
-.tvmode .ch:focus,.tvmode button:focus,.tvmode a:focus,.tvmode select:focus,.tvmode input:focus{outline:3px solid var(--acc2);outline-offset:2px;border-radius:12px}
+.tvmode .ch:focus,.tvmode button:focus,.tvmode a:focus,.tvmode select:focus,.tvmode input:focus{outline:3px solid #ffd166;outline-offset:2px;border-radius:12px}
 .tvmode .cat:focus{outline:none;color:var(--ink);border-bottom-color:var(--acc2)}
 .tvmode #list.grid .ch.vod:focus{outline:none}
 .tvmode #list.grid .ch.vod:focus .ps{outline:3px solid var(--acc2);outline-offset:3px;transform:scale(1.06)}
@@ -266,7 +314,7 @@ select.f{background:#1b1e23;border-color:transparent;border-radius:9px;padding:6
 </head>
 <body>
 <div class="app">
- <header><span class="mark">G</span><div class="logo">Greedy <b>IPTV</b></div><span id="sync"></span><span class="sp"></span>
+ <header><span class="mark">G</span><div class="logo">Greedy <b>IPTV</b></div><span id="sync"></span><span class="sp"></span><span id="clock"></span>
   <button class="btn" id="bSync" title="Atualizar listas, links e grade">⟳ <span class="lbl">Atualizar</span></button>
   <button class="btn" id="bFull" title="Tela cheia (F)">⛶ <span class="lbl">Tela cheia</span></button>
   <button class="btn pri" id="bOpen">Listas</button></header>
@@ -293,6 +341,7 @@ select.f{background:#1b1e23;border-color:transparent;border-radius:9px;padding:6
   <div class="epg" id="epg"></div>
  </main>
  <aside>
+  <div class="lhead" id="lhead"><b>Lista de Canais</b><span id="lcount"></span></div>
   <div class="tools">
    <div class="srcsw" id="srcsw" hidden><button class="on" data-s="vod">Sob demanda</button><button data-s="live">Canais ao vivo</button><button data-s="disc" title="Descobrir com o TMDB">Descobrir</button></div>
    <label class="qwrap"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input class="f" id="q" type="search" placeholder="Buscar…" autocomplete="off"></label>
@@ -5644,6 +5693,13 @@ function discParams(list,t){
  const ids=discProv==='mine'?(tmdbCfg.mine||[]):discProv==='all'?[]:[discProv];if(ids.length)p.with_watch_providers=ids.join('|');
  return[`discover/${t}`,p]}
 const discKey=(list,query)=>query?'q:'+query:`${list}|${discProv}|${discMon}|${tmdbCfg.region}`;
+/* 📘 discover.json (gerado por tools/tv_extras.py): Descobrir sem chave, útil na TV onde digitar a chave é difícil */
+let discJSON;
+async function loadDiscJSON(){const b=feedBase(greedyEntry());try{discJSON=b?JSON.parse(await getText(b+'discover.json')):null}catch{discJSON=null}if(mode()==='disc')filter()}
+function openDiscInfo(r){$('#tmdBody').innerHTML=`<div class="tgrid">${r.poster?`<img class="tps" src="${TMDB_IMG}w342${esc(r.poster)}" alt="">`:'<span></span>'}<div><h3>${esc(r.name)}</h3><p class="gmeta">${r.vote?'★ '+r.vote.toFixed(1)+' · ':''}${r.year||''}</p><p>${esc(r.overview||'Sem sinopse.')}</p>
+  <div class="tprov"><h4>Onde assistir legalmente · ${esc(discJSON.region||'')}</h4>${r.prov&&r.prov.length?`<p>${r.prov.map(esc).join(' · ')}</p>`:'<p class="note">Sem informação de onde assistir nesta região.</p>'}<p class="note">Dados: TMDB e JustWatch.</p></div>
+  ${r.url?'<button class="btn pri" id="djPlay">▶ Assistir grátis no Greedy</button>':r.greedy?'<p class="lv">✓ Grátis no Greedy: procure na aba Séries.</p>':''}</div></div>`;
+ $('#tmd').showModal();$('#djPlay')?.addEventListener('click',()=>{$('#tmd').close();const it=freeInGreedy(r.name,r.year,'movie');it?openVOD(it,true):play({kind:'vod',name:r.name,url:r.url,cat:'filmes'})})}
 async function loadDisc(k,list,query){const t=k==='series'?'tv':'movie',key=discKey(list,query);
  try{const [path,p]=query?[`search/${t}`,{query,include_adult:'false'}]:discParams(list,t);const j=await tmdb(path,{...p,page:1}),j2=query?{results:[]}:await tmdb(path,{...p,page:2});
   const badge=!query&&discProv!=='all'&&discProv!=='mine'?provName(discProv):null;
@@ -5699,7 +5755,7 @@ function syncControls(){
  /* 📘 ao vivo: país vira um seletor segmentado e o gênero vira chips; o "Ordenar" vai para a mesma linha */
  /* 📘 modo catálogo: em Filmes, Séries, Desenhos e Clipes (sob demanda e Descobrir) a lista ocupa a tela toda
     e o player abre por cima, com "Voltar ao catálogo" */
- const app=document.querySelector('.app'),catalog=cat!=='guia'&&(IS_TV||cat!=='tv'&&m!=='live');app.classList.toggle('catalog',catalog);if(!catalog)app.classList.remove('playing');
+ const app=document.querySelector('.app'),catalog=cat!=='guia'&&cat!=='tv'&&m!=='live';app.classList.toggle('catalog',catalog);if(!catalog)app.classList.remove('playing');
  const live=m==='live';$('#lbar').hidden=!live;$('#wCountry').hidden=true;$('#wGenre').hidden=true;
  document.querySelectorAll('#segC button').forEach(b=>b.classList.toggle('on',b.dataset.v===country));
  const ss=$('#sSort');if(live&&ss.parentElement.id!=='lsort')$('#lsort').append(ss);else if(!live&&ss.parentElement.id==='lsort')$('#wSort').append(ss);
@@ -5726,15 +5782,21 @@ function filter(){
  syncControls();const q=query.toLowerCase();const g=greedyEntry();let base;
  if(openSeries)base=openSeries.eps;
  else if(mode()==='disc'){const lst=sort[sortKey()]||'trending',key=discKey(lst,discQ),d=disc[cat][key];
-  if(!tmdbCfg.key){view=[];shown=0;$('#list').innerHTML='<div class="empty">Para descobrir filmes e séries, adicione sua chave gratuita do TMDB em <b>Listas → TMDB</b>.</div>';return}
+  /* 📘 sem chave do TMDB: usa o discover.json que a rotina do GitHub gera todo dia (em alta + onde assistir) */
+  if(!tmdbCfg.key){if(discJSON===undefined){view=[];$('#list').innerHTML='<div class="empty">Carregando…</div>';loadDiscJSON();return}
+   const arr=(discJSON&&discJSON[cat==='series'?'series':'filmes'])||[];
+   if(!arr.length){view=[];shown=0;$('#list').innerHTML='<div class="empty">Para descobrir filmes e séries, adicione sua chave gratuita do TMDB em <b>Listas → TMDB</b>.</div>';return}
+   base=arr.map(r=>({kind:'tm',t:r.t,id:r.id,key:`tm:${r.t}${r.id}`,name:r.name,orig:'',year:r.year,poster:r.poster,vote:r.vote,badge:r.prov&&r.prov.length?{n:r.prov[0],l:''}:null,mon:'',n:0,dj:r}));
+   if(q)base=base.filter(x=>x.name.toLowerCase().includes(q))}
+  else{
   if(!d){view=[];$('#list').innerHTML='<div class="empty">Carregando do TMDB…</div>';loadDisc(cat,lst,discQ);return}
   if(d.err){view=[];$('#list').innerHTML=`<div class="empty">Erro do TMDB: ${esc(d.err)}</div>`;return}
-  base=d}
+  base=d}}
  else if(mode()==='vod'){const gx=(GENRE_CHIPS.find(g=>g[0]===vgenre[cat])||[])[1];
   base=vod[cat].filter(x=>(decade==='all'||(x.year&&Math.floor(x.year/10)*10==decade))&&(!['filmes','desenhos'].includes(cat)||vsrc==='all'||(x.src||'ia')===vsrc)&&(!gx||gx.test(x.genre||'')))}
  else base=all.filter(c=>catOf(c)===cat&&(country==='all'||(country==='INT'?!['BR','US'].includes(c.country):c.country===country))&&(cat!=='tv'||genre==='all'||c.group===genre||c.types.includes(genre))&&!(g.hideOff&&status.get(c.url)==='off')&&(!onlyFav||favs.has(c.url)));
  if(q)base=base.filter(c=>c.name.toLowerCase().includes(q)||(c.artist||'').toLowerCase().includes(q)||(c.kind==='live'&&(nowNext(c)[0]?.t||'').toLowerCase().includes(q)));
- view=openSeries||mode()==='disc'?base:sorted(base,sort[sortKey()]);shown=0;$('#q').dataset.n=view.length;$('#list').innerHTML='';renderChips();renderMore();
+ view=openSeries||mode()==='disc'?base:sorted(base,sort[sortKey()]);shown=0;$('#q').dataset.n=view.length;$('#lcount').textContent=view.length.toLocaleString('pt-BR');$('#list').innerHTML='';renderChips();renderMore();
 }
 /* barra de categorias: só aparece no sob demanda de Filmes, Séries e Desenhos; mostra só gêneros que existem na aba */
 function renderChips(){const box=$('#gchips'),on=mode()==='vod'&&!openSeries&&['filmes','series','desenhos'].includes(cat);
@@ -5768,7 +5830,7 @@ function rowHTML(c){
  const n=nowNext(c)[0],st=status.get(c.url);
  /* 📘 tira marcas como [Geo-blocked] do nome e mostra como etiqueta discreta na segunda linha */
  const tags=[];const nm=c.name.replace(/\s*[\[(]([^\])]+)[\])]\s*$/g,(x,tg)=>{tags.push(/geo/i.test(tg)?'só no país de origem':/24\/7/i.test(tg)?'não é 24 h':tg);return''})||c.name;
- return `<div tabindex="0" class="ch live${cur&&cur.url===c.url?' on':''}" data-k="${esc(c.url)}" title="${c.n} · ${esc(c.name)}"><span class="lg${c.logo?' img':''}" style="--h:${hue(c.name)}">${logo}${st&&st!=='ok'?`<i class="dot ${st}" title="${stLabel[st]}"></i>`:''}</span><span class="nm">${esc(nm)}<small>${n?`<b>● Agora</b> ${esc(n.t)}`:flag(c.country)+esc(c.group)}${tags.map(x=>` <i class="tg">${esc(x)}</i>`).join('')}</small></span>${fav}</div>`;
+ return `<div tabindex="0" class="ch live${cur&&cur.url===c.url?' on':''}" data-k="${esc(c.url)}" title="${c.n} · ${esc(c.name)}"><span class="lg${c.logo?' img':''}" style="--h:${hue(c.name)}">${logo}${st&&st!=='ok'?`<i class="dot ${st}" title="${stLabel[st]}"></i>`:''}</span><span class="nm"><i class="cn">${c.n}</i>${esc(nm)}<small>${n?`<b>● Agora</b> ${esc(n.t)}`:flag(c.country)+esc(c.group)}${tags.map(x=>` <i class="tg">${esc(x)}</i>`).join('')}</small></span>${fav}</div>`;
 }
 function renderMore(){
  const L=$('#list');L.querySelector('.more')?.remove();
@@ -5818,7 +5880,7 @@ function setVlc(c){const a=$('#bVlc'),u=c.url;if(vlcBlob){URL.revokeObjectURL(vl
   a.download=name.replace(/[^\p{L}\p{N} _.-]/gu,'').trim().slice(0,60)+'.m3u';a.textContent='Abrir no VLC (.m3u)';
   a.title='Baixa um arquivo .m3u: clique nele e ele abre no VLC (se o VLC for o app padrão para .m3u)'}}
 function vlcHint(){return IS_IOS||IS_ANDROID?'Toque em <b>Abrir no VLC</b> para assistir pelo app VLC.':'Clique em <b>Abrir no VLC (.m3u)</b>: baixa um arquivo pequeno; abra-o e ele toca no VLC. Se abrir em outro programa, clique com o botão direito → Abrir com → VLC (e marque "sempre").'}
-function setCur(c){cur=c;$('#title').textContent=c.kind==='ep'?`${c.series} · ${c.name}`:c.name;$('#url').textContent=c.url;setVlc(c);const t=$('#ctag');t.hidden=false;
+function setCur(c){cur=c;if(IS_TV){$('#msg').hidden=false;$('#msg').firstElementChild.innerHTML=`${c.logo?`<img class="tvlogo" src="${esc(c.logo)}" alt="">`:''}<b>${esc(c.name)}</b><br><small>Aperte OK para assistir em tela cheia</small>`}$('#title').textContent=c.kind==='ep'?`${c.series} · ${c.name}`:c.name;$('#url').textContent=c.url;setVlc(c);const t=$('#ctag');t.hidden=false;
  t.textContent=c.kind==='live'?flag(c.country)+c.group:c.kind==='ep'?'Série sob demanda':(c.year?c.year+' · ':'')+(c.cat==='clipes'?'Clipe · '+(c.lic||'licença livre')+(c.artist?' · '+c.artist:''):(c.cat==='desenhos'?'Desenho · ':'Filme · ')+srcLabel(c));syncFav();showEPG()}
 function play(c){
  if(!c)return;
@@ -5872,7 +5934,7 @@ $('#bBack').onclick=()=>{openSeries=null;filter()};
 $('#list').addEventListener('click',e=>{if(e.target.closest('.more'))return renderMore();const r=e.target.closest('.ch');if(!r)return;const k=r.dataset.k;
  const item=view.find(x=>(x.kind==='vod'||x.kind==='tm'?keyOf(x):x.url)===k);if(!item)return;
  if(e.target.closest('.fav'))return toggleFav(k);
- if(item.kind==='tm')return openTMDB({t:item.t,id:item.id});
+ if(item.kind==='tm')return !tmdbCfg.key&&item.dj?openDiscInfo(item.dj):openTMDB({t:item.t,id:item.id});
  if(item.kind==='vod')return tmdbCfg.key&&item.cat!=='clipes'?tmdbVOD(item):openVOD(item);play(item)});
 $('#q').addEventListener('input',e=>{query=e.target.value;filter()});
 $('#q').addEventListener('keydown',e=>{if(e.key!=='Enter')return;if(mode()==='disc'){discQ=query.trim();if(discQ){query='';$('#q').value=''}filter();return}if(mode()==='vod'&&!openSeries&&query.trim().length>1)searchIA(query.trim())});
@@ -5946,6 +6008,9 @@ document.addEventListener('keydown',e=>{
  else if(/^\d$/.test(k)){numBuf+=k;toast('Canal '+numBuf);clearTimeout(numT);numT=setTimeout(()=>{const c=all.find(x=>x.n===+numBuf);numBuf='';c?play(c):toast('Canal não existe')},1200)}
 });
 
+/* relógio do topo */
+function tick(){$('#clock').textContent=new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}tick();setInterval(tick,15e3);
+if(IS_TV)$('#msg').firstElementChild.innerHTML='Escolha um canal na lista e aperte <b>OK</b> para assistir em tela cheia.';
 /* ---------- rotina diária (com a página aberta) ---------- */
 setInterval(checkReminders,3e4);
 setInterval(()=>{if(cat==='guia'&&!$('#gDet').contains(document.activeElement))renderGuide();},3e5);
