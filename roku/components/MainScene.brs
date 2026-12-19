@@ -8,7 +8,12 @@ sub init()
     m.chGrid = m.top.findNode("chGrid")
     m.vodGrid = m.top.findNode("vodGrid")
     m.chips = m.top.findNode("chips")
-    m.chips.observeField("itemSelected", "onChip")
+    m.chips.observeField("rowItemSelected", "onChip")
+    m.chips.observeField("rowItemFocused", "onChipFocus")
+    m.chipTimer = CreateObject("roSGNode", "Timer")
+    m.chipTimer.duration = 0.3
+    m.chipTimer.observeField("fire", "onChipTimer")
+    m.top.appendChild(m.chipTimer)
     m.epsPanel = m.top.findNode("epsPanel")
     m.eps = m.top.findNode("eps")
     m.epsTitle = m.top.findNode("epsTitle")
@@ -49,6 +54,16 @@ sub init()
     m.task.observeField("content", "onLoaded")
     m.task.control = "RUN"
     m.menu.setFocus(true)
+    m.top.observeField("focusedChild", "onFocusChange")
+    tickClock()
+end sub
+
+sub onFocusChange()
+    setHint()
+end sub
+
+sub tickClock()
+    m.top.findNode("clock").text = hhmm(nowSecs())
 end sub
 
 sub onLoaded()
@@ -58,6 +73,9 @@ sub onLoaded()
     m.disc = m.task.discover
     m.status.text = m.task.stamp
     buildMenu()
+    for each k in m.favs
+        markFav(k, true)
+    end for
     if m.root.getChildCount() = 0 then
         m.secTitle.text = "Não consegui baixar as listas. Confira a internet e abra de novo."
         return
@@ -142,6 +160,18 @@ sub showEntry(i as Integer)
     else
         m.vodGrid.content = sec
     end if
+    ' 📘 seção vazia: explica o que fazer em vez de mostrar um espaço em branco
+    em = m.top.findNode("empty")
+    em.text = ""
+    if sec.getChildCount() = 0 then
+        if sec.kind = "favs" then
+            em.text = "Nenhum favorito ainda. Aperte * em qualquer canal, filme ou série para guardar aqui."
+        else if sec.kind = "search" then
+            em.text = "Aperte OK em Buscar para digitar o nome de um canal, filme ou série."
+        else
+            em.text = "Nada aqui por enquanto."
+        end if
+    end if
 end sub
 
 ' ---------- Gêneros (Filmes, Séries, Desenhos) ----------
@@ -151,51 +181,73 @@ sub showChips(sec as Object)
     data = sec.chips
     if type(data) <> "roArray" or data.Count() < 2 then
         m.chips.visible = false
-        m.vodGrid.translation = [560, 150]
-        m.chGrid.translation = [560, 150]
-        m.chGrid.numRows = 5
         return
     end if
     m.chipData = data
+    ' RowList: raiz → uma linha → um item por categoria
     cc = CreateObject("roSGNode", "ContentNode")
+    row = cc.createChild("ContentNode")
     for each d in data
-        n = cc.createChild("ContentNode")
+        n = row.createChild("ContentNode")
         n.title = d[0] + "  " + d[1].ToStr()
         n.addFields({ on: (d[0] = m.genre) })
     end for
     m.chips.content = cc
     m.chips.visible = true
-    m.vodGrid.translation = [560, 272]
-    m.chGrid.translation = [560, 272]
-    m.chGrid.numRows = 4
 end sub
 
 ' 📘 onChip(): filtra a seção pelo gênero escolhido (ou volta a mostrar todos) e leva o foco aos pôsteres
+' 📘 ao passar pelas categorias (◀ ▶) a lista já muda; OK leva o foco para a lista.
+'    Um temporizador curto (0,3 s) evita refazer a lista a cada passo quando você passa rápido.
+sub onChipFocus()
+    f = m.chips.rowItemFocused
+    if type(f) <> "roArray" or f.Count() < 2 or not m.chips.hasFocus() then return
+    m.pendingChip = f[1]
+    m.chipTimer.control = "stop"
+    m.chipTimer.control = "start"
+end sub
+
+sub onChipTimer()
+    if m.pendingChip <> invalid then applyChip(m.pendingChip, false)
+end sub
+
 sub onChip()
-    d = m.chipData[m.chips.itemSelected]
+    sel = m.chips.rowItemSelected
+    if type(sel) <> "roArray" or sel.Count() < 2 then return
+    m.chipTimer.control = "stop"
+    applyChip(sel[1], true)
+end sub
+
+sub applyChip(idx as Integer, moveFocus as Boolean)
+    d = m.chipData[idx]
     if d = invalid then return
-    m.genre = d[0]
-    if m.genre = "Todos" then
-        list = m.baseSec
-    else
-        list = CreateObject("roSGNode", "ContentNode")
-        list.title = m.baseSec.title
-        list.addFields({ kind: m.baseSec.kind })
-        tag = "|" + m.genre + "|"
-        for i = 0 to m.baseSec.getChildCount() - 1
-            it = m.baseSec.getChild(i)
-            if it.gtags <> invalid and it.gtags.Instr(tag) >= 0 then list.appendChild(it.clone(true))
-        end for
-    end if
-    m.secTitle.text = m.baseSec.title + "  ·  " + m.genre
-    keep = m.chips.itemFocused
-    showChips(m.baseSec)
-    m.chips.jumpToItem = keep
-    m.current = list
     g = activeGrid()
-    if g.isSameNode(m.chGrid) then updateNow(list)
-    g.content = list
-    if list.getChildCount() > 0 then g.setFocus(true)
+    if d[0] = m.genre and not moveFocus then return
+    if d[0] <> m.genre then
+        m.genre = d[0]
+        if m.genre = "Todos" then
+            list = m.baseSec
+        else
+            list = CreateObject("roSGNode", "ContentNode")
+            list.title = m.baseSec.title
+            list.addFields({ kind: m.baseSec.kind })
+            tag = "|" + m.genre + "|"
+            for i = 0 to m.baseSec.getChildCount() - 1
+                it = m.baseSec.getChild(i)
+                if it.gtags <> invalid and it.gtags.Instr(tag) >= 0 then list.appendChild(it.clone(true))
+            end for
+        end if
+        m.secTitle.text = m.baseSec.title + "  ·  " + m.genre
+        ' marca a categoria escolhida sem recriar a linha (o foco continua onde está)
+        row = m.chips.content.getChild(0)
+        for i = 0 to row.getChildCount() - 1
+            row.getChild(i).on = (m.chipData[i][0] = m.genre)
+        end for
+        m.current = list
+        if g.isSameNode(m.chGrid) then updateNow(list)
+        g.content = list
+    end if
+    if moveFocus and g.content <> invalid and g.content.getChildCount() > 0 then g.setFocus(true)
 end sub
 
 function activeGrid() as Object
@@ -251,6 +303,7 @@ sub updateNow(sec as Object)
 end sub
 
 sub onGuideTick()
+    tickClock()
     if m.current <> invalid and m.chGrid.visible and not m.video.visible then
         updateNow(m.current)
         keep = m.chGrid.itemFocused
@@ -290,7 +343,9 @@ sub openSchedule(c as Object)
     end for
     m.schedChannel = c
     m.panelMode = "sched"
-    m.epsTitle.text = c.title + "  ·  programação (OK assiste o canal)"
+    m.epsTitle.text = c.title
+    m.top.findNode("epsMeta").text = "Programação das próximas horas   ·   OK assiste o canal"
+    m.top.findNode("epsPoster").uri = ""
     m.eps.content = list
     m.epsPanel.visible = true
     m.eps.setFocus(true)
@@ -302,6 +357,13 @@ sub openKeyboard()
     kb = CreateObject("roSGNode", "StandardKeyboardDialog")
     kb.title = "Buscar canal, filme ou série"
     kb.buttons = ["Buscar", "Cancelar"]
+    ' 📘 cores do teclado no tema do Greedy (fundo escuro, foco vermelho)
+    pal = CreateObject("roSGNode", "RSGPalette")
+    pal.colors = { DialogBackgroundColor: "0x1A0A0EFF", DialogItemColor: "0xFFFFFFCC", DialogTextColor: "0xFFFFFFFF",
+        DialogFocusColor: "0xE50914FF", DialogFocusItemColor: "0xFFFFFFFF", DialogSecondaryTextColor: "0xFFFFFF99",
+        DialogSecondaryItemColor: "0xFFFFFF66", DialogInputFieldColor: "0x2A1216FF", DialogKeyboardColor: "0x2A1216FF",
+        DialogFootprintColor: "0x3A1A1EFF" }
+    kb.palette = pal
     kb.text = m.lastQuery
     kb.observeField("buttonSelected", "onKeyboardButton")
     kb.observeField("wasClosed", "onKeyboardClosed")
@@ -357,13 +419,8 @@ sub onGridSelect()
     g = activeGrid()
     item = g.content.getChild(g.itemSelected)
     if item = invalid then return
-    if item.kind = "series" then
-        m.panelMode = "eps"
-        m.epsTitle.text = item.title + "  ·  " + item.getChildCount().ToStr() + " episódios"
-        m.eps.content = item
-        m.epsPanel.visible = true
-        m.eps.setFocus(true)
-    else if item.kind = "disc" then
+    isClip = (m.baseSec <> invalid and m.baseSec.title = "Clipes")
+    if item.kind = "series" or item.kind = "disc" or (item.kind = "vod" and not isClip) then
         openInfo(item)
     else if g.content.kind = "guide" then
         openGuideGrid()
@@ -381,37 +438,140 @@ sub onEpSelect()
     if item <> invalid then play(item, m.eps.content, m.eps.itemSelected)
 end sub
 
-' 📘 openInfo(item do Descobrir): pôster, nota, sinopse e onde assistir. Se já existe grátis no Greedy, OK assiste.
+' 📘 openInfo(item): página de detalhes em tela cheia para Descobrir, filmes, desenhos e séries.
+'    Botões (nativos, ◀ ▶ e OK): ▶ Assistir / Episódios · Trailer (QR, só no Descobrir) · Favoritar
 sub openInfo(item as Object)
     m.infoItem = item
     m.top.findNode("infoPoster").uri = item.HDPosterUrl
+    k = item.key
+    if k = invalid then k = ""
+    if item.kind = "disc" then
+        kind = "FILME"
+        if k.Instr("tmdb:tv") = 0 then kind = "SÉRIE"
+        kind = kind + "  ·  EM ALTA NA SEMANA"
+    else if item.kind = "series" then
+        kind = "SÉRIE  ·  " + item.getChildCount().ToStr() + " EPISÓDIOS  ·  GRÁTIS NO GREEDY"
+    else
+        kind = "FILME  ·  GRÁTIS NO GREEDY"
+        if m.baseSec <> invalid and m.baseSec.title = "Desenhos" then kind = "DESENHO  ·  GRÁTIS NO GREEDY"
+    end if
+    m.top.findNode("infoKind").text = kind
     m.top.findNode("infoTitle").text = item.title
-    m.top.findNode("infoMeta").text = item.description
-    m.top.findNode("infoOverview").text = item.overview
-    if item.prov <> invalid and item.prov <> "" then
-        m.top.findNode("infoProv").text = "Onde assistir: " + item.prov
-    else
-        m.top.findNode("infoProv").text = "Sem informação de onde assistir nesta região."
+    meta = item.description
+    if meta = invalid then meta = ""
+    m.top.findNode("infoMeta").text = meta
+    ov = item.overview
+    if ov = invalid or ov = "" then
+        if item.kind = "disc" then ov = "Sem sinopse em português." else ov = "Domínio público ou distribuição gratuita autorizada. Dados de título, ano, gênero e pôster: TMDB."
     end if
-    if item.playurl <> invalid and item.playurl <> "" then
-        m.top.findNode("infoHint").text = "OK assiste grátis no Greedy  ·  Voltar fecha"
-    else if item.greedy = true then
-        m.top.findNode("infoHint").text = "Grátis no Greedy: procure na seção Séries  ·  Voltar fecha"
-    else
-        m.top.findNode("infoHint").text = "Voltar fecha"
+    m.top.findNode("infoOverview").text = ov
+    prov = ""
+    if item.kind = "disc" then
+        if item.prov <> invalid and item.prov <> "" then prov = "Onde assistir: " + item.prov else prov = "Sem informação de onde assistir nesta região."
+        if item.playurl <> invalid and item.playurl <> "" then prov = prov + "   ·   Grátis no Greedy"
     end if
-    ' 📘 trailer: o Roku não abre YouTube dentro de outro canal; mostra um QR code para ver no celular
-    tr = m.top.findNode("infoTrailer")
-    if item.yt <> invalid and item.yt <> "" then
-        esc = CreateObject("roUrlTransfer")
-        link = "https://www.youtube.com/watch?v=" + item.yt
-        m.top.findNode("infoQR").uri = "https://api.qrserver.com/v1/create-qr-code/?size=280x280&margin=8&data=" + esc.Escape(link)
-        tr.visible = true
-    else
-        tr.visible = false
+    m.top.findNode("infoProv").text = prov
+    m.acts = []
+    labels = []
+    if item.kind = "series" then
+        m.acts.Push("eps")
+        labels.Push("Episódios")
+    else if item.kind <> "disc" or (item.playurl <> invalid and item.playurl <> "") then
+        m.acts.Push("play")
+        labels.Push("Assistir")
     end if
+    if item.qr <> invalid and item.qr <> "" then
+        m.acts.Push("trailer")
+        labels.Push("Trailer")
+    end if
+    m.acts.Push("fav")
+    labels.Push(favLabel(item))
+    bg = m.top.findNode("btnGroup")
+    bg.buttons = labels
+    bg.unobserveField("buttonSelected")
+    bg.buttonSelected = -1
+    bg.observeField("buttonSelected", "onInfoButton")
+    m.top.findNode("qrBox").visible = false
+    paintFavBadge()
     m.infoPanel.visible = true
-    m.top.setFocus(true)
+    bg.setFocus(true)
+    bg.focusButton = 0
+    setHint()
+end sub
+
+function favLabel(item as Object) as String
+    if item.key <> invalid and m.favs.DoesExist(item.key) then return "Remover favorito"
+    return "Favoritar"
+end function
+
+sub paintFavBadge()
+    on = (m.infoItem <> invalid and m.infoItem.key <> invalid and m.favs.DoesExist(m.infoItem.key))
+    m.top.findNode("infoFav").visible = on
+    m.top.findNode("infoFavL").visible = on
+end sub
+
+sub onInfoButton()
+    bg = m.top.findNode("btnGroup")
+    i = bg.buttonSelected
+    if i = invalid or i < 0 or i >= m.acts.Count() then return
+    qr = m.top.findNode("qrBox")
+    if qr.visible then
+        qr.visible = false
+        return
+    end if
+    act = m.acts[i]
+    it = m.infoItem
+    if act = "play" then
+        if it.kind = "disc" then
+            v = CreateObject("roSGNode", "ContentNode")
+            v.title = it.title
+            v.url = it.playurl
+            if LCase(v.url).Instr("m3u8") >= 0 then v.streamFormat = "hls" else v.streamFormat = "mp4"
+            v.addFields({ kind: "vod", key: it.key })
+            play(v, invalid, 0)
+        else
+            play(it, invalid, 0)
+        end if
+    else if act = "eps" then
+        openEpisodes(it)
+    else if act = "trailer" then
+        m.top.findNode("infoQR").uri = it.qr
+        qr.visible = true
+    else if act = "fav" then
+        toggleFav(it)
+        labels = bg.buttons
+        labels[i] = favLabel(it)
+        bg.buttons = labels
+        bg.setFocus(true)
+        bg.focusButton = i
+        paintFavBadge()
+    end if
+end sub
+
+sub openEpisodes(item as Object)
+    m.panelMode = "eps"
+    m.epsTitle.text = item.title
+    m.top.findNode("epsMeta").text = item.getChildCount().ToStr() + " episódios   ·   " + item.description
+    m.top.findNode("epsPoster").uri = item.HDPosterUrl
+    m.eps.content = item
+    m.epsPanel.visible = true
+    m.eps.setFocus(true)
+end sub
+
+' 📘 setHint(): o rodapé diz o que as teclas fazem na tela atual
+sub setHint()
+    h = m.top.findNode("hint")
+    if m.menu.hasFocus() then
+        h.text = "▲ ▼ escolhe a seção   ·   ▶ entra   ·   Voltar sai"
+    else if m.chips.hasFocus() then
+        h.text = "◀ ▶ troca a categoria   ·   ▼ lista   ·   OK confirma"
+    else
+        if m.chips.visible then
+            h.text = "OK abre   ·   ◀ menu   ·   ▲ categorias   ·   ⏯ ou * favorita"
+        else
+            h.text = "OK abre   ·   ◀ menu   ·   ⏯ ou * favorita"
+        end if
+    end if
 end sub
 
 sub play(item as Object, list as Dynamic, idx as Integer)
@@ -422,7 +582,7 @@ sub play(item as Object, list as Dynamic, idx as Integer)
     m.video.visible = true
     m.video.control = "play"
     m.video.setFocus(true)
-    showToast(item.title)
+    m.toast.visible = false
 end sub
 
 sub closeVideo()
@@ -430,8 +590,8 @@ sub closeVideo()
     m.video.visible = false
     if m.guideView.visible then
         m.tg.setFocus(true)
-    else if m.infoPanel.visible then
-        m.top.setFocus(true)
+    else if m.infoPanel.visible and not m.epsPanel.visible then
+        m.top.findNode("btnGroup").setFocus(true)
     else if m.epsPanel.visible then
         m.eps.setFocus(true)
     else
@@ -498,31 +658,33 @@ function onKeyEvent(key as String, press as Boolean) as Boolean
         return false
     end if
     if m.infoPanel.visible then
-        if key = "back" or key = "left" then
-            m.infoPanel.visible = false
-            activeGrid().setFocus(true)
+        qr = m.top.findNode("qrBox")
+        if key = "back" then
+            if qr.visible then
+                qr.visible = false
+            else
+                m.infoPanel.visible = false
+                activeGrid().setFocus(true)
+                setHint()
+            end if
             return true
         end if
-        if key = "OK" and m.infoItem.playurl <> invalid and m.infoItem.playurl <> "" then
-            v = CreateObject("roSGNode", "ContentNode")
-            v.title = m.infoItem.title
-            v.url = m.infoItem.playurl
-            u = LCase(v.url)
-            if u.Instr("m3u8") >= 0 then v.streamFormat = "hls" else v.streamFormat = "mp4"
-            v.addFields({ kind: "vod", key: m.infoItem.key })
-            play(v, invalid, 0)
-            return true
-        end if
-        if key = "options" then
+        if key = "options" or key = "play" then
             toggleFav(m.infoItem)
+            openInfo(m.infoItem)
             return true
         end if
-        return true
+        return false
     end if
     if m.epsPanel.visible then
         if key = "back" or key = "left" then
             m.epsPanel.visible = false
-            activeGrid().setFocus(true)
+            if m.infoPanel.visible then
+                m.top.findNode("btnGroup").setFocus(true)
+            else
+                activeGrid().setFocus(true)
+            end if
+            setHint()
             return true
         end if
         if key = "options" then
@@ -552,8 +714,8 @@ function onKeyEvent(key as String, press as Boolean) as Boolean
         m.menu.setFocus(true)
         return true
     end if
-    if key = "options" and m.chips.hasFocus() then return true
-    if key = "options" then
+    if (key = "options" or key = "play") and m.chips.hasFocus() then return true
+    if key = "options" or key = "play" then
         g = activeGrid()
         it = g.content.getChild(g.itemFocused)
         if it <> invalid then toggleFav(it)
@@ -588,9 +750,30 @@ sub toggleFav(item as Object)
     reg = CreateObject("roRegistrySection", "greedy")
     reg.Write("favs", FormatJson(m.favs))
     reg.Flush()
-    keep = m.menu.itemFocused
-    buildMenu()
-    m.menu.jumpToItem = keep
+    ' 📘 marca a estrela em todos os cartões com a mesma chave e só renomeia "Favoritos N" no menu
+    '    (sem recriar o menu, para o foco e a lista não pularem)
+    on = m.favs.DoesExist(k)
+    item.isFav = on
+    markFav(k, on)
+    for i = 0 to m.entries.Count() - 1
+        if m.entries[i].type = "favs" then m.menu.content.getChild(i).title = "Favoritos   " + m.favs.Count().ToStr()
+    end for
+end sub
+
+sub markFav(k as String, on as Boolean)
+    groups = [m.root]
+    if m.disc <> invalid then groups.Push(m.disc)
+    if m.current <> invalid then groups.Push(m.current)
+    for each grp in groups
+        for i = 0 to grp.getChildCount() - 1
+            s = grp.getChild(i)
+            if s.key <> invalid and s.key = k then s.isFav = on
+            for j = 0 to s.getChildCount() - 1
+                it = s.getChild(j)
+                if it.key <> invalid and it.key = k then it.isFav = on
+            end for
+        end for
+    end for
 end sub
 
 function buildFavs() as Object

@@ -99,7 +99,7 @@ sub load()
                         sh.HDPosterUrl = it.logo
                         sh.FHDPosterUrl = it.logo
                         sh.description = vodLine(it, true)
-                        sh.addFields({ kind: "series", key: "serie:" + it.show, gtags: genreTags(it.genre) })
+                        sh.addFields({ kind: "series", key: "serie:" + it.show, gtags: genreTags(it.genre), isFav: false })
                         shows[it.show] = sh
                     end if
                     ep = shows[it.show].createChild("ContentNode")
@@ -218,7 +218,7 @@ sub fill(node as Object, it as Object, fmt as String, kind as String)
     node.streamFormat = fmt
     node.HDPosterUrl = it.logo
     node.FHDPosterUrl = it.logo
-    node.addFields({ kind: kind, key: it.url })
+    node.addFields({ kind: kind, key: it.url, isFav: false })
     headers = []
     for each o in it.opts
         lo = LCase(o)
@@ -308,6 +308,7 @@ end function
 ' 📘 buildDiscover(json): monta "Descobrir filmes" e "Descobrir séries" com pôster, nota, sinopse e onde assistir
 function buildDiscover(d as Dynamic) as Object
     root = CreateObject("roSGNode", "ContentNode")
+    m.esc = CreateObject("roUrlTransfer")
     if type(d) <> "roAssociativeArray" then return root
     for each pair in [["filmes", "Descobrir filmes"], ["series", "Descobrir séries"]]
         list = d[pair[0]]
@@ -340,7 +341,12 @@ function buildDiscover(d as Dynamic) as Object
                 if r.url <> invalid then url = r.url
                 yt = ""
                 if r.yt <> invalid then yt = r.yt
-                n.addFields({ kind: "disc", key: "tmdb:" + r.t + r.id.ToStr(), overview: r.overview, prov: prov, playurl: url, greedy: (r.greedy <> invalid), yt: yt })
+                ' 📘 QR code do trailer montado aqui (na tarefa): roUrlTransfer não pode ser usado na tela principal
+                qr = ""
+                if yt <> "" then qr = "https://api.qrserver.com/v1/create-qr-code/?size=280x280&margin=8&data=" + m.esc.Escape("https://www.youtube.com/watch?v=" + yt)
+                ov = ""
+                if type(r.overview) = "roString" or type(r.overview) = "String" then ov = r.overview
+                n.addFields({ kind: "disc", key: "tmdb:" + r.t + r.id.ToStr(), overview: ov, prov: prov, playurl: url, greedy: (r.greedy <> invalid), yt: yt, qr: qr, isFav: false })
             end for
         end if
     end for

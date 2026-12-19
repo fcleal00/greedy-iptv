@@ -1,76 +1,98 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 📘 MainScene: a tela do canal (1920×1080).
-     Esquerda: menu de seções. Direita: grade de canais (logos) ou de filmes (pôsteres).
-     Por cima: painel de episódios, o player em tela cheia e avisos curtos. -->
+<!-- 📘 MainScene: a tela do canal Roku (1920×1080), no estilo de player comercial.
+     Base: menu à esquerda + área de conteúdo recortada (categorias numa linha + grade).
+     Páginas por cima (sempre em tela cheia e opacas, nunca uma janela solta sobre a outra):
+       detalhes (Descobrir), episódios, guia em grade, player. -->
 <component name="MainScene" extends="Scene">
     <script type="text/brightscript" uri="pkg:/components/MainScene.brs" />
     <children>
         <Poster width="1920" height="1080" uri="pkg:/images/bg_fhd.jpg" />
 
-        <Rectangle translation="[80,44]" width="56" height="56" color="0xFFFFFFFF" />
-        <Label translation="[80,44]" width="56" height="56" horizAlign="center" vertAlign="center" text="G" color="0xB3121BFF" font="font:MediumBoldSystemFont" />
-        <Label translation="[152,50]" text="Greedy" color="0xFFFFFFFF" font="font:MediumBoldSystemFont" />
-        <Label id="brandIptv" translation="[300,50]" text="IPTV" color="0xFFD166FF" font="font:MediumBoldSystemFont" />
-        <Label id="secTitle" translation="[560,50]" width="800" text="" color="0xFFFFFFFF" font="font:MediumBoldSystemFont" />
-        <Label id="status" translation="[1240,58]" width="600" horizAlign="right" text="" color="0xF3C9CBFF" font="font:SmallestSystemFont" />
+        <!-- topo -->
+        <Poster translation="[64,44]" width="56" height="56" uri="pkg:/images/pill_red.9.png" />
+        <Label translation="[64,44]" width="56" height="56" horizAlign="center" vertAlign="center" text="G" color="0xFFFFFFFF" font="font:MediumBoldSystemFont" />
+        <Label translation="[136,50]" text="Greedy" color="0xFFFFFFFF" font="font:MediumBoldSystemFont" />
+        <Label translation="[280,50]" text="IPTV" color="0xFFFFFF8C" font="font:MediumSystemFont" />
+        <Label id="secTitle" translation="[560,46]" width="900" text="" color="0xFFFFFFFF" font="font:LargeBoldSystemFont" />
+        <Label id="clock" translation="[1560,46]" width="300" horizAlign="right" text="" color="0xFFFFFFFF" font="font:MediumBoldSystemFont" />
+        <Label id="status" translation="[1260,96]" width="600" horizAlign="right" text="" color="0xFFFFFF80" font="font:SmallestSystemFont" />
 
-        <LabelList id="menu" translation="[80,150]" itemSize="[420,72]" numRows="11" vertFocusAnimationStyle="floatingFocus"
-            color="0xF3C9CBFF" focusedColor="0x9A121AFF" font="font:SmallBoldSystemFont" focusedFont="font:SmallBoldSystemFont" />
+        <!-- menu: pílula vermelha no item em foco; pílula translúcida marca a seção aberta quando o foco está à direita -->
+        <LabelList id="menu" translation="[48,150]" itemSize="[440,66]" itemSpacing="[0,6]" numRows="12" vertFocusAnimationStyle="floatingFocus"
+            color="0xFFFFFFB3" focusedColor="0xFFFFFFFF" font="font:SmallBoldSystemFont" focusedFont="font:SmallBoldSystemFont"
+            focusBitmapUri="pkg:/images/pill_red.9.png" focusFootprintBitmapUri="pkg:/images/pill_soft.9.png" />
 
-        <MarkupGrid id="chGrid" translation="[560,150]" itemComponentName="ChannelItem" itemSize="[400,150]" itemSpacing="[20,20]"
-            numColumns="3" numRows="5" drawFocusFeedback="false" vertFocusAnimationStyle="floatingFocus" visible="false" />
-        <!-- 📘 gêneros (Filmes, Séries, Desenhos): até 12 botões em 2 linhas acima dos pôsteres -->
-        <MarkupGrid id="chips" translation="[560,140]" itemComponentName="ChipItem" itemSize="[200,50]" itemSpacing="[12,12]"
-            numColumns="6" numRows="2" drawFocusFeedback="false" visible="false" />
-        <MarkupGrid id="vodGrid" translation="[560,150]" itemComponentName="PosterItem" itemSize="[190,370]" itemSpacing="[25,26]"
-            numColumns="6" numRows="2" drawFocusFeedback="false" vertFocusAnimationStyle="floatingFocus" visible="false" />
-
-        <Label id="hint" translation="[560,1010]" width="1280" text="OK abre  ·  seta esquerda volta ao menu  ·  botão * favorita  ·  Buscar fica no fim do menu"
-            color="0xF3C9CBAA" font="font:SmallestSystemFont" />
-
-        <Group id="epsPanel" visible="false">
-            <Rectangle translation="[540,120]" width="1320" height="900" color="0x3D070BF5" />
-            <Label id="epsTitle" translation="[580,150]" width="1240" text="" color="0xFFFFFFFF" font="font:MediumBoldSystemFont" />
-            <LabelList id="eps" translation="[580,230]" itemSize="[1240,64]" numRows="11" vertFocusAnimationStyle="floatingFocus"
-                color="0xFFFFFFDD" focusedColor="0x9A121AFF" font="font:SmallSystemFont" focusedFont="font:SmallBoldSystemFont" />
+        <!-- conteúdo com recorte: nada daqui invade o menu, o topo ou o rodapé -->
+        <Group id="contentArea" clippingRect="[540,140,1350,880]">
+            <RowList id="chips" translation="[560,150]" itemComponentName="ChipItem" numRows="1" itemSize="[1320,54]"
+                rowItemSize="[[232,54]]" rowItemSpacing="[[12,0]]" showRowLabel="[false]" drawFocusFeedback="false"
+                rowFocusAnimationStyle="floatingFocus" visible="false" />
+            <MarkupGrid id="chGrid" translation="[560,232]" itemComponentName="ChannelItem" itemSize="[410,150]" itemSpacing="[16,18]"
+                numColumns="3" numRows="5" drawFocusFeedback="false" vertFocusAnimationStyle="floatingFocus" visible="false" />
+            <MarkupGrid id="vodGrid" translation="[565,237]" itemComponentName="PosterItem" itemSize="[190,370]" itemSpacing="[26,22]"
+                numColumns="6" numRows="3" drawFocusFeedback="false" vertFocusAnimationStyle="floatingFocus" visible="false" />
+            <Label id="empty" translation="[560,300]" width="1300" wrap="true" text="" color="0xFFFFFFB3" font="font:MediumSystemFont" />
         </Group>
 
-        <!-- 📘 painel de informações do Descobrir: pôster, nota, sinopse e onde assistir -->
+        <Label id="hint" translation="[560,1030]" width="1300" text="" color="0xFFFFFF80" font="font:SmallestSystemFont" />
+
+        <!-- 📘 página de episódios (tela cheia) -->
+        <Group id="epsPanel" visible="false">
+            <Poster width="1920" height="1080" uri="pkg:/images/bg_fhd.jpg" />
+            <Poster id="epsPoster" translation="[96,150]" width="420" height="630" loadDisplayMode="scaleToFill" />
+            <Label id="epsTitle" translation="[600,60]" width="1250" text="" color="0xFFFFFFFF" font="font:LargeBoldSystemFont" />
+            <Label id="epsMeta" translation="[600,118]" width="1250" text="" color="0xFFFFFF99" font="font:SmallSystemFont" />
+            <LabelList id="eps" translation="[600,180]" itemSize="[1220,66]" itemSpacing="[0,6]" numRows="11" vertFocusAnimationStyle="floatingFocus"
+                color="0xFFFFFFCC" focusedColor="0xFFFFFFFF" font="font:SmallSystemFont" focusedFont="font:SmallBoldSystemFont"
+                focusBitmapUri="pkg:/images/pill_red.9.png" focusFootprintBitmapUri="pkg:/images/pill_soft.9.png" />
+            <Label translation="[600,1030]" width="1250" text="OK assiste   ·   Voltar volta   ·   * favorita" color="0xFFFFFF80" font="font:SmallestSystemFont" />
+        </Group>
+
+        <!-- 📘 página de detalhes do Descobrir (tela cheia): pôster grande, sinopse, onde assistir e botões -->
         <Group id="infoPanel" visible="false">
-            <Rectangle translation="[540,120]" width="1320" height="900" color="0x3D070BF5" />
-            <Poster id="infoPoster" translation="[580,160]" width="360" height="540" loadDisplayMode="scaleToFill" />
-            <Label id="infoTitle" translation="[980,160]" width="840" wrap="true" maxLines="2" color="0xFFFFFFFF" font="font:LargeBoldSystemFont" />
-            <Label id="infoMeta" translation="[980,290]" width="840" color="0xFFD166FF" font="font:SmallBoldSystemFont" />
-            <Label id="infoOverview" translation="[980,350]" width="840" height="380" wrap="true" maxLines="10" color="0xFFFFFFDD" font="font:SmallSystemFont" />
-            <Label id="infoProv" translation="[980,750]" width="840" wrap="true" maxLines="2" color="0xF3C9CBFF" font="font:SmallSystemFont" />
-            <Label id="infoHint" translation="[980,880]" width="840" color="0xFFFFFFFF" font="font:SmallBoldSystemFont" />
-            <Group id="infoTrailer" visible="false">
-                <Rectangle translation="[580,720]" width="360" height="260" color="0x00000066" />
-                <Poster id="infoQR" translation="[590,730]" width="140" height="140" />
-                <Label translation="[745,735]" width="185" height="130" wrap="true" maxLines="5" text="Trailer: aponte a câmera do celular para o código" color="0xFFFFFFFF" font="font:SmallestSystemFont" />
-                <Label translation="[590,880]" width="340" height="90" wrap="true" maxLines="3" text="O Roku não toca vídeos do YouTube dentro de outro canal." color="0xF3C9CBFF" font="font:SmallestSystemFont" />
+            <Poster width="1920" height="1080" uri="pkg:/images/bg_fhd.jpg" />
+            <Poster id="infoPoster" translation="[1300,120]" width="520" height="780" loadDisplayMode="scaleToFill" />
+            <Label id="infoKind" translation="[96,140]" width="1100" color="0xFFFFFF99" font="font:SmallBoldSystemFont" />
+            <Label id="infoTitle" translation="[96,180]" width="1100" wrap="true" maxLines="2" color="0xFFFFFFFF" font="font:LargeBoldSystemFont" />
+            <Label id="infoMeta" translation="[96,320]" width="1100" color="0xFFFFFFCC" font="font:SmallBoldSystemFont" />
+            <Label id="infoOverview" translation="[96,380]" width="1100" height="230" wrap="true" maxLines="6" color="0xFFFFFFDD" font="font:SmallSystemFont" />
+            <Label id="infoProv" translation="[96,630]" width="1100" wrap="true" maxLines="2" color="0xFFFFFFB3" font="font:SmallSystemFont" />
+            <!-- botões nativos do Roku (ButtonGroup): foco e OK confiáveis em qualquer controle -->
+            <ButtonGroup id="btnGroup" translation="[96,700]" itemSpacings="[14]" minWidth="360" maxWidth="360" buttonHeight="64"
+                iconUri="" focusedIconUri="" textColor="0xFFFFFFFF" focusedTextColor="0x140608FF"
+                textFont="font:SmallBoldSystemFont" focusedTextFont="font:SmallBoldSystemFont"
+                focusBitmapUri="pkg:/images/pill_white.9.png" footprintBitmapUri="pkg:/images/pill_sel.9.png" />
+            <Label id="infoHint" translation="[96,1030]" width="1100" text="▲ ▼ escolhe   ·   OK confirma   ·   ⏯ favorita   ·   Voltar volta" color="0xFFFFFF80" font="font:SmallestSystemFont" />
+            <Poster id="infoFav" translation="[1300,120]" width="64" height="64" uri="pkg:/images/pill_red.9.png" visible="false" />
+            <Label id="infoFavL" translation="[1300,120]" width="64" height="64" horizAlign="center" vertAlign="center" text="★" color="0xFFFFFFFF" font="font:MediumBoldSystemFont" visible="false" />
+            <!-- trailer: o Roku não toca YouTube dentro de outro canal; o QR abre o trailer no celular -->
+            <Group id="qrBox" visible="false">
+                <Rectangle width="1920" height="1080" color="0x000000B3" />
+                <Poster translation="[610,250]" width="700" height="580" uri="pkg:/images/card_dark.9.png" />
+                <Poster id="infoQR" translation="[810,300]" width="300" height="300" />
+                <Label translation="[650,630]" width="620" horizAlign="center" text="Trailer no celular" color="0xFFFFFFFF" font="font:MediumBoldSystemFont" />
+                <Label translation="[650,690]" width="620" height="110" horizAlign="center" wrap="true" maxLines="3" text="Aponte a câmera para o código. O Roku não permite tocar vídeos do YouTube dentro de outro canal. Voltar fecha." color="0xFFFFFFB3" font="font:SmallestSystemFont" />
             </Group>
         </Group>
 
-        <!-- 📘 Guia de TV em grade (como no app web): canais nas linhas, horários nas colunas -->
+        <!-- 📘 guia de TV em grade (tela cheia) -->
         <Group id="guideView" visible="false">
             <Poster width="1920" height="1080" uri="pkg:/images/bg_fhd.jpg" />
-            <Label translation="[80,44]" text="Guia de TV" color="0xFFFFFFFF" font="font:LargeBoldSystemFont" />
-            <Label id="gClock" translation="[1240,58]" width="600" horizAlign="right" color="0xF3C9CBFF" font="font:SmallestSystemFont" />
-            <TimeGrid id="tg" translation="[60,130]" numRows="7" channelInfoWidth="330" duration="9000"
-                programTitleColor="0xFFFFFFDD" programTitleFocusedColor="0x9A121AFF" timeLabelColor="0xF3C9CBFF"
-                />
-            <Rectangle translation="[60,900]" width="1800" height="140" color="0x3D070BF0" />
-            <Label id="gDetTitle" translation="[90,915]" width="1740" color="0xFFFFFFFF" font="font:MediumBoldSystemFont" />
-            <Label id="gDetMeta" translation="[90,965]" width="1740" color="0xFFD166FF" font="font:SmallSystemFont" />
-            <Label translation="[90,1005]" width="1740" text="OK assiste o canal  ·  ◀ ▶ horários  ·  ▲ ▼ canais  ·  Voltar fecha o guia" color="0xF3C9CBFF" font="font:SmallestSystemFont" />
+            <Label translation="[96,46]" text="Guia de TV" color="0xFFFFFFFF" font="font:LargeBoldSystemFont" />
+            <Label id="gClock" translation="[1160,60]" width="700" horizAlign="right" color="0xFFFFFF99" font="font:SmallSystemFont" />
+            <TimeGrid id="tg" translation="[60,140]" numRows="7" channelInfoWidth="330" duration="9000"
+                programTitleColor="0xFFFFFFDD" programTitleFocusedColor="0x140608FF" timeLabelColor="0xFFFFFF99" />
+            <Poster translation="[60,890]" width="1800" height="130" uri="pkg:/images/card_dark.9.png" />
+            <Label id="gDetTitle" translation="[96,906]" width="1740" color="0xFFFFFFFF" font="font:MediumBoldSystemFont" />
+            <Label id="gDetMeta" translation="[96,956]" width="1740" color="0xFFFFFFB3" font="font:SmallSystemFont" />
+            <Label translation="[96,1036]" width="1740" text="OK assiste o canal   ·   ◀ ▶ horários   ·   ▲ ▼ canais   ·   Voltar fecha" color="0xFFFFFF80" font="font:SmallestSystemFont" />
         </Group>
 
         <Video id="video" width="1920" height="1080" visible="false" />
 
         <Group id="toast" visible="false">
-            <Rectangle id="toastBg" translation="[460,960]" width="1000" height="70" color="0xFFFFFFF0" />
-            <Label id="toastText" translation="[480,960]" width="960" height="70" horizAlign="center" vertAlign="center" text="" color="0x7A0D12FF" font="font:SmallSystemFont" />
+            <Poster id="toastBg" translation="[460,940]" width="1000" height="76" uri="pkg:/images/card_dark.9.png" />
+            <Label id="toastText" translation="[480,940]" width="960" height="76" horizAlign="center" vertAlign="center" text="" color="0xFFFFFFFF" font="font:SmallSystemFont" />
         </Group>
         <Timer id="toastTimer" duration="3" />
         <Timer id="guideTimer" duration="60" repeat="true" />

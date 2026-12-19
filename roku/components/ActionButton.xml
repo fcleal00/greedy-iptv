@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 📘 ActionButton: botão da página de detalhes (Assistir, Trailer, Favoritar). Em foco: branco com texto escuro. -->
+<component name="ActionButton" extends="Group">
+    <interface>
+        <field id="text" type="string" onChange="paint" />
+        <field id="focused" type="boolean" onChange="paint" />
+        <field id="primary" type="boolean" onChange="paint" />
+        <field id="bw" type="integer" value="300" onChange="paint" />
+    </interface>
+    <script type="text/brightscript" uri="pkg:/components/ActionButton.brs" />
+    <children>
+        <Poster id="bg" width="300" height="70" uri="pkg:/images/pill_sel.9.png" />
+        <Label id="lbl" width="300" height="70" horizAlign="center" vertAlign="center" color="0xFFFFFFFF" font="font:SmallBoldSystemFont" />
+    </children>
+</component>
