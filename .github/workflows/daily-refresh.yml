@@ -88,6 +88,17 @@ jobs:
           [ -f /tmp/epg-br.xml ] && SRC="$SRC --source /tmp/epg-br.xml"
           python tools/epg_build.py --playlist playlists/greedy-all.m3u $SRC --out playlists/epg.xml
 
+      # 📘 Arquivos leves para os apps de TV (tools/tv_extras.py):
+      #    guide.json = guia das próximas 12 h em JSON (o Roku não abre .gz nem XML grande);
+      #    discover.json = filmes e séries em alta no TMDB com onde assistir legalmente (DISCOVER_REGION) —
+      #    usado pelo Roku e pelo app web/TV quando não há chave do TMDB no aparelho. Não contém vídeo.
+      - name: Guide and Discover files for TV apps
+        continue-on-error: true
+        env:
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+          DISCOVER_REGION: BR
+        run: python tools/tv_extras.py playlists
+
       # 📘 index.json: o "sumário" com a data da versão e os arquivos gerados. O app lê ao abrir para saber se há novidade.
       - name: Index for the app (what to load at startup)
         run: python tools/greedy_refresh.py --index-only playlists
