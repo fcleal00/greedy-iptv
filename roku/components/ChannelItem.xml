@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 📘 ChannelItem: um cartão de canal (logo + nome + gênero). O contorno verde-água aparece no item em foco. -->
+<component name="ChannelItem" extends="Group">
+    <interface>
+        <field id="itemContent" type="node" onChange="showContent" />
+        <field id="focusPercent" type="float" onChange="showFocus" />
+    </interface>
+    <script type="text/brightscript" uri="pkg:/components/ChannelItem.brs" />
+    <children>
+        <Rectangle id="ring" width="400" height="150" color="0xFFFFFFFF" opacity="0" />
+        <Rectangle translation="[4,4]" width="392" height="142" color="0x3A0609FF" />
+        <Rectangle id="logoBg" translation="[20,27]" width="96" height="96" color="0x00000066" />
+        <Label id="ini" translation="[20,27]" width="96" height="96" horizAlign="center" vertAlign="center" color="0xFFFFFFDD" font="font:MediumBoldSystemFont" />
+        <Poster id="logo" translation="[26,33]" width="84" height="84" loadDisplayMode="scaleToFit" />
+        <Label id="title" translation="[136,36]" width="244" height="40" color="0xFFFFFFFF" font="font:SmallBoldSystemFont" />
+        <Label id="sub" translation="[136,80]" width="244" height="36" color="0xF3C9CBFF" font="font:SmallestSystemFont" />
+    </children>
+</component>

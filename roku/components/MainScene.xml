@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 📘 MainScene: a tela do canal (1920×1080).
+     Esquerda: menu de seções. Direita: grade de canais (logos) ou de filmes (pôsteres).
+     Por cima: painel de episódios, o player em tela cheia e avisos curtos. -->
+<component name="MainScene" extends="Scene">
+    <script type="text/brightscript" uri="pkg:/components/MainScene.brs" />
+    <children>
+        <Poster width="1920" height="1080" uri="pkg:/images/bg_fhd.jpg" />
+
+        <Rectangle translation="[80,44]" width="56" height="56" color="0xFFFFFFFF" />
+        <Label translation="[80,44]" width="56" height="56" horizAlign="center" vertAlign="center" text="G" color="0xB3121BFF" font="font:MediumBoldSystemFont" />
+        <Label translation="[152,50]" text="Greedy" color="0xFFFFFFFF" font="font:MediumBoldSystemFont" />
+        <Label id="brandIptv" translation="[300,50]" text="IPTV" color="0xFFD166FF" font="font:MediumBoldSystemFont" />
+        <Label id="secTitle" translation="[560,50]" width="800" text="" color="0xFFFFFFFF" font="font:MediumBoldSystemFont" />
+        <Label id="status" translation="[1240,58]" width="600" horizAlign="right" text="" color="0xF3C9CBFF" font="font:SmallestSystemFont" />
+
+        <LabelList id="menu" translation="[80,150]" itemSize="[420,72]" numRows="11" vertFocusAnimationStyle="floatingFocus"
+            color="0xF3C9CBFF" focusedColor="0x9A121AFF" font="font:SmallBoldSystemFont" focusedFont="font:SmallBoldSystemFont" />
+
+        <MarkupGrid id="chGrid" translation="[560,150]" itemComponentName="ChannelItem" itemSize="[400,150]" itemSpacing="[20,20]"
+            numColumns="3" numRows="5" drawFocusFeedback="false" vertFocusAnimationStyle="floatingFocus" visible="false" />
+        <MarkupGrid id="vodGrid" translation="[560,150]" itemComponentName="PosterItem" itemSize="[220,420]" itemSpacing="[30,30]"
+            numColumns="5" numRows="2" drawFocusFeedback="false" vertFocusAnimationStyle="floatingFocus" visible="false" />
+
+        <Label id="hint" translation="[560,1010]" width="1280" text="OK abre  ·  seta esquerda volta ao menu  ·  botão * favorita  ·  Voltar sai"
+            color="0xF3C9CBAA" font="font:SmallestSystemFont" />
+
+        <Group id="epsPanel" visible="false">
+            <Rectangle translation="[540,120]" width="1320" height="900" color="0x3D070BF5" />
+            <Label id="epsTitle" translation="[580,150]" width="1240" text="" color="0xFFFFFFFF" font="font:MediumBoldSystemFont" />
+            <LabelList id="eps" translation="[580,230]" itemSize="[1240,64]" numRows="11" vertFocusAnimationStyle="floatingFocus"
+                color="0xFFFFFFDD" focusedColor="0x9A121AFF" font="font:SmallSystemFont" focusedFont="font:SmallBoldSystemFont" />
+        </Group>
+
+        <Video id="video" width="1920" height="1080" visible="false" />
+
+        <Group id="toast" visible="false">
+            <Rectangle id="toastBg" translation="[460,960]" width="1000" height="70" color="0xFFFFFFF0" />
+            <Label id="toastText" translation="[480,960]" width="960" height="70" horizAlign="center" vertAlign="center" text="" color="0x7A0D12FF" font="font:SmallSystemFont" />
+        </Group>
+        <Timer id="toastTimer" duration="3" />
+    </children>
+</component>

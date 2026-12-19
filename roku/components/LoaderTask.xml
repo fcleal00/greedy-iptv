@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 📘 LoaderTask: tarefa em segundo plano que baixa as listas do GitHub e monta as seções do canal. -->
+<component name="LoaderTask" extends="Task">
+    <interface>
+        <field id="content" type="node" />
+        <field id="stamp" type="string" />
+    </interface>
+    <script type="text/brightscript" uri="pkg:/components/LoaderTask.brs" />
+</component>

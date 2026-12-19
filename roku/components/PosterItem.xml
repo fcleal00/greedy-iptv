@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 📘 PosterItem: um cartão de filme/série (pôster do TMDB + título + nota · ano · gênero). -->
+<component name="PosterItem" extends="Group">
+    <interface>
+        <field id="itemContent" type="node" onChange="showContent" />
+        <field id="focusPercent" type="float" onChange="showFocus" />
+    </interface>
+    <script type="text/brightscript" uri="pkg:/components/PosterItem.brs" />
+    <children>
+        <Rectangle id="ring" translation="[-6,-6]" width="232" height="342" color="0xFFFFFFFF" opacity="0" />
+        <Rectangle width="220" height="330" color="0x3A0609FF" />
+        <Label id="ph" translation="[14,14]" width="192" height="302" wrap="true" vertAlign="bottom" color="0xFFFFFFDD" font="font:SmallBoldSystemFont" />
+        <Poster id="img" width="220" height="330" loadDisplayMode="scaleToFill" />
+        <Label id="title" translation="[0,342]" width="220" height="36" color="0xFFFFFFFF" font="font:SmallestBoldSystemFont" />
+        <Label id="sub" translation="[0,378]" width="220" height="32" color="0xF3C9CBFF" font="font:SmallestSystemFont" />
+    </children>
+</component>
