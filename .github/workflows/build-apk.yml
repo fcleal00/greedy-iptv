@@ -41,16 +41,18 @@ jobs:
           mkdir -p android-tv/app/src/main/assets
           cp web/Greedy-IPTV.html android-tv/app/src/main/assets/index.html
 
-      # 📘 Chave de assinatura (opcional, mas recomendada): sem ela as atualizações não instalam por cima
+      # 📘 Chave de assinatura (opcional, mas recomendada): sem ela as atualizações não instalam por cima.
+      #    tr tira espaços e quebras de linha que às vezes vêm junto ao colar o segredo.
+      #    Se mesmo assim o texto não for uma chave válida, avisa e segue com chave temporária.
       - name: Signing key
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
         run: |
-          if [ -n "$KEYSTORE_BASE64" ]; then
-            echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/greedy.jks"
+          if [ -n "$KEYSTORE_BASE64" ] && printf '%s' "$KEYSTORE_BASE64" | tr -d ' \r\n\t' | base64 -d > "$RUNNER_TEMP/greedy.jks" 2>/dev/null && [ -s "$RUNNER_TEMP/greedy.jks" ]; then
             echo "KEYSTORE_FILE=$RUNNER_TEMP/greedy.jks" >> "$GITHUB_ENV"
+            echo "Chave de assinatura carregada."
           else
-            echo "::warning::Sem o segredo KEYSTORE_BASE64: o APK sai com chave temporária (desinstale antes de atualizar)."
+            echo "::warning::KEYSTORE_BASE64 ausente ou inválido: o APK sai com chave temporária (desinstale antes de atualizar)."
           fi
 
       - name: Build APK
