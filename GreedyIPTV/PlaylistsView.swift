@@ -180,6 +180,7 @@ struct PlaylistsView: View {
                     Button { importing = true } label: { Label("Arquivo .m3u", systemImage: "doc") }
                 }
             }
+            .greedyScreen()
             .navigationTitle("Listas")
             .sheet(item: $sheet) { s in
                 switch s {

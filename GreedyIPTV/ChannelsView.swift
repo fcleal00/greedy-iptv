@@ -38,6 +38,7 @@ struct CategoryView: View {
                 else if source == 2 && cat.sources.contains(2) { DiscoverView(kind: cat == .filmes ? "filmes" : "series") }
                 else { VODListView(kind: cat.rawValue) }
             }
+            .greedyScreen()
             .navigationTitle(cat.title)
             .onAppear { if !cat.sources.contains(source) { source = cat.sources[0] } }
             .toolbar {
@@ -52,7 +53,7 @@ struct CategoryView: View {
                     Picker("Origem", selection: $source) {
                         ForEach(cat.sources, id: \.self) { Text($0 == 0 ? "Sob demanda" : $0 == 1 ? "Ao vivo" : "Descobrir").tag($0) }
                     }
-                    .pickerStyle(.segmented).padding(.horizontal).padding(.top, 6).background(.bar)
+                    .pickerStyle(.segmented).padding(.horizontal).padding(.top, 6).background(Theme.bar)
                 }
             }
         }
@@ -125,6 +126,7 @@ struct LiveListView: View {
             } else {
                 List(list) { c in
                     Button { store.play(c, queue: list); showPlayer = true } label: { ChannelRow(channel: c) }
+                        .greedyRow()
                         .swipeActions {
                             Button { store.toggleFavorite(c) } label: {
                                 Label("Favorito", systemImage: store.favorites.contains(c.url) ? "star.slash" : "star")
@@ -151,7 +153,7 @@ struct LiveListView: View {
                 }
             }
             .pickerStyle(.menu).font(.subheadline).frame(maxWidth: .infinity)
-            .padding(.vertical, 4).background(.bar)
+            .padding(.vertical, 4).background(Theme.bar)
         }
         .onAppear { sortRaw = UserDefaults.standard.string(forKey: "greedy.sort.\(cat.rawValue)") ?? LiveSort.az.rawValue }
         .onChange(of: sortRaw) { _, v in UserDefaults.standard.set(v, forKey: "greedy.sort.\(cat.rawValue)") }
@@ -260,6 +262,7 @@ struct VODListView: View {
                             } label: { VODRow(item: item, loading: loadingID == item.id) }
                         }
                     }
+                    .greedyRow()
                     .contextMenu {
                         if TMDB.enabled && kind != "clipes" {
                             Button { Task { if let r = await TMDB.find(title: item.title, year: item.year, type: kind == "series" ? "tv" : "movie", cacheKey: item.favKey) { tmdbItem = kind == "series" ? nil : item; tmdbRef = r } } } label: {
@@ -287,8 +290,8 @@ struct VODListView: View {
                             Button { genre = g.name } label: {
                                 Text("\(g.name) \(g.count)").font(.subheadline.weight(genre == g.name ? .semibold : .regular))
                                     .padding(.horizontal, 12).padding(.vertical, 6)
-                                    .background(genre == g.name ? Color.teal : Color.secondary.opacity(0.15), in: Capsule())
-                                    .foregroundStyle(genre == g.name ? Color.black : Color.primary)
+                                    .background(genre == g.name ? Color.white : Color.white.opacity(0.12), in: Capsule())
+                                    .foregroundStyle(genre == g.name ? Theme.red : Color.white)
                             }.buttonStyle(.plain)
                         }
                     }.padding(.horizontal, 10).padding(.vertical, 6)
@@ -311,7 +314,7 @@ struct VODListView: View {
             }
             .pickerStyle(.menu).font(.subheadline).frame(maxWidth: .infinity)
             .padding(.vertical, 4)
-          }.background(.bar)
+          }.background(Theme.bar)
         }
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
@@ -376,9 +379,10 @@ struct EpisodesView: View {
                                 Text("\(ep.number)").font(.caption.monospacedDigit()).foregroundStyle(.secondary).frame(width: 30, alignment: .trailing)
                                 Text(ep.name).lineLimit(2)
                                 Spacer()
-                                if store.current?.url == ep.url { Image(systemName: "play.fill").foregroundStyle(.red) }
+                                if store.current?.url == ep.url { Image(systemName: "play.fill").foregroundStyle(Theme.gold) }
                             }
                         }
+                        .greedyRow()
                     }
                     .listStyle(.plain)
                 }
@@ -386,6 +390,7 @@ struct EpisodesView: View {
                 ProgressView("Carregando episódios…")
             }
         }
+        .greedyScreen()
         .navigationTitle(item.title)
         .navigationBarTitleDisplayMode(.inline)
         .task { if eps == nil { eps = await store.episodes(item) } }
@@ -411,6 +416,7 @@ struct FavoritesView: View {
                     Section("Canais") {
                         ForEach(live) { c in
                             Button { store.play(c, queue: live); showPlayer = true } label: { ChannelRow(channel: c) }
+                                .greedyRow()
                         }
                     }
                 }
@@ -426,6 +432,7 @@ struct FavoritesView: View {
                     }
                 }
             }
+            .greedyScreen()
             .navigationTitle("Favoritos")
             .fullScreenCover(isPresented: $showPlayer) { PlayerScreen() }
         }
@@ -449,26 +456,31 @@ struct ChannelRow: View {
         }
     }
 
+    // 📘 linha no estilo "Lista de Canais": logo num retângulo escuro, número + nome, e "Agora" em dourado.
+    //    O pontinho de status só aparece quando há problema (fora do ar, bloqueio geográfico, link ruim).
     var body: some View {
         HStack(spacing: 12) {
-            VStack(alignment: .trailing, spacing: 4) {
-                Text("\(channel.number)").font(.caption.monospacedDigit()).foregroundStyle(.secondary)
-                Circle().fill(dot).frame(width: 7, height: 7)
-            }
-            .frame(width: 34, alignment: .trailing)
-            ChannelLogo(channel: channel).frame(width: 52, height: 36)
-            VStack(alignment: .leading, spacing: 2) {
-                Text(channel.name).lineLimit(1)
+            ChannelLogo(channel: channel).frame(width: 68, height: 40)
+                .overlay(alignment: .bottomTrailing) {
+                    if let s = store.linkStatus[channel.url], s != .ok {
+                        Circle().fill(dot).frame(width: 9, height: 9).overlay(Circle().stroke(Theme.deep, lineWidth: 2)).offset(x: 3, y: 3)
+                    }
+                }
+            VStack(alignment: .leading, spacing: 3) {
+                (Text("\(channel.number)  ").foregroundStyle(Color.white.opacity(0.65)).font(.subheadline.monospacedDigit().weight(.semibold))
+                    + Text(channel.name).font(.body.weight(.semibold)).foregroundStyle(.white))
+                    .lineLimit(1)
                 if let now = store.nowNext(channel).first {
-                    (Text("Agora: ").foregroundStyle(.teal) + Text(now.title)).font(.caption).lineLimit(1)
+                    (Text("Agora: ").foregroundStyle(Theme.gold) + Text(now.title).foregroundStyle(Theme.soft)).font(.caption).lineLimit(1)
                 } else {
-                    Text("\(channel.flag) \(channel.group)").font(.caption).foregroundStyle(.secondary).lineLimit(1)
+                    Text("\(channel.flag) \(channel.group)").font(.caption).foregroundStyle(Theme.soft).lineLimit(1)
                 }
             }
             Spacer(minLength: 0)
-            if store.favorites.contains(channel.url) { Image(systemName: "star.fill").foregroundStyle(.yellow).font(.caption) }
-            if store.current?.url == channel.url { Image(systemName: "dot.radiowaves.left.and.right").foregroundStyle(.red) }
+            if store.favorites.contains(channel.url) { Image(systemName: "star.fill").foregroundStyle(Theme.gold).font(.caption) }
+            if store.current?.url == channel.url { Image(systemName: "dot.radiowaves.left.and.right").foregroundStyle(.white) }
         }
+        .padding(.vertical, 2)
         .contentShape(Rectangle())
     }
 }
@@ -477,16 +489,17 @@ struct ChannelRow: View {
 struct ChannelLogo: View {
     let channel: Channel
     var body: some View {
-        RoundedRectangle(cornerRadius: 6).fill(Color.secondary.opacity(0.15))
+        RoundedRectangle(cornerRadius: 7).fill(Color.black.opacity(0.30))
             .overlay {
                 if let s = channel.logo, let u = URL(string: s) {
                     AsyncImage(url: u) { img in img.resizable().scaledToFit().padding(3) } placeholder: { initials }
                 } else { initials }
             }
-            .clipShape(RoundedRectangle(cornerRadius: 6))
+            .clipShape(RoundedRectangle(cornerRadius: 7))
+            .overlay(RoundedRectangle(cornerRadius: 7).stroke(Color.white.opacity(0.10), lineWidth: 1))
     }
     private var initials: some View {
         Text(channel.name.split(separator: " ").prefix(2).compactMap(\.first).map { String($0) }.joined().uppercased())
-            .font(.caption.bold()).foregroundStyle(.secondary)
+            .font(.caption.bold()).foregroundStyle(.white)
     }
 }

@@ -13,6 +13,7 @@ struct GreedyIPTVApp: App {
     init() {
         // Som mesmo com o iPhone no silencioso + Picture in Picture
         try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .moviePlayback)
+        Theme.applyUIKit()      // 📘 tema vermelho nas barras do sistema
     }
 
     var body: some Scene {
@@ -30,7 +31,7 @@ struct GreedyIPTVApp: App {
             .fullScreenCover(isPresented: Binding(get: { store.presentPlayer }, set: { store.presentPlayer = $0 })) {
                 PlayerScreen().environment(store)
             }
-            .tint(.red)
+            .tint(.white)
             .preferredColorScheme(.dark)
             .alert("Ops", isPresented: Binding(
                 get: { store.errorMessage != nil },

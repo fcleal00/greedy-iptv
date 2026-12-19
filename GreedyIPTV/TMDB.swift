@@ -370,7 +370,7 @@ struct DiscoverView: View {
                 }
                 .padding(.horizontal)
             }
-            .pickerStyle(.menu).font(.subheadline).padding(.vertical, 4).background(.bar)
+            .pickerStyle(.menu).font(.subheadline).padding(.vertical, 4).background(Theme.bar)
         }
         .task(id: kind) { if TMDB.enabled { providers = await TMDB.providers(kind == "series" ? "tv" : "movie") } }
         .task(id: "\(list)|\(submitted)|\(provider)|\(mon)|\(TMDB.enabled)") {

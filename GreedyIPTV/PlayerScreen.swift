@@ -112,7 +112,7 @@ struct EPGNowNext: View {
                     }
                     Text(n.title).font(.subheadline.bold())
                     if let d = n.desc { Text(d).font(.caption).foregroundStyle(.secondary).lineLimit(2) }
-                    ProgressView(value: min(1, max(0, ctx.date.timeIntervalSince(n.start) / n.stop.timeIntervalSince(n.start)))).tint(.red)
+                    ProgressView(value: min(1, max(0, ctx.date.timeIntervalSince(n.start) / n.stop.timeIntervalSince(n.start)))).tint(Theme.gold)
                     if items.count > 1 {
                         Text("A seguir \(items[1].start.formatted(date: .omitted, time: .shortened)) · \(items[1].title)")
                             .font(.caption).foregroundStyle(.secondary).lineLimit(1)

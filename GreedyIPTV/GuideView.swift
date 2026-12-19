@@ -59,11 +59,13 @@ struct GuideView: View {
                 } else {
                     List(list) { row in
                         NavigationLink { ScheduleView(channel: row.channel) } label: { GuideRow(channel: row.channel, programme: row.programme, at: time) }
+                            .greedyRow()
                     }
                     .listStyle(.plain)
                     .refreshable { await store.refreshEPG() }
                 }
             }
+            .greedyScreen()
             .navigationTitle("Guia de TV")
             .searchable(text: $query, prompt: "Buscar programa ou canal")
             .safeAreaInset(edge: .top) {
@@ -76,7 +78,7 @@ struct GuideView: View {
                     }
                 }
                 .pickerStyle(.menu).font(.subheadline).frame(maxWidth: .infinity)
-                .padding(.vertical, 4).background(.bar)
+                .padding(.vertical, 4).background(Theme.bar)
             }
         }
     }
@@ -105,7 +107,7 @@ struct GuideRow: View {
                     }
                     .font(.caption2).foregroundStyle(.secondary)
                     if p.isLive {
-                        ProgressView(value: min(1, max(0, Date().timeIntervalSince(p.start) / p.stop.timeIntervalSince(p.start)))).tint(.red)
+                        ProgressView(value: min(1, max(0, Date().timeIntervalSince(p.start) / p.stop.timeIntervalSince(p.start)))).tint(Theme.gold)
                     }
                 } else {
                     Text("Sem programação nesse horário").font(.subheadline).foregroundStyle(.secondary)
@@ -153,6 +155,7 @@ struct ScheduleView: View {
             }
             .onAppear { if let live = items.first(where: { $0.isLive }) { proxy.scrollTo(live.start, anchor: .top) } }
         }
+        .greedyScreen()
         .navigationTitle(channel.name)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
