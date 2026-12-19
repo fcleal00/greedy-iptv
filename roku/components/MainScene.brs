@@ -7,6 +7,8 @@ sub init()
     m.menu = m.top.findNode("menu")
     m.chGrid = m.top.findNode("chGrid")
     m.vodGrid = m.top.findNode("vodGrid")
+    m.chips = m.top.findNode("chips")
+    m.chips.observeField("itemSelected", "onChip")
     m.epsPanel = m.top.findNode("epsPanel")
     m.eps = m.top.findNode("eps")
     m.epsTitle = m.top.findNode("epsTitle")
@@ -18,6 +20,11 @@ sub init()
     m.toastText = m.top.findNode("toastText")
     m.toastTimer = m.top.findNode("toastTimer")
     m.guideTimer = m.top.findNode("guideTimer")
+    m.guideView = m.top.findNode("guideView")
+    m.tg = m.top.findNode("tg")
+    m.tg.observeField("programFocused", "onTgFocus")
+    m.tg.observeField("channelFocused", "onTgFocus")
+    m.tg.observeField("programSelected", "onTgSelect")
 
     m.toastTimer.observeField("fire", "hideToast")
     m.guideTimer.observeField("fire", "onGuideTick")
@@ -93,6 +100,8 @@ sub onMenuSelect()
     if e = invalid then return
     if e.type = "search" then
         openKeyboard()
+    else if e.type = "guide" then
+        openGuideGrid()
     else
         g = activeGrid()
         if g.content <> invalid and g.content.getChildCount() > 0 then g.setFocus(true)
@@ -125,11 +134,68 @@ sub showEntry(i as Integer)
     if useLogos then updateNow(sec)
     m.chGrid.visible = useLogos
     m.vodGrid.visible = not useLogos
+    m.baseSec = sec
+    m.genre = "Todos"
+    showChips(sec)
     if useLogos then
         m.chGrid.content = sec
     else
         m.vodGrid.content = sec
     end if
+end sub
+
+' ---------- Gêneros (Filmes, Séries, Desenhos) ----------
+
+' 📘 showChips(seção): mostra os botões de gênero da seção (se ela tiver) e desce a grade de pôsteres
+sub showChips(sec as Object)
+    data = sec.chips
+    if type(data) <> "roArray" or data.Count() < 2 then
+        m.chips.visible = false
+        m.vodGrid.translation = [560, 150]
+        m.chGrid.translation = [560, 150]
+        m.chGrid.numRows = 5
+        return
+    end if
+    m.chipData = data
+    cc = CreateObject("roSGNode", "ContentNode")
+    for each d in data
+        n = cc.createChild("ContentNode")
+        n.title = d[0] + "  " + d[1].ToStr()
+        n.addFields({ on: (d[0] = m.genre) })
+    end for
+    m.chips.content = cc
+    m.chips.visible = true
+    m.vodGrid.translation = [560, 272]
+    m.chGrid.translation = [560, 272]
+    m.chGrid.numRows = 4
+end sub
+
+' 📘 onChip(): filtra a seção pelo gênero escolhido (ou volta a mostrar todos) e leva o foco aos pôsteres
+sub onChip()
+    d = m.chipData[m.chips.itemSelected]
+    if d = invalid then return
+    m.genre = d[0]
+    if m.genre = "Todos" then
+        list = m.baseSec
+    else
+        list = CreateObject("roSGNode", "ContentNode")
+        list.title = m.baseSec.title
+        list.addFields({ kind: m.baseSec.kind })
+        tag = "|" + m.genre + "|"
+        for i = 0 to m.baseSec.getChildCount() - 1
+            it = m.baseSec.getChild(i)
+            if it.gtags <> invalid and it.gtags.Instr(tag) >= 0 then list.appendChild(it.clone(true))
+        end for
+    end if
+    m.secTitle.text = m.baseSec.title + "  ·  " + m.genre
+    keep = m.chips.itemFocused
+    showChips(m.baseSec)
+    m.chips.jumpToItem = keep
+    m.current = list
+    g = activeGrid()
+    if g.isSameNode(m.chGrid) then updateNow(list)
+    g.content = list
+    if list.getChildCount() > 0 then g.setFocus(true)
 end sub
 
 function activeGrid() as Object
@@ -300,7 +366,7 @@ sub onGridSelect()
     else if item.kind = "disc" then
         openInfo(item)
     else if g.content.kind = "guide" then
-        openSchedule(item)
+        openGuideGrid()
     else
         play(item, g.content, g.itemSelected)
     end if
@@ -334,6 +400,16 @@ sub openInfo(item as Object)
     else
         m.top.findNode("infoHint").text = "Voltar fecha"
     end if
+    ' 📘 trailer: o Roku não abre YouTube dentro de outro canal; mostra um QR code para ver no celular
+    tr = m.top.findNode("infoTrailer")
+    if item.yt <> invalid and item.yt <> "" then
+        esc = CreateObject("roUrlTransfer")
+        link = "https://www.youtube.com/watch?v=" + item.yt
+        m.top.findNode("infoQR").uri = "https://api.qrserver.com/v1/create-qr-code/?size=280x280&margin=8&data=" + esc.Escape(link)
+        tr.visible = true
+    else
+        tr.visible = false
+    end if
     m.infoPanel.visible = true
     m.top.setFocus(true)
 end sub
@@ -352,7 +428,9 @@ end sub
 sub closeVideo()
     m.video.control = "stop"
     m.video.visible = false
-    if m.infoPanel.visible then
+    if m.guideView.visible then
+        m.tg.setFocus(true)
+    else if m.infoPanel.visible then
         m.top.setFocus(true)
     else if m.epsPanel.visible then
         m.eps.setFocus(true)
@@ -395,6 +473,14 @@ end sub
 
 function onKeyEvent(key as String, press as Boolean) as Boolean
     if not press then return false
+    if m.guideView.visible and not m.video.visible then
+        if key = "back" then
+            m.guideView.visible = false
+            m.menu.setFocus(true)
+            return true
+        end if
+        return false
+    end if
     if m.video.visible then
         if key = "back" then
             closeVideo()
@@ -453,10 +539,20 @@ function onKeyEvent(key as String, press as Boolean) as Boolean
         end if
         return false
     end if
+    if key = "up" and (m.vodGrid.hasFocus() or m.chGrid.hasFocus()) and m.chips.visible then
+        m.chips.setFocus(true)
+        return true
+    end if
+    if key = "down" and m.chips.hasFocus() then
+        g = activeGrid()
+        if g.content <> invalid and g.content.getChildCount() > 0 then g.setFocus(true)
+        return true
+    end if
     if key = "left" or key = "back" then
         m.menu.setFocus(true)
         return true
     end if
+    if key = "options" and m.chips.hasFocus() then return true
     if key = "options" then
         g = activeGrid()
         it = g.content.getChild(g.itemFocused)
@@ -524,4 +620,82 @@ end sub
 
 sub hideToast()
     m.toast.visible = false
+end sub
+
+' ---------- Guia de TV em grade ----------
+
+' 📘 openGuideGrid(): monta a grade (TimeGrid do Roku) com os canais que têm programação.
+'    Começa na meia hora atual e mostra 2 h 30 na tela; ◀ ▶ andam no tempo.
+sub openGuideGrid()
+    if m.root = invalid then return
+    now = nowSecs()
+    start = now - (now mod 1800)
+    root = CreateObject("roSGNode", "ContentNode")
+    m.tgChannels = []
+    for i = 0 to m.root.getChildCount() - 1
+        s = m.root.getChild(i)
+        if s.kind = "live" then
+            for j = 0 to s.getChildCount() - 1
+                c = s.getChild(j)
+                progs = programmes(c)
+                if progs.Count() > 0 and m.tgChannels.Count() < 300 then
+                    row = root.createChild("ContentNode")
+                    row.title = c.title
+                    row.HDPosterUrl = c.HDPosterUrl
+                    for each p in progs
+                        if p[1] > start then
+                            pn = row.createChild("ContentNode")
+                            pn.title = p[2]
+                            pn.PlayStart = p[0]
+                            pn.PlayDuration = p[1] - p[0]
+                        end if
+                    end for
+                    m.tgChannels.Push(c)
+                end if
+            end for
+        end if
+    end for
+    if m.tgChannels.Count() = 0 then
+        showToast("Guia ainda não disponível. Rode a rotina diária no GitHub.")
+        return
+    end if
+    m.tg.contentStartTime = start
+    m.tg.content = root
+    m.top.findNode("gClock").text = "Agora: " + hhmm(now) + "  ·  " + m.tgChannels.Count().ToStr() + " canais com programação"
+    m.guideView.visible = true
+    m.tg.setFocus(true)
+    onTgFocus()
+end sub
+
+function tgProgram() as Object
+    ci = m.tg.channelFocused
+    pi = m.tg.programFocused
+    if ci = invalid or ci < 0 or m.tg.content = invalid then return invalid
+    row = m.tg.content.getChild(ci)
+    if row = invalid or pi = invalid or pi < 0 then return invalid
+    return row.getChild(pi)
+end function
+
+sub onTgFocus()
+    ci = m.tg.channelFocused
+    p = tgProgram()
+    if p = invalid or ci = invalid or ci < 0 then return
+    c = m.tgChannels[ci]
+    st = p.PlayStart
+    en = p.PlayStart + p.PlayDuration
+    m.top.findNode("gDetTitle").text = p.title
+    live = ""
+    if st <= nowSecs() and en > nowSecs() then live = "  ·  AGORA"
+    m.top.findNode("gDetMeta").text = c.title + "  ·  " + hhmm(st) + "–" + hhmm(en) + "  ·  " + (p.PlayDuration \ 60).ToStr() + " min" + live
+end sub
+
+sub onTgSelect()
+    ci = m.tg.channelFocused
+    if ci = invalid or ci < 0 then return
+    c = m.tgChannels[ci]
+    p = tgProgram()
+    if p <> invalid and p.PlayStart > nowSecs() then
+        showToast(p.title + " começa às " + hhmm(p.PlayStart) + ". Abrindo o canal agora.")
+    end if
+    play(c, invalid, 0)
 end sub

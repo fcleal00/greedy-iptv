@@ -19,8 +19,11 @@
 
         <MarkupGrid id="chGrid" translation="[560,150]" itemComponentName="ChannelItem" itemSize="[400,150]" itemSpacing="[20,20]"
             numColumns="3" numRows="5" drawFocusFeedback="false" vertFocusAnimationStyle="floatingFocus" visible="false" />
-        <MarkupGrid id="vodGrid" translation="[560,150]" itemComponentName="PosterItem" itemSize="[220,420]" itemSpacing="[30,30]"
-            numColumns="5" numRows="2" drawFocusFeedback="false" vertFocusAnimationStyle="floatingFocus" visible="false" />
+        <!-- 📘 gêneros (Filmes, Séries, Desenhos): até 12 botões em 2 linhas acima dos pôsteres -->
+        <MarkupGrid id="chips" translation="[560,140]" itemComponentName="ChipItem" itemSize="[200,50]" itemSpacing="[12,12]"
+            numColumns="6" numRows="2" drawFocusFeedback="false" visible="false" />
+        <MarkupGrid id="vodGrid" translation="[560,150]" itemComponentName="PosterItem" itemSize="[190,370]" itemSpacing="[25,26]"
+            numColumns="6" numRows="2" drawFocusFeedback="false" vertFocusAnimationStyle="floatingFocus" visible="false" />
 
         <Label id="hint" translation="[560,1010]" width="1280" text="OK abre  ·  seta esquerda volta ao menu  ·  botão * favorita  ·  Buscar fica no fim do menu"
             color="0xF3C9CBAA" font="font:SmallestSystemFont" />
@@ -41,6 +44,26 @@
             <Label id="infoOverview" translation="[980,350]" width="840" height="380" wrap="true" maxLines="10" color="0xFFFFFFDD" font="font:SmallSystemFont" />
             <Label id="infoProv" translation="[980,750]" width="840" wrap="true" maxLines="2" color="0xF3C9CBFF" font="font:SmallSystemFont" />
             <Label id="infoHint" translation="[980,880]" width="840" color="0xFFFFFFFF" font="font:SmallBoldSystemFont" />
+            <Group id="infoTrailer" visible="false">
+                <Rectangle translation="[580,720]" width="360" height="260" color="0x00000066" />
+                <Poster id="infoQR" translation="[590,730]" width="140" height="140" />
+                <Label translation="[745,735]" width="185" height="130" wrap="true" maxLines="5" text="Trailer: aponte a câmera do celular para o código" color="0xFFFFFFFF" font="font:SmallestSystemFont" />
+                <Label translation="[590,880]" width="340" height="90" wrap="true" maxLines="3" text="O Roku não toca vídeos do YouTube dentro de outro canal." color="0xF3C9CBFF" font="font:SmallestSystemFont" />
+            </Group>
+        </Group>
+
+        <!-- 📘 Guia de TV em grade (como no app web): canais nas linhas, horários nas colunas -->
+        <Group id="guideView" visible="false">
+            <Poster width="1920" height="1080" uri="pkg:/images/bg_fhd.jpg" />
+            <Label translation="[80,44]" text="Guia de TV" color="0xFFFFFFFF" font="font:LargeBoldSystemFont" />
+            <Label id="gClock" translation="[1240,58]" width="600" horizAlign="right" color="0xF3C9CBFF" font="font:SmallestSystemFont" />
+            <TimeGrid id="tg" translation="[60,130]" numRows="7" channelInfoWidth="330" duration="9000"
+                programTitleColor="0xFFFFFFDD" programTitleFocusedColor="0x9A121AFF" timeLabelColor="0xF3C9CBFF"
+                />
+            <Rectangle translation="[60,900]" width="1800" height="140" color="0x3D070BF0" />
+            <Label id="gDetTitle" translation="[90,915]" width="1740" color="0xFFFFFFFF" font="font:MediumBoldSystemFont" />
+            <Label id="gDetMeta" translation="[90,965]" width="1740" color="0xFFD166FF" font="font:SmallSystemFont" />
+            <Label translation="[90,1005]" width="1740" text="OK assiste o canal  ·  ◀ ▶ horários  ·  ▲ ▼ canais  ·  Voltar fecha o guia" color="0xF3C9CBFF" font="font:SmallestSystemFont" />
         </Group>
 
         <Video id="video" width="1920" height="1080" visible="false" />

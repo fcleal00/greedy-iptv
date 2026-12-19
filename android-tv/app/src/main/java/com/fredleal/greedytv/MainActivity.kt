@@ -2,7 +2,9 @@ package com.fredleal.greedytv
 
 import android.annotation.SuppressLint
 import android.app.Activity
+import android.content.ActivityNotFoundException
 import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.view.KeyEvent
 import android.webkit.JavascriptInterface
@@ -11,6 +13,7 @@ import android.webkit.WebResourceResponse
 import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import android.widget.Toast
 import androidx.webkit.WebViewAssetLoader
 
 // 📘 MainActivity: a tela principal. Abre o app web (assets/index.html = Greedy-IPTV.html) num WebView,
@@ -57,8 +60,21 @@ class MainActivity : Activity() {
         web.saveState(outState)
     }
 
-    // 📘 Bridge: o que a página pode chamar. GreedyTV.play(link, título, cabeçalhos, aoVivo) abre o player nativo.
+    // 📘 Bridge: o que a página pode chamar.
+    //    GreedyTV.play(link, título, cabeçalhos, aoVivo) abre o player nativo.
+    //    GreedyTV.openUrl(link) abre o link no app certo da TV (ex.: trailer no app YouTube).
     inner class Bridge {
+        @JavascriptInterface
+        fun openUrl(url: String) {
+            runOnUiThread {
+                try {
+                    startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+                } catch (e: ActivityNotFoundException) {
+                    Toast.makeText(this@MainActivity, "Instale o app YouTube na TV para ver o trailer.", Toast.LENGTH_LONG).show()
+                }
+            }
+        }
+
         @JavascriptInterface
         fun play(url: String, title: String, opts: String, live: Boolean) {
             runOnUiThread {

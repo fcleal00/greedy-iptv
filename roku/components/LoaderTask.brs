@@ -8,6 +8,37 @@ sub init()
     m.top.functionName = "load"
 end sub
 
+' 📘 GENRES: os mesmos botões de gênero do app web. Cada um junta os nomes que o TMDB usa (pt-BR e inglês).
+function genreChips() as Object
+    return [
+        ["Ação", "ação|action|action & adventure"], ["Aventura", "aventura|adventure|action & adventure"], ["Comédia", "comédia|comedy"],
+        ["Drama", "drama"], ["Romance", "romance"], ["Suspense", "mistério|mystery|suspense"], ["Thriller", "thriller"],
+        ["Terror", "terror|horror"], ["Crime", "crime"], ["Ficção científica", "ficção científica|science fiction|sci-fi & fantasy|fantasia|fantasy"],
+        ["Faroeste", "faroeste|western"], ["Guerra", "guerra|war|war & politics"], ["Infantil", "família|family|animação|animation|kids|infantil"],
+        ["Documentário", "documentário|documentary"], ["Musical", "música|music"], ["História", "história|history"]
+    ]
+end function
+
+' 📘 genreTags("Comédia, Romance") → "|Comédia|Romance|" (compara gênero a gênero: "Animação" não vira "Ação")
+function genreTags(g as String) as String
+    if g = "" then return ""
+    toks = {}
+    for each part in g.Tokenize(",")
+        toks[LCase(part.Trim())] = true
+    end for
+    out = "|"
+    for each chip in genreChips()
+        for each alias in chip[1].Tokenize("|")
+            if toks.DoesExist(alias) then
+                out = out + chip[0] + "|"
+                exit for
+            end if
+        end for
+    end for
+    if out = "|" then return ""
+    return out
+end function
+
 function base() as String
     return "https://raw.githubusercontent.com/fcleal00/greedy-iptv/main/playlists/"
 end function
@@ -68,7 +99,7 @@ sub load()
                         sh.HDPosterUrl = it.logo
                         sh.FHDPosterUrl = it.logo
                         sh.description = vodLine(it, true)
-                        sh.addFields({ kind: "series", key: "serie:" + it.show })
+                        sh.addFields({ kind: "series", key: "serie:" + it.show, gtags: genreTags(it.genre) })
                         shows[it.show] = sh
                     end if
                     ep = shows[it.show].createChild("ContentNode")
@@ -80,6 +111,8 @@ sub load()
                 end if
             end if
         end for
+        if s.kind = "vod" and s.t <> "Clipes" then sec.addFields({ chips: countChips(sec) })
+        if s.kind = "live" then sec.addFields({ chips: countTags(sec) })
         if sec.getChildCount() > 0 then
             root.appendChild(sec)
             if s.kind = "live" then nLive = nLive + sec.getChildCount() else nVod = nVod + sec.getChildCount()
@@ -146,7 +179,7 @@ function parseInf(inf as String) as Object
     it = {
         name: name, logo: get(a, "tvg-logo"), group: get(a, "group-title"), year: get(a, "tvg-year"),
         genre: get(a, "tvg-genre"), rating: get(a, "tvg-rating"), country: get(a, "tvg-country"),
-        artist: get(a, "tvg-artist"), show: "", tvgid: LCase(get(a, "tvg-id"))
+        artist: get(a, "tvg-artist"), show: "", tvgid: LCase(get(a, "tvg-id")), cats: get(a, "tvg-categories")
     }
     ' 📘 "Séries · Bonanza" / "Desenhos · Popeye" = episódio de uma série organizada ("Desenhos · Anos 30" não é série)
     sm = m.reShow.Match(it.group)
@@ -215,10 +248,22 @@ sub fill(node as Object, it as Object, fmt as String, kind as String)
             nk = simpleKey(it.name)
             if m.guide.names.DoesExist(nk) then gid = m.guide.names[nk] else gid = ""
         end if
-        node.addFields({ initials: initials(it.name), epg: gid, nowText: "" })
+        ' 📘 categorias do canal: o grupo da lista (ex.: Notícias) + as de tvg-categories (ex.: "Geral;Filmes")
+        tags = "|"
+        parts = [it.group]
+        for each x in it.cats.Tokenize(";")
+            parts.Push(x)
+        end for
+        for each cname in parts
+            cname = cname.Trim()
+            if cname <> "" and tags.Instr("|" + cname + "|") < 0 then tags = tags + cname + "|"
+        end for
+        if tags = "|" then tags = ""
+        node.addFields({ initials: initials(it.name), epg: gid, nowText: "", gtags: tags })
     else
         node.title = it.name
         node.description = vodLine(it, false)
+        node.addFields({ gtags: genreTags(it.genre) })
     end if
 end sub
 
@@ -293,9 +338,57 @@ function buildDiscover(d as Dynamic) as Object
                 end if
                 url = ""
                 if r.url <> invalid then url = r.url
-                n.addFields({ kind: "disc", key: "tmdb:" + r.t + r.id.ToStr(), overview: r.overview, prov: prov, playurl: url, greedy: (r.greedy <> invalid) })
+                yt = ""
+                if r.yt <> invalid then yt = r.yt
+                n.addFields({ kind: "disc", key: "tmdb:" + r.t + r.id.ToStr(), overview: r.overview, prov: prov, playurl: url, greedy: (r.greedy <> invalid), yt: yt })
             end for
         end if
     end for
     return root
+end function
+
+' 📘 countChips(seção): [["Todos", total], ["Comédia", 12], ...] só com os gêneros que existem na seção
+function countChips(sec as Object) as Object
+    n = sec.getChildCount()
+    out = [["Todos", n]]
+    for each chip in genreChips()
+        k = 0
+        tag = "|" + chip[0] + "|"
+        for i = 0 to n - 1
+            gt = sec.getChild(i).gtags
+            if gt <> invalid and gt.Instr(tag) >= 0 then k = k + 1
+        end for
+        if k > 0 then out.Push([chip[0], k])
+    end for
+    return out
+end function
+
+' 📘 countTags(seção de canais): as 11 categorias mais comuns, com a quantidade, depois de "Todos"
+function countTags(sec as Object) as Object
+    n = sec.getChildCount()
+    counts = {}
+    names = []
+    for i = 0 to n - 1
+        gt = sec.getChild(i).gtags
+        if gt <> invalid and gt <> "" then
+            for each tg in gt.Tokenize("|")
+                if counts.DoesExist(tg) then
+                    counts[tg] = counts[tg] + 1
+                else
+                    counts[tg] = 1
+                    names.Push(tg)
+                end if
+            end for
+        end if
+    end for
+    arr = []
+    for each nm in names
+        arr.Push({ name: nm, k: counts[nm] })
+    end for
+    arr.SortBy("k", "r")
+    out = [["Todos", n]]
+    for each a in arr
+        if out.Count() < 12 then out.Push([a.name, a.k])
+    end for
+    return out
 end function

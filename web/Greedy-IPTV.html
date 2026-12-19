@@ -295,6 +295,10 @@ dialog,.tmd{background:#3d070b;border-color:#ffffff26}
 #list.grid .ch.vod .ps{box-shadow:0 8px 24px #0008}
 .toast{background:#fff;color:#7a0d12}
 @media(max-width:640px){#clock{display:none}.logo{white-space:nowrap;font-size:19px}}
+dialog.trl{width:min(1100px,94vw);padding:0;background:#000;border:0;border-radius:14px;overflow:hidden}
+dialog.trl::backdrop{background:#000c}.trlbox{aspect-ratio:16/9}.trlbox iframe{width:100%;height:100%;border:0;display:block}
+dialog.trl .gx{position:absolute;top:10px;right:10px;z-index:2}
+.gp.now{background:#ffffff2e;border-color:#fff}.gp.now small{color:#fff}
 /* ---------- modo TV (APK) ---------- */
 .tvmode body{font-size:16px}
 .tvmode :focus{outline:none}
@@ -396,6 +400,7 @@ dialog,.tmd{background:#3d070b;border-color:#ffffff26}
  <div class="pane" id="p-file"><label for="iFile">Escolha um arquivo .m3u do aparelho</label><input class="f" id="iFile" type="file" accept=".m3u,.m3u8,.txt,audio/x-mpegurl,application/x-mpegurl"></div>
  <div class="saved" id="saved"></div>
 </dialog>
+<dialog class="trl" id="trl"><button class="btn gx" onclick="closeTrailer()" aria-label="Fechar">✕</button><div class="trlbox" id="trlBox"></div></dialog>
 <dialog class="tmd" id="tmd"><button class="btn gx" onclick="this.closest('dialog').close()" aria-label="Fechar">✕</button><div id="tmdBody"></div></dialog>
 <div class="toast" id="toast"></div>
 
@@ -5553,7 +5558,7 @@ function showEPG(){const box=$('#epg');if(!cur||cur.kind!=='live'){box.innerHTML
 
 /* ---------- Guia de TV (grade XMLTV) ---------- */
 const PXM=4,GSPAN=12*60;
-let gStart=0,gScope='all',gq='',gSel=null,gShown=120,reminders=store.get('reminders',[]);
+let lastGp=null,gStart=0,gScope='all',gq='',gSel=null,gShown=120,reminders=store.get('reminders',[]);
 function gRows(){const q=gq.toLowerCase(),end=gStart+GSPAN*6e4;
  return all.filter(c=>{const a=epgFor(c);if(!a.length)return false;
   if(gScope==='fav'&&!favs.has(c.url))return false;if(['BR','US'].includes(gScope)&&c.country!==gScope)return false;if(gScope==='INT'&&['BR','US'].includes(c.country))return false;
@@ -5583,14 +5588,14 @@ function guideHelp(){const bad=epgStatus.filter(x=>!x.ok);
  2. Ou adicione em Listas → Guia (XMLTV) um guia hospedado no GitHub (raw.githubusercontent.com ou *.github.io).<br>3. No app de iPhone essa limitação não existe.`}
 function scrollGuideToNow(){const g=$('#gGrid');g.scrollLeft=Math.max(0,(Date.now()-gStart)/6e4*PXM-90)}
 function openGuide(c){cat='guia';openSeries=null;gStart=0;gq='';$('#gq').value='';if(c){gScope='all';$('#gScope').value='all'}showView();renderGuide(c&&c.url);scrollGuideToNow()}
-function renderDetail(){const box=$('#gDet');if(!gSel){box.hidden=true;return}
+function renderDetail(){const box=$('#gDet');if(!gSel){box.hidden=true;if(IS_TV&&lastGp&&document.contains(lastGp))lastGp.focus();return}
  const c=all.find(x=>x.url===gSel.u),p=c&&epgFor(c)[gSel.i];if(!p){box.hidden=true;return}
  const now=Date.now(),live=p.s<=now&&p.e>now,fut=p.s>now,k=epgKey(c)+'|'+p.s,hasR=reminders.some(r=>r.k===k);
  box.hidden=false;
  box.innerHTML=`<button class="btn gx" id="gClose" aria-label="Fechar">✕</button>${p.img?`<img src="${esc(p.img)}" alt="" onerror="this.remove()">`:''}<div><div class="gmeta">${esc(c.name)} · ${dayLbl(p.s)} ${hm(p.s)}–${hm(p.e)} · ${Math.round((p.e-p.s)/6e4)} min${live?' · <b class="lv">AO VIVO</b>':''}</div>
   <h3>${esc(p.t)}</h3>${p.st||p.ep?`<div class="gmeta">${esc([p.ep,p.st].filter(Boolean).join(' · '))}</div>`:''}${p.c?.length||p.r?`<div class="gtags">${p.c.map(x=>`<span class="tag">${esc(x)}</span>`).join('')}${p.r?`<span class="tag">${esc(p.r)}</span>`:''}</div>`:''}
   ${p.d?`<p>${esc(p.d)}</p>`:''}<div class="gbtns"><button class="btn pri" id="gWatch">${live?'▶ Assistir agora':'▶ Assistir o canal'}</button>${tmdbCfg.key?'<button class="btn" id="gTmdb">🎬 Mais informações (TMDB)</button>':''}${fut?`<button class="btn" id="gRem">${hasR?'🔕 Cancelar lembrete':'🔔 Lembrar'}</button>`:''}</div></div>`;
- $('#gClose').onclick=()=>{gSel=null;renderDetail()};
+ $('#gClose').onclick=()=>{gSel=null;renderDetail()};if(IS_TV)setTimeout(()=>$('#gWatch').focus(),0);
  $('#gWatch').onclick=()=>{cat=catOf(c);gSel=null;showView();filter();play(c)};
  $('#gTmdb')?.addEventListener('click',async()=>{try{const m=await tmdbFindMulti(p.t);if(!m)return toast('Não achei esse programa no TMDB.');openTMDB(m,{play:()=>{cat=catOf(c);gSel=null;showView();filter();play(c)},playLabel:'▶ Assistir no canal'})}catch(e){toast('TMDB: '+e.message)}});
  $('#gRem')?.addEventListener('click',()=>{toggleReminder(c,p);renderGuide()});
@@ -5650,7 +5655,7 @@ async function openTMDB(m,opts={}){ /* opts: {play:fn,playLabel,episodes:fn} */
    <div class="gmeta">${esc(meta)}</div>${d.vote_count?`<div class="tvote">★ ${d.vote_average.toFixed(1)} <small>(${d.vote_count.toLocaleString('pt-BR')} votos)</small></div>`:''}
    ${d.tagline?`<p class="ttag">${esc(d.tagline)}</p>`:''}<p>${esc(d.overview||'Sem sinopse neste idioma.')}</p>
    ${dir.length?`<div class="gmeta"><b>Direção:</b> ${esc(dir.join(', '))}</div>`:''}${cast.length?`<div class="gmeta"><b>Elenco:</b> ${esc(cast.join(', '))}</div>`:''}
-   <div class="gbtns">${opts.play?`<button class="btn pri" id="tPlay">${esc(opts.playLabel||'▶ Assistir')}</button>`:''}${opts.episodes?`<button class="btn" id="tEps">Ver episódios</button>`:''}${trailer?`<a class="btn" href="https://www.youtube.com/watch?v=${esc(trailer.key)}" target="_blank" rel="noopener">🎞 Trailer</a>`:''}<a class="btn" href="https://www.themoviedb.org/${m.t}/${m.id}" target="_blank" rel="noopener">Abrir no TMDB</a></div>
+   <div class="gbtns">${opts.play?`<button class="btn pri" id="tPlay">${esc(opts.playLabel||'▶ Assistir')}</button>`:''}${opts.episodes?`<button class="btn" id="tEps">Ver episódios</button>`:''}${trailer?`<button class="btn" type="button" data-yt="${esc(trailer.key)}">🎞 Ver trailer</button>`:''}<a class="btn" href="https://www.themoviedb.org/${m.t}/${m.id}" target="_blank" rel="noopener">Abrir no TMDB</a></div>
   </div></div>
   <div class="tprov"><h4>Onde assistir legalmente · ${esc(tmdbCfg.region)}</h4>${mineHit?'<p class="lv">✓ Disponível em um dos seus serviços</p>':''}${prov||'<p class="note">Sem informação de onde assistir nesta região.</p>'}${wp?.link?`<a href="${esc(wp.link)}" target="_blank" rel="noopener">Ver todas as opções</a>`:''}<p class="note">Dados de onde assistir: JustWatch.</p></div>
   <div class="tattr"><img src="${TMDB_LOGO}" alt="TMDB"><span>${esc(TMDB_NOTICE)}</span></div>`;
@@ -5696,9 +5701,15 @@ const discKey=(list,query)=>query?'q:'+query:`${list}|${discProv}|${discMon}|${t
 /* 📘 discover.json (gerado por tools/tv_extras.py): Descobrir sem chave, útil na TV onde digitar a chave é difícil */
 let discJSON;
 async function loadDiscJSON(){const b=feedBase(greedyEntry());try{discJSON=b?JSON.parse(await getText(b+'discover.json')):null}catch{discJSON=null}if(mode()==='disc')filter()}
+/* 📘 trailer: no navegador abre o player do YouTube aqui mesmo; no app de TV Android abre o app YouTube da TV */
+function showTrailer(k){if(!k)return;
+ if(IS_TV&&GreedyTV.openUrl){try{GreedyTV.openUrl('https://www.youtube.com/watch?v='+k);return}catch(e){}}
+ $('#trlBox').innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(k)}?autoplay=1&rel=0&hl=pt-BR" title="Trailer" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;$('#trl').showModal()}
+function closeTrailer(){$('#trlBox').innerHTML='';$('#trl').close()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-yt]');if(b){e.preventDefault();showTrailer(b.dataset.yt)}});
 function openDiscInfo(r){$('#tmdBody').innerHTML=`<div class="tgrid">${r.poster?`<img class="tps" src="${TMDB_IMG}w342${esc(r.poster)}" alt="">`:'<span></span>'}<div><h3>${esc(r.name)}</h3><p class="gmeta">${r.vote?'★ '+r.vote.toFixed(1)+' · ':''}${r.year||''}</p><p>${esc(r.overview||'Sem sinopse.')}</p>
   <div class="tprov"><h4>Onde assistir legalmente · ${esc(discJSON.region||'')}</h4>${r.prov&&r.prov.length?`<p>${r.prov.map(esc).join(' · ')}</p>`:'<p class="note">Sem informação de onde assistir nesta região.</p>'}<p class="note">Dados: TMDB e JustWatch.</p></div>
-  ${r.url?'<button class="btn pri" id="djPlay">▶ Assistir grátis no Greedy</button>':r.greedy?'<p class="lv">✓ Grátis no Greedy: procure na aba Séries.</p>':''}</div></div>`;
+  <div class="gbtns">${r.url?'<button class="btn pri" id="djPlay">▶ Assistir grátis no Greedy</button>':''}${r.yt?`<button class="btn" type="button" data-yt="${esc(r.yt)}">🎞 Ver trailer</button>`:''}</div>${!r.url&&r.greedy?'<p class="lv">✓ Grátis no Greedy: procure na aba Séries.</p>':''}</div></div>`;
  $('#tmd').showModal();$('#djPlay')?.addEventListener('click',()=>{$('#tmd').close();const it=freeInGreedy(r.name,r.year,'movie');it?openVOD(it,true):play({kind:'vod',name:r.name,url:r.url,cat:'filmes'})})}
 async function loadDisc(k,list,query){const t=k==='series'?'tv':'movie',key=discKey(list,query);
  try{const [path,p]=query?[`search/${t}`,{query,include_adult:'false'}]:discParams(list,t);const j=await tmdb(path,{...p,page:1}),j2=query?{results:[]}:await tmdb(path,{...p,page:2});
@@ -5917,7 +5928,7 @@ $('#gPrev').onclick=()=>{gStart-=2*36e5;renderGuide()};$('#gNext').onclick=()=>{
 $('#gNow').onclick=()=>{gStart=0;renderGuide();scrollGuideToNow()};
 $('#gq').addEventListener('input',e=>{gq=e.target.value;renderGuide()});
 $('#gScope').onchange=e=>{gScope=e.target.value;gShown=120;renderGuide()};
-$('#gGrid').addEventListener('click',e=>{const p=e.target.closest('.gp');if(p){gSel={u:p.dataset.u,i:+p.dataset.i};return renderDetail()}
+$('#gGrid').addEventListener('click',e=>{const p=e.target.closest('.gp');if(p){lastGp=p;gSel={u:p.dataset.u,i:+p.dataset.i};return renderDetail()}
  const h=e.target.closest('.gch');if(h){const c=all.find(x=>x.url===h.dataset.u);if(c){cat=catOf(c);showView();filter();play(c)}}});
 $('#bEpgSave').onclick=()=>{xmltvCfg={def:$('#xDef').checked,pl:$('#xPl').checked,extra:$('#xUrls').value.split(/\s+/).map(x=>x.trim()).filter(x=>/^https?:\/\//.test(x))};store.set('xmltv',xmltvCfg);toast('Carregando guias…');loadEPG()};
 $('#srcsw').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;srcMode[cat]=b.dataset.s;openSeries=null;filter()});
@@ -5986,7 +5997,7 @@ if(IS_TV){
 }
 /* 📘 tvBack(): o botão Voltar do controle. Fecha o que estiver aberto; na tela inicial devolve false e o app sai. */
 window.tvBack=function(){
- const d=[...document.querySelectorAll('dialog[open]')].pop();if(d){d.close();return true}
+ const d=[...document.querySelectorAll('dialog[open]')].pop();if(d){if(d.id==='trl')closeTrailer();else d.close();return true}
  if(cat==='guia'&&gSel){gSel=null;renderDetail();return true}
  if(openSeries){openSeries=null;filter();return true}
  if(document.activeElement&&document.activeElement.matches('input')){document.activeElement.blur();$('.cat.on').focus();return true}

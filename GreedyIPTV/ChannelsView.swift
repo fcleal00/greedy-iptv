@@ -95,6 +95,19 @@ struct LiveListView: View {
             .filter { $0 != "Filmes" && $0 != "Séries" }
             .sorted { (Classifier.order.firstIndex(of: $0) ?? 99, $0) < (Classifier.order.firstIndex(of: $1) ?? 99, $1) }
     }
+    // 📘 canais da aba no país escolhido (antes do filtro de categoria) e quantos há em cada categoria
+    private var liveBase: [Channel] {
+        store.channels.filter { c in
+            cat.contains(c) && (country == "all" || (country == "INT" ? !["BR", "US"].contains(c.country) : c.country == country))
+        }
+    }
+    private var genreCounts: [VODListView.GenreCount] {
+        let base = liveBase
+        return genres.compactMap { g in
+            let n = base.filter { $0.belongs(to: g) }.count
+            return n > 0 ? VODListView.GenreCount(name: g, count: n) : nil
+        }
+    }
     private var items: [Channel] {
         var list = store.channels.filter { c in
             cat.contains(c) && (country == "all" || (country == "INT" ? !["BR", "US"].contains(c.country) : c.country == country))
@@ -138,22 +151,34 @@ struct LiveListView: View {
         }
         .searchable(text: $query, prompt: cat == .tv ? "Buscar canal ou programa" : "Buscar canal")
         .safeAreaInset(edge: .top) {
+          VStack(spacing: 0) {
+            // 📘 categorias dos canais (Notícias, Esportes, Infantil...) como botões, com a quantidade — igual ao app web
+            if cat == .tv && !genres.isEmpty {
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 6) {
+                        ForEach([VODListView.GenreCount(name: "all", count: liveBase.count)] + genreCounts) { g in
+                            Button { genre = g.name } label: {
+                                Text("\(g.name == "all" ? "Todos" : g.name) \(g.count)").font(.subheadline.weight(genre == g.name ? .semibold : .regular))
+                                    .padding(.horizontal, 12).padding(.vertical, 6)
+                                    .background(genre == g.name ? Color.white : Color.white.opacity(0.12), in: Capsule())
+                                    .foregroundStyle(genre == g.name ? Theme.red : Color.white)
+                            }.buttonStyle(.plain)
+                        }
+                    }.padding(.horizontal, 10).padding(.vertical, 6)
+                }
+            }
             HStack(spacing: 8) {
                 Picker("País", selection: $country) {
                     Text("Todos os países").tag("all"); Text("🇧🇷 Brasil").tag("BR"); Text("🇺🇸 EUA").tag("US"); Text("🌎 Outros países").tag("INT")
-                }
-                if cat == .tv {
-                    Picker("Gênero", selection: $genre) {
-                        Text("Todos os gêneros").tag("all")
-                        ForEach(genres, id: \.self) { Text($0).tag($0) }
-                    }
                 }
                 Picker("Ordenar", selection: $sortRaw) {
                     ForEach(LiveSort.allCases) { Text($0.label).tag($0.rawValue) }
                 }
             }
             .pickerStyle(.menu).font(.subheadline).frame(maxWidth: .infinity)
-            .padding(.vertical, 4).background(Theme.bar)
+            .padding(.vertical, 4)
+          }
+          .background(Theme.bar)
         }
         .onAppear { sortRaw = UserDefaults.standard.string(forKey: "greedy.sort.\(cat.rawValue)") ?? LiveSort.az.rawValue }
         .onChange(of: sortRaw) { _, v in UserDefaults.standard.set(v, forKey: "greedy.sort.\(cat.rawValue)") }

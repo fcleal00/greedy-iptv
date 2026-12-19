@@ -6,7 +6,7 @@ Roda na rotina diária, depois do guia (epg.xml) e dos metadados do TMDB. Grava 
                  {"generated": "...", "ids": {"canal": [[inicio, fim, "título"], ...]},
                   "names": {"nomecanal": "canal"}}
                  (inicio/fim em segundos desde 1970, UTC). O Roku não abre .gz nem XML grande; JSON pequeno sim.
-  discover.json  Descobrir: filmes e séries em alta no TMDB, com pôster, sinopse, nota e onde assistir
+  discover.json  Descobrir: filmes e séries em alta no TMDB, com pôster, sinopse, nota, trailer (YouTube) e onde assistir
                  legalmente na região (DISCOVER_REGION, padrão BR). Marca o que já existe grátis no Greedy.
                  Precisa do segredo TMDB_API_KEY (o mesmo do organizador); sem ele, só o guide.json é gerado.
 
@@ -127,10 +127,20 @@ def discover(folder):
                                 prov.append(p["provider_name"])
                 except Exception:
                     pass
+                # 📘 trailer: chave do vídeo no YouTube (prefere dublado/legendado em português, senão inglês)
+                yt = ""
+                try:
+                    vids = tmdb(f"/{t}/{r['id']}/videos", include_video_language="pt,en,null").get("results", [])
+                    vids = [v for v in vids if v.get("site") == "YouTube"]
+                    vids.sort(key=lambda v: (v.get("type") != "Trailer", v.get("iso_639_1") != "pt", not v.get("official")))
+                    if vids:
+                        yt = vids[0]["key"]
+                except Exception:
+                    pass
                 date = r.get("release_date") or r.get("first_air_date") or ""
                 it = {"id": r["id"], "t": t, "name": r.get("title") or r.get("name"), "year": int(date[:4]) if date[:4].isdigit() else 0,
                       "poster": r["poster_path"], "vote": round(r.get("vote_average") or 0, 1),
-                      "overview": (r.get("overview") or "")[:500], "prov": prov[:6]}
+                      "overview": (r.get("overview") or "")[:500], "prov": prov[:6], "yt": yt}
                 if t == "movie" and r["id"] in films:
                     it["url"] = films[r["id"]]
                 if t == "tv" and r["id"] in shows:
