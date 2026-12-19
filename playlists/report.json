@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-18T17:23:00+00:00",
-  "database_channels": 32259,
+  "generated_utc": "2026-12-19T10:00:21+00:00",
+  "database_channels": 32290,
   "sources": {
     "free-tv-br": {
       "ok": true,
@@ -17,45 +17,45 @@
     "iptv-org-br": {
       "ok": true,
       "url": "https://iptv-org.github.io/iptv/countries/br.m3u",
-      "entries": 415,
+      "entries": 410,
       "new_channels": 310
     },
     "iptv-org-us": {
       "ok": true,
       "url": "https://iptv-org.github.io/iptv/countries/us.m3u",
-      "entries": 1538,
-      "new_channels": 1233
+      "entries": 1539,
+      "new_channels": 1234
     },
     "iptv-org-movies": {
       "ok": true,
       "url": "https://iptv-org.github.io/iptv/categories/movies.m3u",
-      "entries": 772,
-      "new_channels": 355
+      "entries": 778,
+      "new_channels": 365
     },
     "iptv-org-series": {
       "ok": true,
       "url": "https://iptv-org.github.io/iptv/categories/series.m3u",
       "entries": 474,
-      "new_channels": 176
+      "new_channels": 180
     },
     "iptv-org-music": {
       "ok": true,
       "url": "https://iptv-org.github.io/iptv/categories/music.m3u",
-      "entries": 781,
-      "new_channels": 612
+      "entries": 779,
+      "new_channels": 614
     }
   },
   "adult_removed": 0,
   "duplicates_removed": 686,
   "invalid_links": 0,
   "unauthorised_removed": {
-    "ip": 506,
-    "pay": 105,
+    "ip": 486,
+    "pay": 108,
     "xtream": 0,
     "blocked": 0
   },
   "organizador": {
-    "ao_vivo": 2700,
+    "ao_vivo": 2717,
     "variantes_unidas": 11,
     "filmes": 0,
     "filmes_duplicados": 0,
@@ -67,23 +67,23 @@
     "clipes": 8,
     "clipes_duplicados": 0
   },
-  "greedy-all.m3u": 2700,
+  "greedy-all.m3u": 2717,
   "greedy-br.m3u": 318,
-  "greedy-us.m3u": 1340,
-  "greedy-world.m3u": 1042,
-  "greedy-filmes.m3u": 509,
-  "greedy-series.m3u": 338,
-  "greedy-clipes.m3u": 667,
+  "greedy-us.m3u": 1342,
+  "greedy-world.m3u": 1057,
+  "greedy-filmes.m3u": 519,
+  "greedy-series.m3u": 342,
+  "greedy-clipes.m3u": 669,
   "by_type": {
-    "Filmes": 470,
-    "Séries": 306,
+    "Filmes": 480,
+    "Séries": 310,
     "Infantil": 70,
     "Animação": 34,
     "Esportes": 65,
     "Notícias": 114,
     "Documentários": 40,
-    "Música": 656,
-    "Religioso": 135,
+    "Música": 658,
+    "Religioso": 136,
     "Clássicos": 28,
     "Comédia": 38,
     "Entretenimento": 132,
