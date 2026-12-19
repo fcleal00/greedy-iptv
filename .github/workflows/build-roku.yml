@@ -41,4 +41,3 @@ jobs:
           body: |
             Canal Roku (versão ${{ github.run_number }}). Instale pelo modo desenvolvedor do Roku: abra o
             endereço IP da TV no navegador, entre com rokudev e a sua senha, envie este zip e clique em Install.
-
