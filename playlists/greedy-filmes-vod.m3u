@@ -51,10 +51,10 @@ https://archive.org/download/new_adventures_of_tarzan/new_adventures_of_tarzan.m
 https://archive.org/download/royal_wedding/royal_wedding.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/cFqeRUmLdW00qmRvxXFOsRQ0mfj.jpg" group-title="Filmes · Anos 1930" tvg-license="http://creativecommons.org/publicdomain/mark/1.0/" tmdb-id="43870" tvg-year="1936" tvg-genre="Comédia, Romance, Drama" tvg-rating="5.4",Como Gosteis (1936)
 https://archive.org/download/AsYouLikeIt1936/AsYouLikeIt.mp4
-#EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/lB3HWR75hxSiuPtFdV1r14HM8a0.jpg" group-title="Filmes · Anos 1940" tvg-license="http://creativecommons.org/licenses/publicdomain/" tmdb-id="32574" tvg-year="1941" tvg-genre="Drama, Comédia, Romance" tvg-rating="7.3",Adorável Vagabundo (1941)
-https://archive.org/download/meet_john_doe/meet_john_doe.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/wXXA3s9tzRV7tgiFqhm7Nvu9W8B.jpg" group-title="Filmes · Anos 1930" tvg-license="http://creativecommons.org/licenses/publicdomain/" tmdb-id="22999" tvg-year="1939" tvg-genre="Comédia, Guerra" tvg-rating="6.4",Paixonite Aguda (1939)
 https://archive.org/download/TheFlyingDeuces/The_Flying_Deuces.mp4
+#EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/lB3HWR75hxSiuPtFdV1r14HM8a0.jpg" group-title="Filmes · Anos 1940" tvg-license="http://creativecommons.org/licenses/publicdomain/" tmdb-id="32574" tvg-year="1941" tvg-genre="Drama, Comédia, Romance" tvg-rating="7.3",Adorável Vagabundo (1941)
+https://archive.org/download/meet_john_doe/meet_john_doe.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/6OjGvHq7oOSkvlmC5akBxXcDMoR.jpg" group-title="Filmes · Anos 1930" tvg-license="http://creativecommons.org/licenses/publicdomain/" tmdb-id="26531" tvg-year="1939" tvg-genre="Família, Drama" tvg-rating="6.7",A Princesinha (1939)
 https://archive.org/download/little_princess/little_princess.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/tNF03oWEefF5dImf0uOt1QgYdew.jpg" group-title="Filmes · Anos 1940" tvg-license="http://creativecommons.org/licenses/publicdomain/" tmdb-id="25503" tvg-year="1949" tvg-genre="Thriller, Drama, Mistério" tvg-rating="6.1",Impact (1949)
@@ -151,6 +151,8 @@ https://archive.org/download/Hitch_Hiker/Hitch-Hiker.mp4
 https://archive.org/download/TheOver-the-HillGangRidesAgain/TheOver-the-HillGangRidesAgain.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/s5DnfWHGeCExlweIFF4JOHKyx3H.jpg" group-title="Filmes · Anos 1930" tvg-license="http://creativecommons.org/licenses/publicdomain/" tmdb-id="26860" tvg-year="1932" tvg-genre="Terror" tvg-rating="5.9",A Legião dos Mortos (1932)
 https://archive.org/download/white_zombie/white_zombie.mp4
+#EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/3aNlOIFlGOnIzxqvAWpgm5Sly1H.jpg" group-title="Filmes · Anos 1930" tvg-license="http://creativecommons.org/licenses/publicdomain/" tmdb-id="1994" tvg-year="1932" tvg-genre="Thriller, Aventura, Terror" tvg-rating="6.9",O Caçador de Vidas (1932)
+https://archive.org/download/TheMostDangerousGame/TheMostDangerousGame.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/pCJlvS7o6wJ6Xn8qZ5GkVJWpRMc.jpg" group-title="Filmes · Anos 1930" tvg-license="http://creativecommons.org/licenses/publicdomain/" tmdb-id="23590" tvg-year="1933" tvg-genre="Faroeste" tvg-rating="5.3",Na Trilha da Verdade (1933)
 https://archive.org/download/SagebrushTrail/SagebrushTrail.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/sPwQaghX0Z9SFooliPl4OiA5pcB.jpg" group-title="Filmes · Anos 1940" tvg-license="http://creativecommons.org/licenses/publicdomain/" tmdb-id="72010" tvg-year="1947" tvg-genre="Comédia" tvg-rating="6.3",Sing a Song of Six Pants (1947)
@@ -159,14 +161,12 @@ https://archive.org/download/sing_a_song_of_six_pants/sing_a_song_of_six_pants.m
 https://archive.org/download/private_snuffy_smith/private_snuffy_smith.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/gYTUVqqOA4HINuwKe46GEDMFnJh.jpg" group-title="Filmes · Anos 1950" tvg-license="http://creativecommons.org/licenses/publicdomain/" tmdb-id="23393" tvg-year="1956" tvg-genre="Comédia" tvg-rating="4.6",Rock! (1956)
 https://archive.org/download/rock_rock_rock/Rock_Rock_Rock.mp4
-#EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/3aNlOIFlGOnIzxqvAWpgm5Sly1H.jpg" group-title="Filmes · Anos 1930" tvg-license="http://creativecommons.org/licenses/publicdomain/" tmdb-id="1994" tvg-year="1932" tvg-genre="Thriller, Aventura, Terror" tvg-rating="6.9",O Caçador de Vidas (1932)
-https://archive.org/download/TheMostDangerousGame/TheMostDangerousGame.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/njaCpPyuem2QHBfPDROLY7MV8uy.jpg" group-title="Filmes · Anos 1970" tvg-license="http://creativecommons.org/licenses/publicdomain/" tmdb-id="68089" tvg-year="1975" tvg-genre="Faroeste" tvg-rating="3.0",Gone with the West (1975)
 https://archive.org/download/GonewiththeWest/GonewiththeWest.mp4
-#EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/pshb0QuZ0dflGwHkox4qt9COPYV.jpg" group-title="Filmes · Anos 1940" tvg-license="http://creativecommons.org/publicdomain/mark/1.0/" tmdb-id="61436" tvg-year="1946" tvg-genre="Crime, Drama" tvg-rating="5.6",Audácia de Criminoso (1946)
-https://archive.org/download/BehindGreenLights_high_Q_mp4/Behind_Green_Lights.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/zd5AtMoeIFQssha5iJaGF47QB65.jpg" group-title="Filmes" tvg-license="http://creativecommons.org/publicdomain/mark/1.0/" tmdb-id="1335874",The War of the Robots
 https://archive.org/download/WarOfTheRobots/WarOfTheRobots1978.mp4
+#EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/pshb0QuZ0dflGwHkox4qt9COPYV.jpg" group-title="Filmes · Anos 1940" tvg-license="http://creativecommons.org/publicdomain/mark/1.0/" tmdb-id="61436" tvg-year="1946" tvg-genre="Crime, Drama" tvg-rating="5.6",Audácia de Criminoso (1946)
+https://archive.org/download/BehindGreenLights_high_Q_mp4/Behind_Green_Lights.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/1SoQjbhbjWnqtbXWoZ4ha9qUBLz.jpg" group-title="Filmes · Anos 1930" tvg-license="http://creativecommons.org/licenses/publicdomain/" tmdb-id="89723" tvg-year="1939" tvg-genre="Comédia, Mistério, Crime" tvg-rating="4.9",Segure Este Gorila (1939)
 https://archive.org/download/the_gorilla/the_gorilla.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/psogkzcA2yOT0Tz669i0Lm1eZXM.jpg" group-title="Filmes · Anos 1950" tvg-license="http://creativecommons.org/licenses/publicdomain/" tmdb-id="18698" tvg-year="1952" tvg-genre="Comédia, Fantasia, Música" tvg-rating="5.7",Abbott & Costello e o Pé de Feijão (1952)
@@ -181,10 +181,10 @@ https://archive.org/download/girl_o_my_dreams/girl_o_my_dreams.mp4
 https://archive.org/download/Levoyagedanslalune/Le_voyage_dans_la_lune_A_trip_to_the_moon__Georges_Mlis_1902_512kb.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/2ROd0CeOM5cQP7rJdY81s0rdP5S.jpg" group-title="Filmes · Anos 1940" tvg-license="http://creativecommons.org/licenses/publicdomain/" tmdb-id="33079" tvg-year="1947" tvg-genre="Crime, Drama" tvg-rating="5.8",Mulher Caluniada (1947)
 https://archive.org/download/dishonored_lady/dishonored_lady.mp4
-#EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/lEMTwy0CM9rgpem1YPobdSLtHME.jpg" group-title="Filmes · Anos 1920" tvg-license="http://creativecommons.org/licenses/publicdomain/" tmdb-id="961" tvg-year="1926" tvg-genre="Comédia, Guerra, Romance" tvg-rating="7.9",A General (1926)
-https://archive.org/download/The_General_Buster_Keaton/The_General.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/xwf4n8tinAlU07WQd99xdrsbB9f.jpg" group-title="Filmes · Anos 1930" tvg-license="http://creativecommons.org/licenses/publicdomain/" tmdb-id="22612" tvg-year="1934" tvg-genre="Faroeste" tvg-rating="5.0",Sorte de Verdade (1934)
 https://archive.org/download/TheLuckyTexan/TheLuckyTexan.mp4
+#EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/lEMTwy0CM9rgpem1YPobdSLtHME.jpg" group-title="Filmes · Anos 1920" tvg-license="http://creativecommons.org/licenses/publicdomain/" tmdb-id="961" tvg-year="1926" tvg-genre="Comédia, Guerra, Romance" tvg-rating="7.9",A General (1926)
+https://archive.org/download/The_General_Buster_Keaton/The_General.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/fUZqTNinLruI6ZE7GQprY8t0Uwg.jpg" group-title="Filmes" tvg-license="http://creativecommons.org/licenses/publicdomain/" tmdb-id="22642" tvg-year="1959" tvg-genre="Comédia, Terror" tvg-rating="6.6",Um Balde de Sangue (1959)
 https://archive.org/download/ABucketofBlood/Bucket_1959.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/ixPm2F6ddHpVrQvCkNZeKT2sXP0.jpg" group-title="Filmes · Anos 1970" tvg-license="http://creativecommons.org/licenses/publicdomain/" tmdb-id="3030" tvg-year="1977" tvg-genre="Fantasia, Thriller, Ficção científica" tvg-rating="3.9",O Dia do Juízo Final (1977)
@@ -199,14 +199,14 @@ https://archive.org/download/BeatTheDevil1953/BeatTheDevil1954.mp4
 https://archive.org/download/MyManGodfrey1936/MyManGodfrey1936.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/r4kKls84ZXIyzIpla0G4cryqgA.jpg" group-title="Filmes · Anos 1930" tvg-license="http://creativecommons.org/licenses/publicdomain/" tmdb-id="22692" tvg-year="1937" tvg-genre="Drama, Romance" tvg-rating="7.2",Nasce Uma Estrela (1937)
 https://archive.org/download/AStarIsBorn/AStarIsBorn.mp4
-#EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/tqXs9OlNv09D3AIkl14Rlw9pTJT.jpg" group-title="Filmes · Anos 1960" tvg-license="http://creativecommons.org/licenses/publicdomain/" tmdb-id="27717" tvg-year="1961" tvg-genre="Ficção científica, Terror" tvg-rating="4.0",The Phantom Planet (1961)
-https://archive.org/download/Phantom_Planet/The_Phantom_Planet.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/sD0v5nxEoiRG3hwyL9OulUjNcBQ.jpg" group-title="Filmes · Anos 1930" tvg-license="http://creativecommons.org/licenses/publicdomain/" tmdb-id="40743" tvg-year="1936" tvg-genre="Faroeste" tvg-rating="5.2",Tenacidade (1936)
 https://archive.org/download/Winds_of_the_Wasteland/Winds_of_the_Wasteland.mp4
-#EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/1N1Xxc7KXRaw6Iqshr30rIAlD6Q.jpg" group-title="Filmes · Anos 1950" tvg-license="http://creativecommons.org/licenses/publicdomain/" tmdb-id="76399" tvg-year="1958" tvg-genre="Aventura, Romance, Drama" tvg-rating="3.2",She Gods of Shark Reef (1958)
-https://archive.org/download/she_gods_of_shark_reef/she_gods_of_shark_reef.mp4
+#EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/tqXs9OlNv09D3AIkl14Rlw9pTJT.jpg" group-title="Filmes · Anos 1960" tvg-license="http://creativecommons.org/licenses/publicdomain/" tmdb-id="27717" tvg-year="1961" tvg-genre="Ficção científica, Terror" tvg-rating="4.0",The Phantom Planet (1961)
+https://archive.org/download/Phantom_Planet/The_Phantom_Planet.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/9BBdps0PfYccltNvVJGq1siip4D.jpg" group-title="Filmes · Anos 1940" tvg-license="http://creativecommons.org/licenses/publicdomain/" tmdb-id="30162" tvg-year="1947" tvg-genre="Mistério, Thriller, Drama" tvg-rating="6.3",The Red House (1947)
 https://archive.org/download/TheRedHouse/The_Red_House.mp4
+#EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/1N1Xxc7KXRaw6Iqshr30rIAlD6Q.jpg" group-title="Filmes · Anos 1950" tvg-license="http://creativecommons.org/licenses/publicdomain/" tmdb-id="76399" tvg-year="1958" tvg-genre="Aventura, Romance, Drama" tvg-rating="3.2",She Gods of Shark Reef (1958)
+https://archive.org/download/she_gods_of_shark_reef/she_gods_of_shark_reef.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/8K2Xho8yK3bFGTCuZcc5Qo420dp.jpg" group-title="Filmes" tvg-license="http://creativecommons.org/licenses/publicdomain/" tmdb-id="113523" tvg-year="1972" tvg-genre="Ficção científica" tvg-rating="3.2",Doomsday Machine (1972)
 https://archive.org/download/DoomsdayMachine1972/DoomsdayMachine1972.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/aZCgQuRhDpWjjJgVYTDxWwcJ08i.jpg" group-title="Filmes · Anos 1930" tvg-license="http://creativecommons.org/licenses/publicdomain/" tmdb-id="23391" tvg-year="1933" tvg-genre="Ação, Faroeste" tvg-rating="5.3",Na Pista do Traidor (1933)
@@ -231,10 +231,10 @@ https://archive.org/download/road_to_happiness/road_to_happiness.mp4
 https://archive.org/download/Bird_of_Paradise_1932/BirdofParadise.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/y43Zv5TMVNxO7UBjjTgYcXXQlWn.jpg" group-title="Filmes · Anos 1970" tvg-license="http://creativecommons.org/licenses/publicdomain/" tmdb-id="21256" tvg-year="1971" tvg-genre="Comédia, Crime, Drama" tvg-rating="5.4",Morte Silenciosa (1971)
 https://archive.org/download/BorntoWin/BorntoWin.mp4
-#EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/qS0SsjfiER8RIEUjLiAVqhfZK4I.jpg" group-title="Filmes" tvg-license="http://creativecommons.org/licenses/publicdomain/" tmdb-id="70500" tvg-year="1983" tvg-genre="Aventura, Ficção científica, Ação" tvg-rating="3.6",Prisoners of the Lost Universe (1983)
-https://archive.org/download/PrisonersOfTheLostUniverse1983/PrisonersOfTheLostUniverse1983.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/nB3fVpM6JumgiyeuL59Ht1FfzI5.jpg" group-title="Filmes · Anos 1940" tvg-license="http://creativecommons.org/licenses/publicdomain/" tmdb-id="41355" tvg-year="1944" tvg-genre="Documentário, Guerra" tvg-rating="6.7",Memphis Belle: A Fortaleza Voadora (1944)
 https://archive.org/download/TheMemphisBelleAStoryofaFlyingFortress/Memphis.BelleTheA.Story.Of.A.Flying.Fortress.1944.mp4
+#EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/qS0SsjfiER8RIEUjLiAVqhfZK4I.jpg" group-title="Filmes" tvg-license="http://creativecommons.org/licenses/publicdomain/" tmdb-id="70500" tvg-year="1983" tvg-genre="Aventura, Ficção científica, Ação" tvg-rating="3.6",Prisoners of the Lost Universe (1983)
+https://archive.org/download/PrisonersOfTheLostUniverse1983/PrisonersOfTheLostUniverse1983.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/8UvxPDIet1qvhNrlwTJEkUysAZB.jpg" group-title="Filmes · Anos 1930" tvg-license="http://creativecommons.org/licenses/publicdomain/" tmdb-id="3596" tvg-year="1936" tvg-genre="Drama, Ficção científica" tvg-rating="6.4",Daqui a Cem Anos (1936)
 https://archive.org/download/things_to_come_ipod/thingstocome.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/i4SkM1rzBROLt9d33u0KGr2SVVm.jpg" group-title="Filmes · Anos 1940" tvg-license="http://creativecommons.org/licenses/publicdomain/" tmdb-id="28093" tvg-year="1942" tvg-genre="Drama, Guerra" tvg-rating="6.7",Nossa Alma (1942)
@@ -263,16 +263,16 @@ https://archive.org/download/Hemp_for_victory_1942/Hemp_for_victory_1942.mp4
 https://archive.org/download/last_of_the_mohicans_1920/last_of_the_mohicans_silent.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/bHy3xEV2wmeRQWVE8Ko3HdWxt97.jpg" group-title="Filmes · Anos 1940" tvg-license="http://creativecommons.org/licenses/publicdomain/" tmdb-id="18700" tvg-year="1946" tvg-genre="Música" tvg-rating="5.8",Quando as Nuvens Passam (1946)
 https://archive.org/download/till_the_clouds_roll_by/till_the_clouds_roll_by.mp4
-#EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/ob04WBnWebO8n4VZT09jYWKz8Hh.jpg" group-title="Filmes · Anos 1940" tvg-license="http://creativecommons.org/licenses/publicdomain/" tmdb-id="173397" tvg-year="1943" tvg-genre="Comédia, Música" tvg-rating="6.0",Miss London Ltd. (1943)
-https://archive.org/download/miss_london_ltd_1943/miss_london_ltd.mp4
-#EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/cr6HZiuYl733T5a7ekzXgS16hz.jpg" group-title="Filmes · Anos 1970" tvg-license="http://creativecommons.org/licenses/publicdomain/" tmdb-id="71944" tvg-year="1970" tvg-genre="Terror, Thriller, Cinema TV" tvg-rating="6.0",How Awful About Allan (1970)
-https://archive.org/download/HowAwfulAboutAllan/HowAwfulAboutAllan.mp4
-#EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/gWSCBumGDKZfzHkhYq2VTmM4Yy0.jpg" group-title="Filmes · Anos 1910" tvg-license="http://creativecommons.org/licenses/by-nc-nd/3.0/" tmdb-id="53759" tvg-year="1910" tvg-genre="Aventura, Fantasia" tvg-rating="5.4",O Mágico de Oz (1910)
-https://archive.org/download/The_Wonderful_Wizard_of_Oz/WonderfulWizardofOz1910.mp4
-#EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/74uJvU4zgGrsy9K3QU2W9UFppmE.jpg" group-title="Filmes · Anos 1930" tvg-license="http://creativecommons.org/licenses/publicdomain/" tmdb-id="18569" tvg-year="1939" tvg-genre="Comédia, Drama, Romance" tvg-rating="6.2",Made for Each Other (1939)
-https://archive.org/download/made_for_each_other_film/made_for_each_other.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/7aP8xAUCwVakayNApyXBNZ9dPiv.jpg" group-title="Filmes · Anos 1930" tvg-license="http://creativecommons.org/licenses/publicdomain/" tmdb-id="53622" tvg-year="1934" tvg-genre="Ação, Aventura, Faroeste" tvg-rating="4.8",O Homem de Utah (1934)
 https://archive.org/download/TheManFromUtah/TheManFromUtah.mp4
+#EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/ob04WBnWebO8n4VZT09jYWKz8Hh.jpg" group-title="Filmes · Anos 1940" tvg-license="http://creativecommons.org/licenses/publicdomain/" tmdb-id="173397" tvg-year="1943" tvg-genre="Comédia, Música" tvg-rating="6.0",Miss London Ltd. (1943)
+https://archive.org/download/miss_london_ltd_1943/miss_london_ltd.mp4
+#EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/gWSCBumGDKZfzHkhYq2VTmM4Yy0.jpg" group-title="Filmes · Anos 1910" tvg-license="http://creativecommons.org/licenses/by-nc-nd/3.0/" tmdb-id="53759" tvg-year="1910" tvg-genre="Aventura, Fantasia" tvg-rating="5.4",O Mágico de Oz (1910)
+https://archive.org/download/The_Wonderful_Wizard_of_Oz/WonderfulWizardofOz1910.mp4
+#EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/cr6HZiuYl733T5a7ekzXgS16hz.jpg" group-title="Filmes · Anos 1970" tvg-license="http://creativecommons.org/licenses/publicdomain/" tmdb-id="71944" tvg-year="1970" tvg-genre="Terror, Thriller, Cinema TV" tvg-rating="6.0",How Awful About Allan (1970)
+https://archive.org/download/HowAwfulAboutAllan/HowAwfulAboutAllan.mp4
+#EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/74uJvU4zgGrsy9K3QU2W9UFppmE.jpg" group-title="Filmes · Anos 1930" tvg-license="http://creativecommons.org/licenses/publicdomain/" tmdb-id="18569" tvg-year="1939" tvg-genre="Comédia, Drama, Romance" tvg-rating="6.2",Made for Each Other (1939)
+https://archive.org/download/made_for_each_other_film/made_for_each_other.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/hJIu073QhiXdxOYlmA07yNRPFRP.jpg" group-title="Filmes · Anos 1930" tvg-license="http://creativecommons.org/licenses/publicdomain/" tmdb-id="43850" tvg-year="1938" tvg-genre="Comédia, Romance" tvg-rating="5.9",O Divórcio da Madame X (1938)
 https://archive.org/download/Lady_X/The_Divorce_of_Lady_X_512kb.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/6S0waXu4haFamrSxRPKHQje0FKH.jpg" group-title="Filmes · Anos 1940" tvg-license="http://creativecommons.org/licenses/publicdomain/" tmdb-id="42186" tvg-year="1944" tvg-genre="Crime, Thriller, Terror" tvg-rating="5.4",Iman da Morte (1944)
@@ -283,12 +283,12 @@ https://archive.org/download/BlondeIce1948/BlondeIce1948.mp4
 https://archive.org/download/Jamaica_Inn/JAMAICA_INN.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/AaKgwkMQsi2f4U1xFEJgpgXth6R.jpg" group-title="Filmes · Anos 1970" tvg-license="http://creativecommons.org/licenses/publicdomain/" tmdb-id="22365" tvg-year="1975" tvg-genre="Faroeste" tvg-rating="2.9",Apache Blood (1975)
 https://archive.org/download/Apache_Blood/Apache_Blood.mp4
-#EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/y1SsJgRWqUpq23G2wkyD0fduiHS.jpg" group-title="Filmes · Anos 1940" tvg-license="http://creativecommons.org/licenses/publicdomain/" tmdb-id="23042" tvg-year="1948" tvg-genre="Comédia, Drama, Música" tvg-rating="5.2",Killer Diller (1948)
-https://archive.org/download/killer_diller/Killer_Diller.mp4
-#EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/l7bVLGopGoTwmuirB0WZdUc47ns.jpg" group-title="Filmes" tvg-license="http://creativecommons.org/publicdomain/mark/1.0/" tmdb-id="47508" tvg-year="1925" tvg-genre="Comédia, Família, Fantasia" tvg-rating="5.5",The Wizard of Oz (1925)
-https://archive.org/download/TheWizardOfOz1925/LarrySemonsWizardOfOzsilent1925.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/j9lucywDx3Q1Ww6UrWQpR7VnVDA.jpg" group-title="Filmes · Anos 1940" tvg-license="http://creativecommons.org/licenses/publicdomain/" tmdb-id="22354" tvg-year="1942" tvg-genre="Faroeste" tvg-rating="5.0",American Empire (1942)
 https://archive.org/download/american_empire/american_empire.mp4
+#EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/l7bVLGopGoTwmuirB0WZdUc47ns.jpg" group-title="Filmes" tvg-license="http://creativecommons.org/publicdomain/mark/1.0/" tmdb-id="47508" tvg-year="1925" tvg-genre="Comédia, Família, Fantasia" tvg-rating="5.5",The Wizard of Oz (1925)
+https://archive.org/download/TheWizardOfOz1925/LarrySemonsWizardOfOzsilent1925.mp4
+#EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/y1SsJgRWqUpq23G2wkyD0fduiHS.jpg" group-title="Filmes · Anos 1940" tvg-license="http://creativecommons.org/licenses/publicdomain/" tmdb-id="23042" tvg-year="1948" tvg-genre="Comédia, Drama, Música" tvg-rating="5.2",Killer Diller (1948)
+https://archive.org/download/killer_diller/Killer_Diller.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/blctsVWNJVlv8Zc4wWcgzlCFc28.jpg" group-title="Filmes · Anos 1950" tvg-license="http://creativecommons.org/licenses/publicdomain/" tmdb-id="23293" tvg-year="1953" tvg-genre="Ficção científica, Terror" tvg-rating="4.5",Fantasma do Espaço (1953)
 https://archive.org/download/Phantom_From_Space/Phantom_From_Space.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/wItHoVhFbwTuQg676RGS7Cx28iN.jpg" group-title="Filmes · Anos 1930" tvg-license="http://creativecommons.org/licenses/publicdomain/" tmdb-id="53111" tvg-year="1938" tvg-genre="Ação, Faroeste, Música" tvg-rating="4.9",Billy The Kid Returns (1938)
@@ -301,20 +301,20 @@ https://archive.org/download/UnknownWorld/UnknownWorld.mp4
 https://archive.org/download/hot_rod_girl_1956/hot_rod_girl.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/hrxiQaozAe20hzt9Eoc7A6yGyDt.jpg" group-title="Filmes · Anos 1930" tvg-license="http://creativecommons.org/licenses/publicdomain/" tmdb-id="204708" tvg-year="1936" tvg-genre="Faroeste" tvg-rating="7.2",The Border Patrolman (1936)
 https://archive.org/download/border_patrolman/border_patrolman.mp4
+#EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/qTlMQv1xnnuJha3vMa3LPH8QSxZ.jpg" group-title="Filmes · Anos 1940" tvg-license="http://creativecommons.org/licenses/publicdomain/" tmdb-id="29100" tvg-year="1946" tvg-genre="Thriller, Crime" tvg-rating="6.2",A Senda do Temor (1946)
+https://archive.org/download/TheChase_/TheChase.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/w4qQMlFKqhWVylbGfKKISwwjehf.jpg" group-title="Filmes · Anos 1930" tvg-license="http://creativecommons.org/licenses/publicdomain/" tmdb-id="130068" tvg-year="1936" tvg-genre="Animação, Comédia, Terror" tvg-rating="5.9",The Phantom Ship (1936)
 https://archive.org/download/phantom_ship/phantom_ship.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/6yU5PuyeXX7EHG5d1AdWMforNfn.jpg" group-title="Filmes · Anos 1960" tvg-license="http://creativecommons.org/licenses/publicdomain/" tmdb-id="27545" tvg-year="1959" tvg-genre="Ficção científica, Terror" tvg-rating="4.5",A Mulher Vespa (1959)
 https://archive.org/download/The_Wasp_Women/The_Wasp_Women.mp4
-#EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/qTlMQv1xnnuJha3vMa3LPH8QSxZ.jpg" group-title="Filmes · Anos 1940" tvg-license="http://creativecommons.org/licenses/publicdomain/" tmdb-id="29100" tvg-year="1946" tvg-genre="Thriller, Crime" tvg-rating="6.2",A Senda do Temor (1946)
-https://archive.org/download/TheChase_/TheChase.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/wP9qbLsIeHtdMBWdnSvPYHQpFj0.jpg" group-title="Filmes · Anos 1920" tvg-license="http://creativecommons.org/licenses/publicdomain/" tmdb-id="23282" tvg-year="1920" tvg-genre="Comédia" tvg-rating="7.9",Uma Semana (1920)
 https://archive.org/download/OneWeek/One_Week_512kb.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/uqu30x75SjsPNyDN0A5VedoEqyg.jpg" group-title="Filmes · Anos 1930" tvg-license="http://creativecommons.org/licenses/publicdomain/" tmdb-id="37650" tvg-year="1937" tvg-genre="Comédia, Romance" tvg-rating="6.3",Nada é Sagrado (1937)
 https://archive.org/download/NothingSacred/NothingSacred.mp4
-#EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/xqqWxMqVEXv03UAZTPBNSF4gdTm.jpg" group-title="Filmes · Anos 1950" tvg-license="http://creativecommons.org/licenses/publicdomain/" tmdb-id="155690" tvg-year="1957" tvg-genre="Drama, Faroeste, História" tvg-rating="5.4",Cavaleiros em Luta (1957)
-https://archive.org/download/raiders_of_old_california_ipod/raiders_of_old_california.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/1z4aPT9JntQbcALZ2X4Y5LROn4d.jpg" group-title="Filmes · Anos 1980" tvg-license="http://creativecommons.org/publicdomain/zero/1.0/" tmdb-id="21380" tvg-year="1980" tvg-genre="Terror, Ficção científica" tvg-rating="5.3",Virus (1980)
 https://archive.org/download/VirusFukkatsuNoHi1980/Virus_Fukkatsu_no_hi.mp4
+#EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/xqqWxMqVEXv03UAZTPBNSF4gdTm.jpg" group-title="Filmes · Anos 1950" tvg-license="http://creativecommons.org/licenses/publicdomain/" tmdb-id="155690" tvg-year="1957" tvg-genre="Drama, Faroeste, História" tvg-rating="5.4",Cavaleiros em Luta (1957)
+https://archive.org/download/raiders_of_old_california_ipod/raiders_of_old_california.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/uIRnzwocSpXNaRLrGYDsPAS1GYO.jpg" group-title="Filmes · Anos 1960" tvg-license="http://creativecommons.org/licenses/publicdomain/" tmdb-id="48202" tvg-year="1961" tvg-genre="Terror, Comédia" tvg-rating="3.7",Criaturas do Fundo do Mar (1961)
 https://archive.org/download/CreatureFromTheHauntedSea/CreatureFromTheHauntedSea.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/nwh98GnubZ7pRszZVvKkDVBAjmF.jpg" group-title="Filmes · Anos 1930" tvg-license="http://creativecommons.org/publicdomain/mark/1.0/" tmdb-id="239281" tvg-year="1937" tvg-genre="Drama, Ação" tvg-rating="4.5",Atlantic Flight (1937)
@@ -331,24 +331,24 @@ https://archive.org/download/private_buckaroo_ipod/private_buckaroo.mp4
 https://archive.org/download/ItSeemedLikeaGoodIdeaattheTimeMPEG2/ItSeemedLikeaGoodIdeaattheTime1976MillCreekRip.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/oWwAQrWp1X2PE1StaBGeFQjfZ8S.jpg" group-title="Filmes · Anos 1960" tvg-license="http://creativecommons.org/licenses/by/3.0/" tmdb-id="1657225",David and Goliath (1960)
 https://archive.org/download/PublicDomainAnsaFilmandBeaverChampionAttactionsDavidandGoliath1960/David_and_Goliath.mp4
-#EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/1lmk672uN88lT8W8wCD6xeWiUdX.jpg" group-title="Filmes · Anos 1940" tvg-license="http://creativecommons.org/licenses/publicdomain/" tmdb-id="44875" tvg-year="1941" tvg-genre="Comédia, Fantasia, Mistério" tvg-rating="6.5",A Volta do Fantasma (1941)
-https://archive.org/download/Topper_Returns_41/Topper_Returns_41.mp4
-#EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/jHg3CbnOAOEIwWjSNlYLOOJFC0Y.jpg" group-title="Filmes · Anos 1960" tvg-license="http://creativecommons.org/licenses/publicdomain/" tmdb-id="1429018" tvg-year="1970" tvg-genre="Ficção científica, Aventura, Fantasia",Attack of the Monsters (1970)
-https://archive.org/download/Attack_of_the_Monsters/Attack_of_the_Monsters.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/bU8bv4DmKj9aUJyxM0VrxPPcB1S.jpg" group-title="Filmes · Anos 1950" tvg-license="http://creativecommons.org/licenses/publicdomain/" tmdb-id="55601" tvg-year="1955" tvg-genre="Crime, Drama, Thriller" tvg-rating="5.0",The Big Bluff (1955)
 https://archive.org/download/big_bluff/big_bluff.mp4
-#EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/3m1pUOGi568pXGNO3pQYi9ko8JR.jpg" group-title="Filmes · Anos 1960" tvg-license="http://creativecommons.org/licenses/publicdomain/" tmdb-id="29103" tvg-year="1963" tvg-genre="Terror, Thriller" tvg-rating="6.4",The Sadist (1963)
-https://archive.org/download/The_Sadist/THE_SADIST.mp4
+#EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/1lmk672uN88lT8W8wCD6xeWiUdX.jpg" group-title="Filmes · Anos 1940" tvg-license="http://creativecommons.org/licenses/publicdomain/" tmdb-id="44875" tvg-year="1941" tvg-genre="Comédia, Fantasia, Mistério" tvg-rating="6.5",A Volta do Fantasma (1941)
+https://archive.org/download/Topper_Returns_41/Topper_Returns_41.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/wFlJKXPWf360M9b1088dHtEUutE.jpg" group-title="Filmes · Anos 1930" tvg-license="http://creativecommons.org/licenses/publicdomain/" tmdb-id="23280" tvg-year="1939" tvg-genre="Comédia, Crime, Mistério" tvg-rating="6.1",Nancy Drew... Reporter (1939)
 https://archive.org/download/nancy_drew_reporter/nancy_drew_reporter_512kb.mp4
-#EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/6wp0FpyQvYVphtUSvANiCarawop.jpg" group-title="Filmes · Anos 1950" tvg-license="http://creativecommons.org/licenses/publicdomain/" tmdb-id="28663" tvg-year="1950" tvg-genre="Thriller, Crime, Mistério" tvg-rating="6.8",Na Noite do Crime (1950)
-https://archive.org/download/Woman_on_the_Run/Woman_on_the_Run.mp4
+#EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/jHg3CbnOAOEIwWjSNlYLOOJFC0Y.jpg" group-title="Filmes · Anos 1960" tvg-license="http://creativecommons.org/licenses/publicdomain/" tmdb-id="1429018" tvg-year="1970" tvg-genre="Ficção científica, Aventura, Fantasia",Attack of the Monsters (1970)
+https://archive.org/download/Attack_of_the_Monsters/Attack_of_the_Monsters.mp4
+#EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/3m1pUOGi568pXGNO3pQYi9ko8JR.jpg" group-title="Filmes · Anos 1960" tvg-license="http://creativecommons.org/licenses/publicdomain/" tmdb-id="29103" tvg-year="1963" tvg-genre="Terror, Thriller" tvg-rating="6.4",The Sadist (1963)
+https://archive.org/download/The_Sadist/THE_SADIST.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/logz5iQ5GO5NTN4VOLTiF6T2NlZ.jpg" group-title="Filmes · Anos 1930" tvg-license="http://creativecommons.org/licenses/publicdomain/" tmdb-id="38107" tvg-year="1934" tvg-genre="Ação, Aventura, Faroeste" tvg-rating="4.5",Sombra de Sangue (1934)
 https://archive.org/download/The_Star_Packer/The_Star_Packer.mp4
-#EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/dDPX2AHyp3hkf5XIzOT8X9LgJKK.jpg" group-title="Filmes · Anos 1940" tvg-license="http://creativecommons.org/licenses/publicdomain/" tmdb-id="72007" tvg-year="1949" tvg-genre="Comédia" tvg-rating="5.9",Malice in the Palace (1949)
-https://archive.org/download/malice_in_the_palace/malice_in_the_palace.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/q3ny3hi22phjT9twbONNsHhZkhi.jpg" group-title="Filmes · Anos 1940" tvg-license="http://creativecommons.org/licenses/publicdomain/" tmdb-id="29998" tvg-year="1948" tvg-genre="Thriller, Terror" tvg-rating="6.2",O Incrível Senhor X (1948)
 https://archive.org/download/amazing_mr_x/amazing_mr_x.mp4
+#EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/6wp0FpyQvYVphtUSvANiCarawop.jpg" group-title="Filmes · Anos 1950" tvg-license="http://creativecommons.org/licenses/publicdomain/" tmdb-id="28663" tvg-year="1950" tvg-genre="Thriller, Crime, Mistério" tvg-rating="6.8",Na Noite do Crime (1950)
+https://archive.org/download/Woman_on_the_Run/Woman_on_the_Run.mp4
+#EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/dDPX2AHyp3hkf5XIzOT8X9LgJKK.jpg" group-title="Filmes · Anos 1940" tvg-license="http://creativecommons.org/licenses/publicdomain/" tmdb-id="72007" tvg-year="1949" tvg-genre="Comédia" tvg-rating="5.9",Malice in the Palace (1949)
+https://archive.org/download/malice_in_the_palace/malice_in_the_palace.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/nyeWPAfywDswd4Yt77nj3ZtgQEw.jpg" group-title="Filmes · Anos 1960" tvg-license="http://creativecommons.org/licenses/publicdomain/" tmdb-id="102151" tvg-year="1960" tvg-genre="Drama, Guerra" tvg-rating="5.4",Battle of Blood Island (1960)
 https://archive.org/download/BattleofBloodIsland/BattleofBloodIsland.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/lYlHNar1AUgdZY9iRUJ4Z8G4XxC.jpg" group-title="Filmes" tvg-license="http://creativecommons.org/publicdomain/mark/1.0/" tmdb-id="21159" tvg-year="1964" tvg-genre="Ficção científica, Drama, Terror" tvg-rating="6.6",Mortos que Matam (1964)
@@ -359,12 +359,12 @@ https://archive.org/download/jungle_man/jungle_man.mp4
 https://archive.org/download/AlicesWonderland/AlicesWonderland_512kb.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/zZMl17e7luk5st1zaVhObM35RV4.jpg" group-title="Filmes · Anos 1920" tvg-license="http://creativecommons.org/licenses/publicdomain/" tmdb-id="2972" tvg-year="1920" tvg-genre="Fantasia, Terror" tvg-rating="7.0",O Golem (1920)
 https://archive.org/download/TheGolem_893/TheGolem_512kb.mp4
+#EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/xg2lYQ05OJ0t7pI6ESV8d3zrydU.jpg" group-title="Filmes · Anos 1940" tvg-license="http://creativecommons.org/publicdomain/zero/1.0/" tmdb-id="596" tvg-year="1940" tvg-genre="Drama" tvg-rating="7.8",As Vinhas da Ira (1940)
+https://archive.org/download/the-grapes-of-wrath-1940/The%20Grapes%20Of%20Wrath%20%281940%29.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/tY614u7maz5vqs8CaisyXJiGrMG.jpg" group-title="Filmes · Anos 1960" tvg-license="http://creativecommons.org/publicdomain/mark/1.0/" tmdb-id="202487" tvg-year="1964" tvg-genre="Drama, Guerra" tvg-rating="5.3",Iron Angel (1964)
 https://archive.org/download/IronAngel/IronAngel.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/eq7mhEBLBvbbua2qRwvH0JjBpjF.jpg" group-title="Filmes · Anos 1940" tvg-license="http://creativecommons.org/licenses/publicdomain/" tmdb-id="138197" tvg-year="1947" tvg-genre="Comédia" tvg-rating="6.6",It's a Joke, Son! (1947)
 https://archive.org/download/its_a_joke_son/its_a_joke_son.mp4
-#EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/xg2lYQ05OJ0t7pI6ESV8d3zrydU.jpg" group-title="Filmes · Anos 1940" tvg-license="http://creativecommons.org/publicdomain/zero/1.0/" tmdb-id="596" tvg-year="1940" tvg-genre="Drama" tvg-rating="7.8",As Vinhas da Ira (1940)
-https://archive.org/download/the-grapes-of-wrath-1940/The%20Grapes%20Of%20Wrath%20%281940%29.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/9sPfawJsdTnlmdNmPHrsOA9bx2I.jpg" group-title="Filmes · Anos 1930" tvg-license="http://creativecommons.org/licenses/publicdomain/" tmdb-id="22614" tvg-year="1934" tvg-genre="Drama, Aventura" tvg-rating="7.0",O Pimpinela Escarlate (1934)
 https://archive.org/download/TheScarletPimpernel/TheScarletPimpernel.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/w6TsUyUROVcVnF8aLX69ZrPBpvn.jpg" group-title="Filmes · Anos 1940" tvg-license="http://creativecommons.org/licenses/publicdomain/" tmdb-id="242052" tvg-year="1946" tvg-genre="Mistério" tvg-rating="5.1",Flight to Nowhere (1946)
@@ -389,6 +389,8 @@ https://archive.org/download/KingSolomonsMines1937/KingSolomonsMines1937.mp4
 https://archive.org/download/calvary/calvary.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/8GON1VbZzWsuqO6gkmg60NIaosY.jpg" group-title="Filmes · Anos 1940" tvg-license="http://creativecommons.org/licenses/publicdomain/" tmdb-id="23110" tvg-year="1940" tvg-genre="Comédia" tvg-rating="6.1",Li'l Abner (1940)
 https://archive.org/download/lil_abner/lil_abner.mp4
+#EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/7ls64LquXB0nc5MkJFWyWaXlBLj.jpg" group-title="Filmes · Anos 1960" tvg-license="http://creativecommons.org/licenses/publicdomain/" tmdb-id="31655" tvg-year="1963" tvg-genre="Terror, Mistério" tvg-rating="5.2",Sombras do Terror (1963)
+https://archive.org/download/TheTerror/TheTerror.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/cjGgLJ2GViKy0bla8OfaAhOBAJw.jpg" group-title="Filmes · Anos 1940" tvg-license="http://creativecommons.org/publicdomain/mark/1.0/" tmdb-id="20408" tvg-year="1946" tvg-genre="Mistério, Crime, Thriller" tvg-rating="6.6",Noite Tenebrosa (1946)
 https://archive.org/download/TerrorByNight1946/TerrorByNight.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/pvAe5FiU2oCbmYiMwrXxEjkXzoX.jpg" group-title="Filmes · Anos 1940" tvg-license="http://creativecommons.org/licenses/publicdomain/" tmdb-id="23340" tvg-year="1947" tvg-genre="Aventura" tvg-rating="3.2",Queen of the Amazons (1947)
@@ -399,8 +401,6 @@ https://archive.org/download/british_intelligence/british_intelligence_512kb.mp4
 https://archive.org/download/AliceInWonderland1915_503/AliceInWonderland-WithAudio_512kb.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/qBZdmWq4XdHeEIlfAOMRWzjzPkj.jpg" group-title="Filmes · Anos 1940" tvg-license="http://creativecommons.org/licenses/publicdomain/" tmdb-id="18648" tvg-year="1948" tvg-genre="Faroeste" tvg-rating="5.3",Under California Stars (1948)
 https://archive.org/download/under_california_stars/under_california_stars.mp4
-#EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/7ls64LquXB0nc5MkJFWyWaXlBLj.jpg" group-title="Filmes · Anos 1960" tvg-license="http://creativecommons.org/licenses/publicdomain/" tmdb-id="31655" tvg-year="1963" tvg-genre="Terror, Mistério" tvg-rating="5.2",Sombras do Terror (1963)
-https://archive.org/download/TheTerror/TheTerror.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/lfwdZE4JQLgXbNfQmER25RY1Knv.jpg" group-title="Filmes · Anos 1940" tvg-license="http://creativecommons.org/licenses/publicdomain/" tmdb-id="18703" tvg-year="1948" tvg-genre="Drama, Romance, Comédia" tvg-rating="6.1",Minha Secretária Favorita (1948)
 https://archive.org/download/my_dear_secretary/my_dear_secretary.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/xPeBA9EbyNyZA5el0pjp914dGAy.jpg" group-title="Filmes · Anos 1950" tvg-license="http://creativecommons.org/licenses/publicdomain/" tmdb-id="62722" tvg-year="1952" tvg-genre="Crime, Mistério" tvg-rating="6.4",The Green Glove (1952)
