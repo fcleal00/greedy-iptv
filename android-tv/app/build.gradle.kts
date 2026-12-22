@@ -11,7 +11,7 @@ plugins {
 }
 
 val runNumber = (System.getenv("VERSION_CODE") ?: "1").toInt()
-val keystore: String? = System.getenv("KEYSTORE_FILE")
+val keystore: String? = System.getenv("KEYSTORE_FILE")?.takeIf { it.isNotBlank() }  // vazio = chave temporária
 
 android {
     namespace = "com.fredleal.greedytv"
