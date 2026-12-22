@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-22T11:32:35+00:00",
-  "database_channels": 32303,
+  "generated_utc": "2026-12-22T22:07:36+00:00",
+  "database_channels": 32291,
   "sources": {
     "free-tv-br": {
       "ok": true,
@@ -23,20 +23,20 @@
     "iptv-org-us": {
       "ok": true,
       "url": "https://iptv-org.github.io/iptv/countries/us.m3u",
-      "entries": 1555,
-      "new_channels": 1241
+      "entries": 1556,
+      "new_channels": 1244
     },
     "iptv-org-movies": {
       "ok": true,
       "url": "https://iptv-org.github.io/iptv/categories/movies.m3u",
-      "entries": 788,
-      "new_channels": 374
+      "entries": 789,
+      "new_channels": 375
     },
     "iptv-org-series": {
       "ok": true,
       "url": "https://iptv-org.github.io/iptv/categories/series.m3u",
-      "entries": 472,
-      "new_channels": 183
+      "entries": 473,
+      "new_channels": 184
     },
     "iptv-org-music": {
       "ok": true,
@@ -46,17 +46,17 @@
     }
   },
   "adult_removed": 0,
-  "duplicates_removed": 688,
+  "duplicates_removed": 691,
   "invalid_links": 0,
   "unauthorised_removed": {
-    "ip": 482,
+    "ip": 477,
     "pay": 109,
     "xtream": 0,
     "blocked": 0
   },
   "organizador": {
-    "ao_vivo": 2740,
-    "variantes_unidas": 11,
+    "ao_vivo": 2743,
+    "variantes_unidas": 13,
     "filmes": 0,
     "filmes_duplicados": 0,
     "series": 0,
@@ -67,24 +67,24 @@
     "clipes": 7,
     "clipes_duplicados": 0
   },
-  "greedy-all.m3u": 2740,
-  "greedy-br.m3u": 318,
-  "greedy-us.m3u": 1349,
-  "greedy-world.m3u": 1073,
-  "greedy-filmes.m3u": 531,
-  "greedy-series.m3u": 345,
+  "greedy-all.m3u": 2743,
+  "greedy-br.m3u": 317,
+  "greedy-us.m3u": 1351,
+  "greedy-world.m3u": 1075,
+  "greedy-filmes.m3u": 533,
+  "greedy-series.m3u": 347,
   "greedy-clipes.m3u": 673,
   "by_type": {
-    "Filmes": 492,
-    "Séries": 313,
-    "Infantil": 70,
+    "Filmes": 495,
+    "Séries": 314,
+    "Infantil": 71,
     "Animação": 34,
-    "Esportes": 67,
+    "Esportes": 68,
     "Notícias": 114,
     "Documentários": 42,
     "Música": 661,
-    "Religioso": 139,
-    "Clássicos": 28,
+    "Religioso": 138,
+    "Clássicos": 27,
     "Comédia": 38,
     "Entretenimento": 133,
     "Culinária": 15,
@@ -93,7 +93,7 @@
     "Ciência": 2,
     "Viagem": 11,
     "Cultura": 19,
-    "Negócios": 9,
+    "Negócios": 8,
     "Compras": 14,
     "Clima": 7,
     "Família": 7,
