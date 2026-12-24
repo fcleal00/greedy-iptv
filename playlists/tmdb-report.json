@@ -1,12 +1,12 @@
 {
   "greedy-desenhos-vod.m3u": {
     "com_metadados": 295,
-    "itens": 299,
-    "removidos_total": 4,
+    "itens": 295,
+    "removidos_total": 0,
     "removidos_falsos": 0,
-    "removidos_sem_poster": 1,
+    "removidos_sem_poster": 0,
     "removidos_ano_suspeito": 0,
-    "removidos_sem_tmdb": 3,
+    "removidos_sem_tmdb": 0,
     "repetidos_entre_listas": 0,
     "removidos_link_morto": 0
   },
