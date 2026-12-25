@@ -44,14 +44,14 @@
     "removidos_link_morto": 0
   },
   "greedy-filmes-vod.m3u": {
-    "com_metadados": 221,
+    "com_metadados": 220,
     "itens": 299,
-    "removidos_total": 78,
+    "removidos_total": 79,
     "removidos_falsos": 0,
     "removidos_sem_poster": 8,
     "removidos_ano_suspeito": 2,
-    "removidos_sem_tmdb": 68,
-    "repetidos_entre_listas": 17,
+    "removidos_sem_tmdb": 69,
+    "repetidos_entre_listas": 16,
     "removidos_link_morto": 0
   },
   "greedy-loc-vod.m3u": {
@@ -93,5 +93,5 @@
   "greedy-extra-clipes-vod.m3u": {
     "removidos_link_morto": 0
   },
-  "consultas_tmdb": 2
+  "consultas_tmdb": 6
 }
