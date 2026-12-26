@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-25T11:29:59+00:00",
-  "database_channels": 32309,
+  "generated_utc": "2026-12-26T10:57:30+00:00",
+  "database_channels": 32305,
   "sources": {
     "free-tv-br": {
       "ok": true,
@@ -23,8 +23,8 @@
     "iptv-org-us": {
       "ok": true,
       "url": "https://iptv-org.github.io/iptv/countries/us.m3u",
-      "entries": 1561,
-      "new_channels": 1246
+      "entries": 1562,
+      "new_channels": 1247
     },
     "iptv-org-movies": {
       "ok": true,
@@ -41,12 +41,12 @@
     "iptv-org-music": {
       "ok": true,
       "url": "https://iptv-org.github.io/iptv/categories/music.m3u",
-      "entries": 772,
+      "entries": 773,
       "new_channels": 614
     }
   },
   "adult_removed": 0,
-  "duplicates_removed": 692,
+  "duplicates_removed": 693,
   "invalid_links": 0,
   "unauthorised_removed": {
     "ip": 492,
@@ -55,7 +55,7 @@
     "blocked": 0
   },
   "organizador": {
-    "ao_vivo": 2699,
+    "ao_vivo": 2700,
     "variantes_unidas": 10,
     "filmes": 0,
     "filmes_duplicados": 0,
@@ -67,13 +67,13 @@
     "clipes": 7,
     "clipes_duplicados": 0
   },
-  "greedy-all.m3u": 2699,
+  "greedy-all.m3u": 2700,
   "greedy-br.m3u": 285,
-  "greedy-us.m3u": 1354,
+  "greedy-us.m3u": 1355,
   "greedy-world.m3u": 1060,
   "greedy-filmes.m3u": 517,
   "greedy-series.m3u": 350,
-  "greedy-clipes.m3u": 672,
+  "greedy-clipes.m3u": 673,
   "by_type": {
     "Filmes": 480,
     "Séries": 316,
@@ -82,7 +82,7 @@
     "Esportes": 72,
     "Notícias": 109,
     "Documentários": 40,
-    "Música": 659,
+    "Música": 660,
     "Religioso": 140,
     "Clássicos": 27,
     "Comédia": 38,

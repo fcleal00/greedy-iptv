@@ -55,14 +55,14 @@
     "removidos_link_morto": 0
   },
   "greedy-loc-vod.m3u": {
-    "com_metadados": 447,
-    "itens": 1200,
-    "removidos_total": 753,
-    "removidos_falsos": 17,
-    "removidos_sem_poster": 317,
-    "removidos_ano_suspeito": 1,
-    "removidos_sem_tmdb": 418,
-    "repetidos_entre_listas": 7,
+    "com_metadados": 390,
+    "itens": 440,
+    "removidos_total": 50,
+    "removidos_falsos": 0,
+    "removidos_sem_poster": 2,
+    "removidos_ano_suspeito": 0,
+    "removidos_sem_tmdb": 48,
+    "repetidos_entre_listas": 0,
     "removidos_link_morto": 0
   },
   "greedy-series-vod.m3u": {
@@ -93,5 +93,5 @@
   "greedy-extra-clipes-vod.m3u": {
     "removidos_link_morto": 0
   },
-  "consultas_tmdb": 6
+  "consultas_tmdb": 2
 }

@@ -1,8 +1,6 @@
 #EXTM3U
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/1ZXwutS9zpiAdlAwAD71eIbn6js.jpg" group-title="Library of Congress" tmdb-id="175018" tvg-year="1919" tvg-genre="Animação, Comédia" tvg-rating="5.6",Dud Leaves Home (1919)
 https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00008602/00008602.mp4
-#EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/bjXsFirVP0lgLtIwaDishnk8O0v.jpg" group-title="Library of Congress" tmdb-id="1492804" tvg-year="1917" tvg-genre="Documentário",1917 (1917)
-https://tile.loc.gov/storage-services/service/mbrs/ntscrm/01244991/01244991.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/pNgjLnCQ4fHnSenPjN0utPnaY4H.jpg" group-title="Library of Congress" tmdb-id="1492806" tvg-year="1917" tvg-genre="Documentário",Women suffragettes visit TR at Sagamore [1917] (1917)
 https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00012917/00012917.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/AiqhNuFzx2eFR0M6u37PsFsEFAw.jpg" group-title="Library of Congress" tmdb-id="566893" tvg-year="1907" tvg-genre="Documentário",Jamestown Exposition (1907)
@@ -13,16 +11,8 @@ https://tile.loc.gov/storage-services/service/mbrs/ntscrm/01244970/01244970.mp4
 https://tile.loc.gov/storage-services/service/mbrs/ntscrm/01958314/01958314.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/erm8dvRGamIOqF4Kw0OQsih2edW.jpg" group-title="Library of Congress" tmdb-id="1492751" tvg-year="1919" tvg-genre="Documentário",TR Jr. with group of sailors and soldiers (1919)
 https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00012892/00012892.mp4
-#EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/eVHogc0IBTk7okxxGjqNoVumoBp.jpg" group-title="Library of Congress" tmdb-id="1492798" tvg-year="1917" tvg-genre="Documentário",1917 (1917)
-https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00012923/00012923.mp4
-#EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/28QNTnpB9jxPCcgJiyxlqolxDxI.jpg" group-title="Library of Congress" tmdb-id="1492775" tvg-year="1918" tvg-genre="Documentário",Montana [1918] (1918)
-https://tile.loc.gov/storage-services/service/mbrs/ntscrm/01816177/01816177.mp4
-#EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/srHnBkkmEQmnBOkFYyGhIthun30.jpg" group-title="Library of Congress" tmdb-id="1492790" tvg-year="1917" tvg-genre="Documentário",1917 (1917)
-https://tile.loc.gov/storage-services/service/mbrs/ntscrm/01244989/01244989.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/wJJ1ucFpIWktujYENRgLcr2eFma.jpg" group-title="Library of Congress" tmdb-id="195725" tvg-year="1901" tvg-genre="Documentário" tvg-rating="4.6",President McKinley Reviewing the Troops at the Pan-American Exposition (1901)
 https://tile.loc.gov/storage-services/service/mbrs/ntscrm/01889216/01889216.mp4
-#EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/3oxPeSelDfmgTbsTahtZxXppO3g.jpg" group-title="Library of Congress" tmdb-id="567043" tvg-year="1903" tvg-genre="Documentário" tvg-rating="5.5",Pekin (1903)
-https://tile.loc.gov/storage-services/service/mbrs/ntscrm/01833346/01833346.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/ugZwqPGLX6O96od5ugac1ZlIF1b.jpg" group-title="Library of Congress" tmdb-id="174200" tvg-year="1915" tvg-rating="6.5",The Voice of the Violin (1915)
 https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00016611/00016611.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/pQscI8LjNpAJYOH6CBM37OKOy07.jpg" group-title="Library of Congress" tmdb-id="175519" tvg-year="1922" tvg-genre="Documentário" tvg-rating="9.0",A Day with Thomas A. Edison (1922)
@@ -75,8 +65,6 @@ https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00000630/00000630.mp4
 https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00179897/00179897.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/nJgukfygTrVswyAdFwN3RHP7r1S.jpg" group-title="Library of Congress" tmdb-id="189807" tvg-year="1896" tvg-genre="Documentário" tvg-rating="4.1",Mounted Police Charge (1896)
 https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00180348/00180348.mp4
-#EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/hlHE0oSgNxQ15AfTlkfESt8XdHO.jpg" group-title="Library of Congress" tmdb-id="356155" tvg-year="1894" tvg-genre="Comédia" tvg-rating="5.0",No. 2 (1894)
-https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00180327/00180327.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/gRyzKd6thFLORRGUCW3BMU98U0g.jpg" group-title="Library of Congress" tmdb-id="159895" tvg-year="1894" tvg-genre="Documentário" tvg-rating="4.8",Corbett e Courtney Antes do Cinetógrafo (1894)
 https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00049242/00049242.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/y13SmYQfRP5hajFgHrsPzWoArO7.jpg" group-title="Library of Congress" tmdb-id="189810" tvg-year="1896" tvg-genre="Documentário" tvg-rating="4.2",The Morning Alarm (1896)
@@ -95,8 +83,6 @@ https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00063365/00063365.mp4
 https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00007929/00007929.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/5xBl06oNTwfaWXe2Jh8Cse1IpR1.jpg" group-title="Library of Congress" tmdb-id="146737" tvg-year="1916" tvg-genre="Comédia, Animação" tvg-rating="5.4",Krazy Kat and Ignatz Mouse at the Circus (1916)
 https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00046602/00046602.mp4
-#EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/bqC1SucuJk21G3A2C76Fa2tzWgH.jpg" group-title="Library of Congress" tmdb-id="47457" tvg-year="1916" tvg-genre="Comédia, Animação" tvg-rating="4.4",Bugologist (1916)
-https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00046601/00046601.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/52DuM95ClsLOBlQUQC7iHOCLFJN.jpg" group-title="Library of Congress" tmdb-id="146739" tvg-year="1916" tvg-genre="Romance, Comédia, Animação" tvg-rating="6.2",Krazy Kat Goes A-Wooing (1916)
 https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00046600/00046600.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/oPJRn2ldWCNLD6lsfpvIdEurkN.jpg" group-title="Library of Congress" tmdb-id="174525" tvg-year="1916" tvg-genre="Animação, Comédia" tvg-rating="6.2",Mr. Nobody Holme: He Buys a Jitney (1916)
@@ -115,10 +101,6 @@ https://tile.loc.gov/storage-services/service/mbrs/ntscrm/02028455/02028455.mp4
 https://tile.loc.gov/storage-services/service/mbrs/ntscrm/01488879/01488879.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/7euOeUrWsodqJiHX6zd3SGZoZxm.jpg" group-title="Library of Congress" tmdb-id="569691" tvg-year="1904" tvg-genre="História, Ação, Guerra" tvg-rating="4.7",Skirmish Between Russian and Japanese Advance Guards (1904)
 https://tile.loc.gov/storage-services/service/mbrs/ntscrm/01836867/01836867.mp4
-#EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/lvAg0w05RY8YODaHMknKQ48pNdn.jpg" group-title="Library of Congress" tmdb-id="453864" tvg-year="1903" tvg-genre="Documentário" tvg-rating="7.0",B.I. (1903)
-https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00144694/00144694.mp4
-#EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/mS1BxqVqQMTRlUp3FhJ2dD8etjk.jpg" group-title="Library of Congress" tmdb-id="106213" tvg-year="1917" tvg-genre="Animação" tvg-rating="6.3",000 B.C. (1917)
-https://tile.loc.gov/storage-services/service/mbrs/ntscrm/02613312/02613312.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/x4hs14VdqYeo0wM2YQjC5zGIRfd.jpg" group-title="Library of Congress" tmdb-id="420341" tvg-year="1912" tvg-genre="Documentário" tvg-rating="5.8",The Titanic Disaster (1912)
 https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00010872/00010872.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/ghOzclxEAD8ESpFBEdOrDfZcz7y.jpg" group-title="Library of Congress" tmdb-id="928821" tvg-year="1912" tvg-genre="Faroeste, História" tvg-rating="6.0",The Life of Buffalo Bill (1912)
@@ -141,8 +123,6 @@ https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00045722/00045722.mp4
 https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00047160/00047160.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/mZ9LKmnLlpeD6QyDg1tve19dTgJ.jpg" group-title="Library of Congress" tmdb-id="195096" tvg-year="1897" tvg-rating="3.5",S.S. 'Coptic' at Dock (1897)
 https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00047148/00047148.mp4
-#EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/jS0nVjT416DJ69wPbThLkGxk5P1.jpg" group-title="Library of Congress" tmdb-id="195120" tvg-year="1897" tvg-genre="Documentário" tvg-rating="4.8",Chicago (1897)
-https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00047111/00047111.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/2lapA3uWxJRlXDa744fP3KLPPo7.jpg" group-title="Library of Congress" tmdb-id="195109" tvg-year="1897" tvg-genre="Documentário" tvg-rating="4.3",Hotel Del Monte (1897)
 https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00047177/00047177.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/5L44XeRoyqHphgzhiTpwXNqIAsV.jpg" group-title="Library of Congress" tmdb-id="231691" tvg-year="1897" tvg-rating="3.5",S.S. 'Queen' Loading (1897)
@@ -159,22 +139,16 @@ https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00045671/00045671.mp4
 https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00047150/00047150.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/jKzg2hxfe3NjvArQ3DLcX00U0kA.jpg" group-title="Library of Congress" tmdb-id="195236" tvg-year="1898" tvg-genre="Documentário" tvg-rating="4.1",Hockey Match on the Ice (1898)
 https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00046760/00046760.mp4
-#EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/qCzVDkSG6e56yNXysFWz2zaQ9Ka.jpg" group-title="Library of Congress" tmdb-id="195256" tvg-year="1898" tvg-rating="4.2",Florida (1898)
-https://tile.loc.gov/storage-services/service/mbrs/ntscrm/01905956/01905956.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/33c0rmNOp1ZwlPz9hBtVtlPzYky.jpg" group-title="Library of Congress" tmdb-id="195094" tvg-year="1897" tvg-rating="3.7",S.S. 'Coptic' in the Harbor (1897)
 https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00047149/00047149.mp4
-#EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/p6dHSRMzcARPEKNFiGuLZaYgdCi.jpg" group-title="Library of Congress" tmdb-id="195117" tvg-year="1897" tvg-genre="Documentário" tvg-rating="4.5",Northern Pacific Railroad (1897)
+#EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/p6dHSRMzcARPEKNFiGuLZaYgdCi.jpg" group-title="Library of Congress" tmdb-id="195117" tvg-year="1897" tvg-genre="Documentário" tvg-rating="4.5",Fast mail, Northern Pacific Railroad (1897)
 https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00047115/00047115.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/9UaogSjzVgTbt5PL3aY975SF5Lo.jpg" group-title="Library of Congress" tmdb-id="193396" tvg-year="1898" tvg-genre="Guerra" tvg-rating="4.5",Shooting Captured Insurgents (1898)
 https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00048496/00048496.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/fSCC43pqkbwo3YxRdPadGuEZyyu.jpg" group-title="Library of Congress" tmdb-id="195129" tvg-year="1897" tvg-genre="Documentário" tvg-rating="4.2",Waterfall in the Catskills (1897)
 https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00047166/00047166.mp4
-#EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/zkOsRVUVYm9042yYPQHnQixMDU3.jpg" group-title="Library of Congress" tmdb-id="195081" tvg-year="1897" tvg-genre="Documentário" tvg-rating="4.0",no. 9 (1897)
-https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00047128/00047128.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/b27UDRQtBQe2YI5oPYXiDxScd1Z.jpg" group-title="Library of Congress" tmdb-id="195088" tvg-year="1897" tvg-genre="Documentário" tvg-rating="4.1",Launch of Life Boat (1897)
 https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00045670/00045670.mp4
-#EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/cv73rIGB6JoQbcecxVvfGQ2rwf7.jpg" group-title="Library of Congress" tmdb-id="195142" tvg-year="1897" tvg-rating="4.8",Chicago Stockyards (1897)
-https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00047153/00047153.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/jpKFJIN9DuaB9VEY5tJc3JeBkMv.jpg" group-title="Library of Congress" tmdb-id="195100" tvg-year="1897" tvg-rating="4.6",Racing at Sheepshead Bay (1897)
 https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00047145/00047145.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/76vJ8V5OrwVIRAhyCE7ScFTRfbH.jpg" group-title="Library of Congress" tmdb-id="550931" tvg-year="1897" tvg-genre="Documentário" tvg-rating="5.2",The Sea Lions' Home (1897)
@@ -223,8 +197,6 @@ https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00049345/00049345.mp4
 https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00048458/00048458.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/io6aa6ymij4bNoKUD2Tj01wlTPF.jpg" group-title="Library of Congress" tmdb-id="190711" tvg-year="1903" tvg-genre="Comédia" tvg-rating="4.6",Street Car Chivalry (1903)
 https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00179830/00179830.mp4
-#EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/kVLMMBxbqqP05loaYpLFJqQ6dPo.jpg" group-title="Library of Congress" tmdb-id="195183" tvg-year="1898" tvg-rating="4.6",Taken from Train (1898)
-https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00048494/00048494.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/5VynNZFi2S8fBgYCiQDi4U9E7ni.jpg" group-title="Library of Congress" tmdb-id="195230" tvg-year="1898" tvg-genre="Comédia" tvg-rating="3.9",Cake Walk (1898)
 https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00046285/00046285.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/dUmEXb2trAeLV0ru2Gu1hTY6pLF.jpg" group-title="Library of Congress" tmdb-id="195138" tvg-year="1903" tvg-genre="Documentário" tvg-rating="4.3",Comedy Cake Walk (1903)
@@ -237,14 +209,10 @@ https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00064190/00064190.mp4
 https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00048497/00048497.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/xQnD1bf72la2uOFwjK2ybC6kMZp.jpg" group-title="Library of Congress" tmdb-id="195669" tvg-year="1901" tvg-genre="Comédia" tvg-rating="4.7",The Tramp's Unexpected Skate (1901)
 https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00047543/00047543.mp4
-#EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/oARzau2tdoqxxRDzc29iWU0fZSL.jpg" group-title="Library of Congress" tmdb-id="193395" tvg-year="1898" tvg-rating="3.9",Cuba (1898)
-https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00013127/00013127.mp4
-#EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/kyaLoHAHXRGSUykXw1VLVciMbyk.jpg" group-title="Library of Congress" tmdb-id="634551" tvg-year="1898" tvg-genre="Documentário" tvg-rating="4.0",U.S. Battleship 'Kentucky' (1898)
+#EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/kyaLoHAHXRGSUykXw1VLVciMbyk.jpg" group-title="Library of Congress" tmdb-id="634551" tvg-year="1898" tvg-genre="Documentário" tvg-rating="4.0",Launch, U.S. Battleship 'Kentucky' (1898)
 https://tile.loc.gov/storage-services/service/mbrs/ntscrm/01800713/01800713.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/5hveUwDmDxCp2XI0iWUzavgyx7U.jpg" group-title="Library of Congress" tmdb-id="178720" tvg-year="1903" tvg-genre="Documentário" tvg-rating="5.0",From Show Girl to Burlesque Queen (1903)
 https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00046316/00046316.mp4
-#EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/n4zgr2FfHHU8zJkXn7NHB6ASzrU.jpg" group-title="Library of Congress" tmdb-id="231973" tvg-year="1903" tvg-genre="Documentário" tvg-rating="4.6",U.S.P.O. (1903)
-https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00060845/00060845.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/eZlq28vpn7IkTBnuZh46cShIhYu.jpg" group-title="Library of Congress" tmdb-id="629833" tvg-year="1899" tvg-genre="Documentário" tvg-rating="5.0",Ladies' Saddle Horses (1899)
 https://tile.loc.gov/storage-services/service/mbrs/ntscrm/02288123/02288123.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/vBy6CsvnaHjC6zAhDS4e1FxBRhj.jpg" group-title="Library of Congress" tmdb-id="190691" tvg-year="1903" tvg-genre="Comédia" tvg-rating="5.5",What Happened in the Tunnel (1903)
@@ -261,14 +229,8 @@ https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00045710/00045710.mp4
 https://tile.loc.gov/storage-services/service/mbrs/ntscrm/02140146/02140146.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/j6UtP5h7fKOwcxEVm34jK8NEPmP.jpg" group-title="Library of Congress" tmdb-id="195310" tvg-year="1899" tvg-genre="Comédia" tvg-rating="4.9",Three Acrobats (1899)
 https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00046351/00046351.mp4
-#EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/mlxDnwrpjfT3nGZb2elcGgTbCki.jpg" group-title="Library of Congress" tmdb-id="163090" tvg-year="1899" tvg-genre="Comédia" tvg-rating="5.2",No. 2 (1899)
-https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00046281/00046281.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/kqCjE3yfMcUPe7ulxyRSlPnzjbs.jpg" group-title="Library of Congress" tmdb-id="195358" tvg-year="1899" tvg-genre="Documentário, Guerra" tvg-rating="3.8",U.S. Troops and Red Cross in the Trenches Before Caloocan (1899)
 https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00047162/00047162.mp4
-#EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/hG8r7WCermEhVa5Ld1FnZOWpFDJ.jpg" group-title="Library of Congress" tmdb-id="635645" tvg-year="1903" tvg-genre="Documentário" tvg-rating="4.0",U.S.P.O. (1903)
-https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00051991/00051991.mp4
-#EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/5AliIk0SGvtUAwTDTOnfYbny3g3.jpg" group-title="Library of Congress" tmdb-id="231982" tvg-year="1903" tvg-genre="Documentário" tvg-rating="5.0",U.S.P.O. (1903)
-https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00060834/00060834.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/3egotFVf3CLJLsyvnGYxOwxhr9r.jpg" group-title="Library of Congress" tmdb-id="615934" tvg-year="1902" tvg-genre="Documentário" tvg-rating="10.0",Scrambling for Eggs (1902)
 https://tile.loc.gov/storage-services/service/mbrs/ntscrm/02445326/02445326.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/g4rwZJ3oa96eUE4ftkTf9DyngML.jpg" group-title="Library of Congress" tmdb-id="195531" tvg-year="1900" tvg-genre="Comédia" tvg-rating="3.6",A Dull Razor (1900)
@@ -277,8 +239,6 @@ https://tile.loc.gov/storage-services/service/mbrs/ntscrm/01202843/01202843.mp4
 https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00047123/00047123.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/4DzDcLodDRCMd4webyvt4MkYZ2.jpg" group-title="Library of Congress" tmdb-id="487458" tvg-year="1910" tvg-genre="Comédia" tvg-rating="5.3",All on Account of the Milk (1910)
 https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00010908/00010908.mp4
-#EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/d92OQq20zAS0sqhkcI72S92qyzD.jpg" group-title="Library of Congress" tmdb-id="232165" tvg-year="1904" tvg-genre="Documentário" tvg-rating="4.5",Missouri Commission (1904)
-https://tile.loc.gov/storage-services/service/mbrs/ntscrm/01925370/01925370.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/pl8T81EYCYmWR44fi8fre9rnDuC.jpg" group-title="Library of Congress" tmdb-id="195561" tvg-year="1900" tvg-genre="Documentário" tvg-rating="5.5",Champs de Mars (1900)
 https://tile.loc.gov/storage-services/service/mbrs/ntscrm/01627563/01627563.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/4tHgr7Qcm13lrTfLDIzEiUWpxmE.jpg" group-title="Library of Congress" tmdb-id="195368" tvg-year="1899" tvg-genre="Guerra" tvg-rating="3.1",Skirmish of Rough Riders (1899)
@@ -293,8 +253,6 @@ https://tile.loc.gov/storage-services/service/mbrs/ntscrm/01202840/01202840.mp4
 https://tile.loc.gov/storage-services/service/mbrs/ntscrm/01998883/01998883.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/owUzmpjviIZALYf9241M1hAsuTd.jpg" group-title="Library of Congress" tmdb-id="195232" tvg-year="1898" tvg-rating="3.5",After Launching (1898)
 https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00047088/00047088.mp4
-#EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/wQTjVSeVZZqOj8wRK1edn5UBOYa.jpg" group-title="Library of Congress" tmdb-id="447169" tvg-year="1901" tvg-genre="Documentário" tvg-rating="6.0",Ohio (1901)
-https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00045705/00045705.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/z4wMEBLKu8ekt4CguWMSFEfSQEe.jpg" group-title="Library of Congress" tmdb-id="195132" tvg-year="1897" tvg-genre="Documentário" tvg-rating="4.1",Armour's Electric Trolley (1897)
 https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00047089/00047089.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/bo2NqnG6JSJZltjmxroSFpix7wD.jpg" group-title="Library of Congress" tmdb-id="195079" tvg-year="1897" tvg-genre="Documentário" tvg-rating="4.4",Fisherman's Wharf (1897)
@@ -305,18 +263,10 @@ https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00045716/00045716.mp4
 https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00047122/00047122.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/a5QjdTYCPxsJ8vIDFxhy81GanM4.jpg" group-title="Library of Congress" tmdb-id="195348" tvg-year="1899" tvg-genre="Documentário, Guerra" tvg-rating="3.4",Capture of Trenches at Candaba (1899)
 https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00047099/00047099.mp4
-#EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/ovtJCucSWw6iD9icTNlTirvZcsc.jpg" group-title="Library of Congress" tmdb-id="231939" tvg-year="1903" tvg-genre="Documentário" tvg-rating="6.0",St. Louis Exposition (1903)
-https://tile.loc.gov/storage-services/service/mbrs/ntscrm/01830285/01830285.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/36TtRFANdZjc6dLxeGBToMcN1qf.jpg" group-title="Library of Congress" tmdb-id="193411" tvg-year="1900" tvg-genre="Romance" tvg-rating="5.5",The Kiss (1900)
 https://tile.loc.gov/storage-services/service/mbrs/ntscrm/01914712/01914712.mp4
-#EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/9CrN6IswMM4dM6ru6yUnnS5P3rY.jpg" group-title="Library of Congress" tmdb-id="193408" tvg-year="1900" tvg-genre="Documentário" tvg-rating="4.9",for Dead Bodies (1900)
-https://tile.loc.gov/storage-services/service/mbrs/ntscrm/01800605/01800605.mp4
-#EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/b7G8P8sbLoIYWXu4jz3mjNhDiNo.jpg" group-title="Library of Congress" tmdb-id="195086" tvg-year="1897" tvg-genre="Documentário" tvg-rating="4.5",California (1897)
-https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00047167/00047167.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/igc4I5Fc0LPrwjAldVeNGW44HGh.jpg" group-title="Library of Congress" tmdb-id="195093" tvg-year="1897" tvg-rating="3.6",S.S. 'Williamette' Leaving for Klondike (1897)
 https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00047152/00047152.mp4
-#EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/1HhTdO8GuVwryeznIjm598oDPPD.jpg" group-title="Library of Congress" tmdb-id="195110" tvg-year="1897" tvg-rating="4.0",Cal. (1897)
-https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00045666/00045666.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/j1CUF7M2qcsiRha03jio52TxlXp.jpg" group-title="Library of Congress" tmdb-id="195525" tvg-year="1900" tvg-genre="Comédia" tvg-rating="4.1",A Gesture Fight in Hester Street (1900)
 https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00046319/00046319.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/akyIXb2fyZ753SrRGEmH7ck2XK6.jpg" group-title="Library of Congress" tmdb-id="194607" tvg-year="1897" tvg-genre="Documentário" tvg-rating="4.8",Crissie Sheridan (1897)
@@ -347,8 +297,6 @@ https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00048451/00048451.mp4
 https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00048502/00048502.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/84WFisOueiXzq3ymCqf5a58HjZb.jpg" group-title="Library of Congress" tmdb-id="195301" tvg-year="1899" tvg-genre="Documentário" tvg-rating="5.0",Arabian Gun Twirler (1899)
 https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00046277/00046277.mp4
-#EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/kacoDXoHPRkqCL9qWDYMIzbKcr2.jpg" group-title="Library of Congress" tmdb-id="196038" tvg-year="1904" tvg-genre="Comédia" tvg-rating="4.6",No. 2 (1904)
-https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00046338/00046338.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/zw2eDmGjLF7ELrZ5axK8eX3QqTs.jpg" group-title="Library of Congress" tmdb-id="212574" tvg-year="1898" tvg-rating="3.0",The Ball Game (1898)
 https://tile.loc.gov/storage-services/service/mbrs/ntscrm/01994970/01994970.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/mb71pHhsPedsQNDXE3slL6GAoZU.jpg" group-title="Library of Congress" tmdb-id="195242" tvg-year="1898" tvg-genre="Documentário" tvg-rating="3.7",9th Infantry Boys' Morning Wash (1898)
@@ -365,26 +313,18 @@ https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00047086/00047086.mp4
 https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00047118/00047118.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/ad1XCv2OvjMIbNHh4pvKOdUQD8z.jpg" group-title="Library of Congress" tmdb-id="194611" tvg-year="1897" tvg-genre="Documentário" tvg-rating="3.9",Charity Ball (1897)
 https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00046286/00046286.mp4
-#EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/w2fDtAF08erZfh3oosnar6BOqPb.jpg" group-title="Library of Congress" tmdb-id="159900" tvg-year="1898" tvg-rating="4.4",a la Trilby (1898)
-https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00046308/00046308.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/19mnbnGBozsbOqEs6PBwDNuUA5U.jpg" group-title="Library of Congress" tmdb-id="629849" tvg-year="1915" tvg-genre="Comédia" tvg-rating="5.0",Ambrose's Little Hatchet (1915)
 https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00064231/00064231.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/cOTHUgzQUVuRE1XR7jilj3M8j80.jpg" group-title="Library of Congress" tmdb-id="195319" tvg-year="1899" tvg-genre="Documentário" tvg-rating="3.2",Admiral Dewey Landing at Gibraltar (1899)
 https://tile.loc.gov/storage-services/service/mbrs/ntscrm/01202836/01202836.mp4
-#EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/o9EmZfAzVSOSsCZ7FSJpEC25IqA.jpg" group-title="Library of Congress" tmdb-id="195961" tvg-year="1903" tvg-genre="Comédia" tvg-rating="4.8",No. 3 (1903)
-https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00046275/00046275.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/543DgFBw5LoufZJp0MUl2EzE7xr.jpg" group-title="Library of Congress" tmdb-id="231789" tvg-year="1902" tvg-genre="Documentário" tvg-rating="6.0",Arrival of Prince Henry (of Prussia) and President Roosevelt at Shooter's Island (1902)
 https://tile.loc.gov/storage-services/service/mbrs/ntscrm/01903654/01903654.mp4
-#EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/lTHiquurQu5V7NrMcOE8lbHTB14.jpg" group-title="Library of Congress" tmdb-id="195900" tvg-year="1902" tvg-genre="Documentário" tvg-rating="4.7",at Quebec (1902)
-https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00046762/00046762.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/gijyqF1WL29GaT3q7OMVFhUKlAX.jpg" group-title="Library of Congress" tmdb-id="95695" tvg-year="1901" tvg-genre="Fantasia, Comédia" tvg-rating="5.9",The Artist's Dilemma (1901)
 https://tile.loc.gov/storage-services/service/mbrs/ntscrm/02050269/02050269.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/m0BBnQHE5pbpJ3iAtKNnT2EWBL1.jpg" group-title="Library of Congress" tmdb-id="162687" tvg-year="1899" tvg-genre="Comédia" tvg-rating="4.6",The Astor Tramp (1899)
 https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00047176/00047176.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/6Ef5TnazRevJArBmNwJJuL5paSb.jpg" group-title="Library of Congress" tmdb-id="195550" tvg-year="1900" tvg-genre="Documentário" tvg-rating="5.2",Automobile Parade (1900)
 https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00144681/00144681.mp4
-#EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/cPo7Rx5Wl5VAnOzIKXyArYr1sn5.jpg" group-title="Library of Congress" tmdb-id="232278" tvg-year="1905" tvg-genre="Documentário" tvg-rating="5.8",New York (1905)
-https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00045700/00045700.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/gWVnNvrizgElcwzaAvZ0dR3rql0.jpg" group-title="Library of Congress" tmdb-id="231769" tvg-year="1901" tvg-genre="Documentário" tvg-rating="6.7",Bathing at Atlantic City (1901)
 https://tile.loc.gov/storage-services/service/mbrs/ntscrm/02057107/02057107.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/u2rXCpAwA6ly9GSdqRNbBixhLEu.jpg" group-title="Library of Congress" tmdb-id="231921" tvg-year="1903" tvg-genre="Documentário" tvg-rating="6.0",Boat Race (1903)
@@ -399,8 +339,6 @@ https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00048467/00048467.mp4
 https://tile.loc.gov/storage-services/service/mbrs/ntscrm/01844276/01844276.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/vxb1gpac2zh75xtnCUcCJp2dLJg.jpg" group-title="Library of Congress" tmdb-id="193430" tvg-year="1900" tvg-genre="Guerra, Documentário" tvg-rating="4.0",Capture of Boer Battery by British (1900)
 https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00047098/00047098.mp4
-#EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/AmVO5HE1fJUxokdp5VTl4yJNxJo.jpg" group-title="Library of Congress" tmdb-id="231980" tvg-year="1903" tvg-genre="Documentário" tvg-rating="5.0",U.S.P.O. (1903)
-https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00051990/00051990.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/iPh94jtUoLELSELL7P7mPylOY7K.jpg" group-title="Library of Congress" tmdb-id="147494" tvg-year="1901" tvg-genre="Documentário" tvg-rating="5.3",Circular Panorama of Electric Tower (1901)
 https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00045706/00045706.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/nFt69tIrKv8kjJNi4YxC4VQebm2.jpg" group-title="Library of Congress" tmdb-id="195638" tvg-year="1900" tvg-genre="Comédia" tvg-rating="4.0",The Congress of Nations (1900)
@@ -437,8 +375,6 @@ https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00047136/00047136.mp4
 https://tile.loc.gov/storage-services/service/mbrs/ntscrm/01903988/01903988.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/du4pFf5vllPFVNaffqhHGnJdcIu.jpg" group-title="Library of Congress" tmdb-id="195967" tvg-year="1903" tvg-genre="Comédia" tvg-rating="4.0",The Messenger Boy's Mistake (1903)
 https://tile.loc.gov/storage-services/service/mbrs/ntscrm/02610275/02610275.mp4
-#EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/cWnHdiQAUCYlAhuSj1OC5dQPIFU.jpg" group-title="Library of Congress" tmdb-id="195330" tvg-year="1899" tvg-genre="Documentário" tvg-rating="4.8",1899 (1899)
-https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00144690/00144690.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/xeKiYoOABgfayBn0TiPSqsuOMca.jpg" group-title="Library of Congress" tmdb-id="231972" tvg-year="1903" tvg-genre="Documentário" tvg-rating="6.2",Panorama of Beach and Cliff House (1903)
 https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00045929/00045929.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/iNnackO20J1oN08G4bb0GIJVGTe.jpg" group-title="Library of Congress" tmdb-id="237813" tvg-year="1902" tvg-genre="Documentário" tvg-rating="6.5",Panorama of Flatiron Building (1902)
@@ -447,8 +383,6 @@ https://tile.loc.gov/storage-services/service/mbrs/ntscrm/01629085/01629085.mp4
 https://tile.loc.gov/storage-services/service/mbrs/ntscrm/01800547/01800547.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/w9Zz06wEwptOXrUI7NtAq3Kbehb.jpg" group-title="Library of Congress" tmdb-id="292194" tvg-year="1898" tvg-genre="Faroeste, Documentário" tvg-rating="4.0",Parade of Buffalo Bill's Wild West Show, No. 2 (1898)
 https://tile.loc.gov/storage-services/service/mbrs/ntscrm/01849979/01849979.mp4
-#EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/f11aA3SWMTLqclfY3unkKsFfFmq.jpg" group-title="Library of Congress" tmdb-id="195239" tvg-year="1898" tvg-genre="Documentário, Guerra" tvg-rating="3.8",'Brooklyn' (1898)
-https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00048490/00048490.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/euee7uHOrbymbOp0wZgoGCG9YQc.jpg" group-title="Library of Congress" tmdb-id="231945" tvg-year="1903" tvg-genre="Documentário" tvg-rating="6.0",Pawtucket Fire Department (1903)
 https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00060814/00060814.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/5cWKrmAeZAiMaeYDgTAqLb0s5aT.jpg" group-title="Library of Congress" tmdb-id="144459" tvg-year="1901" tvg-genre="Documentário" tvg-rating="4.9",President McKinley and Escort Going to the Capitol (1901)
@@ -463,12 +397,6 @@ https://tile.loc.gov/storage-services/service/mbrs/ntscrm/01847492/01847492.mp4
 https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00045688/00045688.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/oB4iBe7XcYDZ8E3nLSSdwUcCJmi.jpg" group-title="Library of Congress" tmdb-id="634575" tvg-year="1899" tvg-genre="Documentário" tvg-rating="5.3","Shamrock" and "Erin" Sailing (1899)
 https://tile.loc.gov/storage-services/service/mbrs/ntscrm/02030474/02030474.mp4
-#EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/kZ7Z2KMf5aTjlNzG4IkufWB9hv9.jpg" group-title="Library of Congress" tmdb-id="195246" tvg-year="1898" tvg-genre="Documentário" tvg-rating="4.3",Southern Pacific Ry. (1898)
-https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00047157/00047157.mp4
-#EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/cqNG6gsT4s4F592eZpbAtvWXQg6.jpg" group-title="Library of Congress" tmdb-id="195241" tvg-year="1898" tvg-rating="4.3",2nd Battalion Leaving Cars (1898)
-https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00048489/00048489.mp4
-#EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/9xloiT56WJmGPS6vvTNCEteM14U.jpg" group-title="Library of Congress" tmdb-id="147396" tvg-year="1901" tvg-genre="Comédia" tvg-rating="4.0",the Grizzly King (1901)
-https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00046925/00046925.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/dh0hvyHJb3Bhep4FJnWRwwl2WOi.jpg" group-title="Library of Congress" tmdb-id="189824" tvg-year="1898" tvg-rating="3.8",Troop Ships for the Philippines (1898)
 https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00048464/00048464.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/kVzF8MGmUXq3EroWTv4ztjjudiN.jpg" group-title="Library of Congress" tmdb-id="195216" tvg-year="1898" tvg-rating="4.3",Parade of Chinese (1898)
@@ -481,12 +409,8 @@ https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00144819/00144819.mp4
 https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00047163/00047163.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/peN3L30TRi5MKlNrS369A7om6KB.jpg" group-title="Library of Congress" tmdb-id="130046" tvg-year="1900" tvg-genre="Fantasia, Comédia, Terror" tvg-rating="4.0",Uncle Josh's Nightmare (1900)
 https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00047164/00047164.mp4
-#EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/6ooKyk9CUHWVAi3Rft5fz37YWK1.jpg" group-title="Library of Congress" tmdb-id="195356" tvg-year="1899" tvg-genre="Documentário" tvg-rating="4.0",No. 2 (1899)
-https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00048499/00048499.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/7BsiRLG0sb7W9gThI2wdBy4wPYO.jpg" group-title="Library of Congress" tmdb-id="1301780" tvg-year="1904" tvg-genre="Drama, Guerra" tvg-rating="10.0",The Battle of the Yalu (1904)
 https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00064219/00064219.mp4
-#EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/eWl3YhON6pNARjmyE8O0LDYxEeV.jpg" group-title="Library of Congress" tmdb-id="195645" tvg-year="1900" tvg-genre="Guerra" tvg-rating="5.3",by the Allied Fleets (1900)
-https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00047092/00047092.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/ebULO5YNzZH1Tez7iAwBdAnn3oH.jpg" group-title="Library of Congress" tmdb-id="195693" tvg-year="1901" tvg-genre="Documentário" tvg-rating="6.0",Building a Harbor at San Pedro (1901)
 https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00045693/00045693.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/30yuBQ8us6Zgf2BxHOP0qF4f6DO.jpg" group-title="Library of Congress" tmdb-id="196290" tvg-year="1905" tvg-genre="Comédia, Crime" tvg-rating="5.2",The Burglar's Slide for Life (1905)
@@ -509,20 +433,14 @@ https://tile.loc.gov/storage-services/service/mbrs/ntscrm/01194385/01194385.mp4
 https://tile.loc.gov/storage-services/service/mbrs/ntscrm/01912444/01912444.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/o1ax0tdRongZaHFMXFiCoh6z4co.jpg" group-title="Library of Congress" tmdb-id="231958" tvg-year="1903" tvg-genre="Documentário" tvg-rating="4.4",Over Route of Roosevelt Parade in an Automobile (1903)
 https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00045687/00045687.mp4
-#EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/dZzSsaHGN8MaMGx2A9icDgaeTcs.jpg" group-title="Library of Congress" tmdb-id="231952" tvg-year="1903" tvg-genre="Documentário" tvg-rating="5.0",San Francisco (1903)
-https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00045683/00045683.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/sPr5PhW5aXWOoLTPWrlZ85jtfa4.jpg" group-title="Library of Congress" tmdb-id="231955" tvg-year="1903" tvg-genre="Documentário" tvg-rating="5.7",Pres. Roosevelt's Fourth of July Oration (1903)
 https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00046926/00046926.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/4Y7kC0uiNFRaUx43gQgILuPXgAO.jpg" group-title="Library of Congress" tmdb-id="231936" tvg-year="1903" tvg-genre="Documentário" tvg-rating="4.0",Princeton and Yale Football Game (1903)
 https://tile.loc.gov/storage-services/service/mbrs/ntscrm/01836310/01836310.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/xwCpza2fVIkU9queEhEaLWi6o8S.jpg" group-title="Library of Congress" tmdb-id="777490" tvg-year="1906" tvg-genre="Documentário",Scenes in San Francisco. [No. 1] (1906)
 https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00045692/00045692.mp4
-#EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/7Cic2emQ11MSZCnOwJwB8hgnwS1.jpg" group-title="Library of Congress" tmdb-id="195343" tvg-year="1899" tvg-genre="Documentário" tvg-rating="3.9",Parade and Embarkation (1899)
-https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00047029/00047029.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/7aBIRznAMJQwXtnIIiOk4DJ0YDd.jpg" group-title="Library of Congress" tmdb-id="195712" tvg-year="1901" tvg-genre="Documentário" tvg-rating="6.0",Sham Battle at the Pan-American Exposition (1901)
 https://tile.loc.gov/storage-services/service/mbrs/ntscrm/01588625/01588625.mp4
-#EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/tpNc81MpECzeK20XDe7V3orjNig.jpg" group-title="Library of Congress" tmdb-id="560360" tvg-year="1909" tvg-genre="Drama" tvg-rating="4.2",the Sioux (1909)
-https://tile.loc.gov/storage-services/service/mbrs/ntscrm/01850345/01850345.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/e3Qva1qDHIRokE7dNlQhjr5k6OE.jpg" group-title="Library of Congress" tmdb-id="431518" tvg-year="1909" tvg-genre="Drama" tvg-rating="4.2",Two Memories (1909)
 https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00107419/00107419.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/ghkMuYshPRJWyAQB9BymlDr2Buf.jpg" group-title="Library of Congress" tmdb-id="132394" tvg-year="1908" tvg-genre="Drama, Thriller" tvg-rating="5.4",The Adventures of Dollie (1908)
@@ -567,7 +485,7 @@ https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00107174/00107174.mp4
 https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00107086/00107086.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/p5BUI1tPejtuRy9nHnBTSWcHD.jpg" group-title="Library of Congress" tmdb-id="487462" tvg-year="1910" tvg-genre="Comédia, Romance" tvg-rating="5.0",The Newlyweds (1910)
 https://tile.loc.gov/storage-services/service/mbrs/ntscrm/01991700/01991700.mp4
-#EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/25RVVVpcQfLBqjwrmwEKEJxdB42.jpg" group-title="Library of Congress" tmdb-id="487145" tvg-year="1909" tvg-genre="Comédia" tvg-rating="3.5",Uncle! (1909)
+#EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/25RVVVpcQfLBqjwrmwEKEJxdB42.jpg" group-title="Library of Congress" tmdb-id="487145" tvg-year="1909" tvg-genre="Comédia" tvg-rating="3.5",Oh, Uncle! (1909)
 https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00107196/00107196.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/4gQdQ1gjB6hH03Ut3J858BES5Uu.jpg" group-title="Library of Congress" tmdb-id="372723" tvg-year="1908" tvg-genre="Drama" tvg-rating="4.8",Over the Hills to the Poor House (1908)
 https://tile.loc.gov/storage-services/service/mbrs/ntscrm/02303116/02303116.mp4
@@ -623,8 +541,6 @@ https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00167551/00167551.mp4
 https://tile.loc.gov/storage-services/service/mbrs/ntscrm/02425201/02425201.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/uGz0MURNU3xMUYrf2tsqzvL9pTX.jpg" group-title="Library of Congress" tmdb-id="65421" tvg-year="1953" tvg-rating="6.5",Eaux d'Artifice (1953)
 https://tile.loc.gov/storage-services/service/mbrs/ntscrm/01912946/01912946.mp4
-#EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/4tGpLgumIqOkRhxVnTgZuSwgVSJ.jpg" group-title="Library of Congress" tmdb-id="189812" tvg-year="1896" tvg-genre="Documentário" tvg-rating="4.5",American Side (1896)
-https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00212632/00212632.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/6zUNCd1po3YLXKwq0pY3NtNJQbD.jpg" group-title="Library of Congress" tmdb-id="189268" tvg-year="1896" tvg-genre="Comédia" tvg-rating="4.6",Lone Fisherman (1896)
 https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00183873/00183873.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/wt49uPBummPpEwrgPPk1eskDgpM.jpg" group-title="Library of Congress" tmdb-id="163053" tvg-year="1896" tvg-genre="Comédia" tvg-rating="4.4",A Morning Bath (1896)
@@ -641,8 +557,6 @@ https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00183877/00183877.mp4
 https://tile.loc.gov/storage-services/service/mbrs/ntscrm/02774267/02774267.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/vvpBvSOPhx8MRM8VbmLeuA2QH2O.jpg" group-title="Library of Congress" tmdb-id="33318" tvg-year="1891" tvg-genre="Documentário" tvg-rating="4.3",Men Boxing (1891)
 https://tile.loc.gov/storage-services/service/mbrs/ntscrm/02774273/02774273.mp4
-#EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/ozb2j5Fp2pKXh6d53eNnJuP9FeC.jpg" group-title="Library of Congress" tmdb-id="194080" tvg-year="1895" tvg-rating="2.3",No. 1 (1895)
-https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00180338/00180338.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/12ARD1BTbt07OiQy1NgnivJg7xI.jpg" group-title="Library of Congress" tmdb-id="144393" tvg-year="1894" tvg-genre="Documentário, Faroeste" tvg-rating="6.0",Annie Oakley (1894)
 https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00179286/00179286.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/dQk9lNUA2rwe7CUTydoVKJ3pWnR.jpg" group-title="Library of Congress" tmdb-id="188368" tvg-year="1894" tvg-genre="Documentário" tvg-rating="4.0",Athlete with Wand (1894)
@@ -655,8 +569,6 @@ https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00183862/00183862.mp4
 https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00016765/00016765.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/4RrQbSm1cZSFz6a9v2CY8QXLXvY.jpg" group-title="Library of Congress" tmdb-id="152207" tvg-year="1897" tvg-genre="Comédia" tvg-rating="5.1",Seminary Girls (1897)
 https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00012559/00012559.mp4
-#EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/cSnbF9VJYSrMeZIAWdGB7aI2uop.jpg" group-title="Library of Congress" tmdb-id="34372" tvg-year="1895" tvg-genre="História, Drama" tvg-rating="6.3",Rainha da Escócia. (1895)
-https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00179714/00179714.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/ulnAqsjMKsEKXULoAOOfbAk7OYd.jpg" group-title="Library of Congress" tmdb-id="159904" tvg-year="1894" tvg-genre="Documentário, Faroeste" tvg-rating="4.5",Bucking Broncho (1894)
 https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00180334/00180334.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/rUtvV6rWXvV9FIyJWnHtWRcL9r7.jpg" group-title="Library of Congress" tmdb-id="152219" tvg-year="1896" tvg-genre="Documentário" tvg-rating="5.2",Feeding the Doves (1896)
@@ -689,32 +601,22 @@ https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00047221/00047221.mp4
 https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00093858/00093858.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/23g6cmwpbBur0kv7tlE1k6CWld9.jpg" group-title="Library of Congress" tmdb-id="190572" tvg-year="1896" tvg-genre="Documentário" tvg-rating="5.9",Course en sacs (1896)
 https://tile.loc.gov/storage-services/service/mbrs/ntscrm/02087584/02087584.mp4
-#EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/3FNWEgWB1waCFm5RRCJh7WeNJW8.jpg" group-title="Library of Congress" tmdb-id="318798" tvg-year="1897" tvg-genre="Documentário" tvg-rating="3.8",I (1897)
-https://tile.loc.gov/storage-services/service/mbrs/ntscrm/02087704/02087704.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/5Kc6kJ1pCkg64Gf8lkaY4c2ike1.jpg" group-title="Library of Congress" tmdb-id="321693" tvg-year="1896" tvg-genre="Documentário" tvg-rating="5.2",Pêche aux sardines (1896)
 https://tile.loc.gov/storage-services/service/mbrs/ntscrm/02087623/02087623.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/2yd5uPMeRc5EQWhqWkoRJLIB7jd.jpg" group-title="Library of Congress" tmdb-id="823209" tvg-year="1896" tvg-genre="Documentário" tvg-rating="4.0",Lutteurs javanais (1896)
 https://tile.loc.gov/storage-services/service/mbrs/ntscrm/02087594/02087594.mp4
-#EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/2uVDnKOFN3x5pebixn5QRPPkpnY.jpg" group-title="Library of Congress" tmdb-id="193629" tvg-year="1897" tvg-genre="Documentário" tvg-rating="4.0",transport de malades II (1897)
+#EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/2uVDnKOFN3x5pebixn5QRPPkpnY.jpg" group-title="Library of Congress" tmdb-id="193629" tvg-year="1897" tvg-genre="Documentário" tvg-rating="4.0",Lourdes, transport de malades II (1897)
 https://tile.loc.gov/storage-services/service/mbrs/ntscrm/02087700/02087700.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/iyqQFtFoEHjThqJd8s6VmQfSeEr.jpg" group-title="Library of Congress" tmdb-id="668546" tvg-year="1896" tvg-genre="Documentário" tvg-rating="1.0",Embarquement des filets de pêche (1896)
 https://tile.loc.gov/storage-services/service/mbrs/ntscrm/02087626/02087626.mp4
-#EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/b6a4oYEWE2VJzmaRxiuGlSpNqbJ.jpg" group-title="Library of Congress" tmdb-id="834433" tvg-year="1897" tvg-genre="Documentário" tvg-rating="10.0",sortie de l'église du Rosaire (1897)
+#EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/b6a4oYEWE2VJzmaRxiuGlSpNqbJ.jpg" group-title="Library of Congress" tmdb-id="834433" tvg-year="1897" tvg-genre="Documentário" tvg-rating="10.0",Lourdes, sortie de l'église du Rosaire (1897)
 https://tile.loc.gov/storage-services/service/mbrs/ntscrm/02087697/02087697.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/kDUE9Meg1zlHthbDaObPSXkha1A.jpg" group-title="Library of Congress" tmdb-id="193804" tvg-year="1897" tvg-genre="Drama" tvg-rating="6.1",Duel au pistolet (1897)
 https://tile.loc.gov/storage-services/service/mbrs/ntscrm/02087598/02087598.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/sdaSEW9eTeLShmisrxuja3Iwmuv.jpg" group-title="Library of Congress" tmdb-id="848344" tvg-year="1896" tvg-genre="Documentário" tvg-rating="2.0",Embarquement d’un cheval (1896)
 https://tile.loc.gov/storage-services/service/mbrs/ntscrm/02087621/02087621.mp4
-#EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/oH7xGZVccgPTOXHGti0n49UT7f8.jpg" group-title="Library of Congress" tmdb-id="834438" tvg-year="1897" tvg-genre="Documentário",I (1897)
-https://tile.loc.gov/storage-services/service/mbrs/ntscrm/02087698/02087698.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/9lPtvO4vAe1Gg2SgM1CjVjTShGH.jpg" group-title="Library of Congress" tmdb-id="195210" tvg-year="1898" tvg-genre="Drama, História" tvg-rating="5.5",La Vie et la Passion de Jésus-Christ (1898)
 https://tile.loc.gov/storage-services/service/mbrs/ntscrm/02087896/02087896.mp4
-#EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/p9jEFoptLNMXwBxCjQIwmdR652k.jpg" group-title="Library of Congress" tmdb-id="834464" tvg-year="1897" tvg-genre="Documentário",III (1897)
-https://tile.loc.gov/storage-services/service/mbrs/ntscrm/02087684/02087684.mp4
-#EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/kv87ZL1hyls4wNDYrBiVlhXz8eW.jpg" group-title="Library of Congress" tmdb-id="834451" tvg-year="1897" tvg-genre="Documentário",I (1897)
-https://tile.loc.gov/storage-services/service/mbrs/ntscrm/02087688/02087688.mp4
-#EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/5GBKWoTtxIKbNK5I7oEl5Oo75qR.jpg" group-title="Library of Congress" tmdb-id="834949" tvg-year="1900" tvg-genre="Documentário" tvg-rating="5.0",I (1900)
-https://tile.loc.gov/storage-services/service/mbrs/ntscrm/02087691/02087691.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/8foOxJVSbWzr0p2vBDJN3M6syzT.jpg" group-title="Library of Congress" tmdb-id="134750" tvg-year="1906" tvg-genre="Comédia, Animação" tvg-rating="5.8",Humorous Phases of Funny Faces (1906)
 https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00008868/00008868.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/5tJSYEGVsFWUZAhTyX0FO6vjmqs.jpg" group-title="Library of Congress" tmdb-id="617093" tvg-year="1950" tvg-genre="Animação",Albert in Blunderland (1950)
@@ -747,8 +649,6 @@ https://tile.loc.gov/storage-services/service/mbrs/ntscrm/01831737/01831737.mp4
 https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00210396/00210396.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/hTIWtVf67FLGyeLBFhM9IIDTvXH.jpg" group-title="Library of Congress" tmdb-id="542238" tvg-year="1957" tvg-genre="Documentário" tvg-rating="6.0",In the Suburbs (1957)
 https://tile.loc.gov/storage-services/service/mbrs/ntscrm/02464068/02464068.mp4
-#EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/8Ch8DdldzrQ1kqJul7wGuLhIgqF.jpg" group-title="Library of Congress" tmdb-id="236848" tvg-year="1942" tvg-genre="Documentário" tvg-rating="5.8",Farmer (1942)
-https://tile.loc.gov/storage-services/service/mbrs/ntscrm/01862511/01862511.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/h8vlLXY8xWvCHSnk508jahGsDTa.jpg" group-title="Library of Congress" tmdb-id="770506" tvg-year="1938" tvg-genre="História, Documentário, Drama" tvg-rating="6.0",The Story of Doctor Carver (1938)
 https://tile.loc.gov/storage-services/service/mbrs/ntscrm/01842555/01842555.mp4
 #EXTINF:-1 tvg-logo="https://image.tmdb.org/t/p/w342/iuMzdDCH2gJaVGGYaizzajvEyxO.jpg" group-title="Library of Congress" tmdb-id="340002" tvg-year="1961" tvg-genre="Crime, Drama" tvg-rating="5.4",Girls Beware (1961)
