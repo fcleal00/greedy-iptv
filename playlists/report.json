@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-28T13:02:03+00:00",
-  "database_channels": 32311,
+  "generated_utc": "2026-12-29T12:29:03+00:00",
+  "database_channels": 32317,
   "sources": {
     "free-tv-br": {
       "ok": true,
@@ -23,39 +23,39 @@
     "iptv-org-us": {
       "ok": true,
       "url": "https://iptv-org.github.io/iptv/countries/us.m3u",
-      "entries": 1534,
-      "new_channels": 1224
+      "entries": 1535,
+      "new_channels": 1225
     },
     "iptv-org-movies": {
       "ok": true,
       "url": "https://iptv-org.github.io/iptv/categories/movies.m3u",
-      "entries": 717,
-      "new_channels": 327
+      "entries": 718,
+      "new_channels": 328
     },
     "iptv-org-series": {
       "ok": true,
       "url": "https://iptv-org.github.io/iptv/categories/series.m3u",
-      "entries": 457,
-      "new_channels": 176
+      "entries": 455,
+      "new_channels": 175
     },
     "iptv-org-music": {
       "ok": true,
       "url": "https://iptv-org.github.io/iptv/categories/music.m3u",
-      "entries": 772,
-      "new_channels": 612
+      "entries": 773,
+      "new_channels": 615
     }
   },
   "adult_removed": 0,
-  "duplicates_removed": 683,
+  "duplicates_removed": 680,
   "invalid_links": 0,
   "unauthorised_removed": {
-    "ip": 494,
-    "pay": 47,
+    "ip": 492,
+    "pay": 49,
     "xtream": 0,
     "blocked": 0
   },
   "organizador": {
-    "ao_vivo": 2632,
+    "ao_vivo": 2636,
     "variantes_unidas": 11,
     "filmes": 0,
     "filmes_duplicados": 0,
@@ -67,23 +67,23 @@
     "clipes": 7,
     "clipes_duplicados": 0
   },
-  "greedy-all.m3u": 2632,
+  "greedy-all.m3u": 2636,
   "greedy-br.m3u": 285,
-  "greedy-us.m3u": 1330,
-  "greedy-world.m3u": 1017,
-  "greedy-filmes.m3u": 482,
-  "greedy-series.m3u": 339,
-  "greedy-clipes.m3u": 669,
+  "greedy-us.m3u": 1331,
+  "greedy-world.m3u": 1020,
+  "greedy-filmes.m3u": 483,
+  "greedy-series.m3u": 338,
+  "greedy-clipes.m3u": 672,
   "by_type": {
-    "Filmes": 445,
-    "Séries": 306,
+    "Filmes": 446,
+    "Séries": 305,
     "Infantil": 67,
     "Animação": 35,
     "Esportes": 62,
-    "Notícias": 107,
+    "Notícias": 108,
     "Documentários": 38,
-    "Música": 656,
-    "Religioso": 140,
+    "Música": 658,
+    "Religioso": 141,
     "Clássicos": 27,
     "Comédia": 38,
     "Entretenimento": 129,

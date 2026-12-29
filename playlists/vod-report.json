@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-28T13:02:04+00:00",
+  "generated_utc": "2026-12-29T12:29:04+00:00",
   "greedy-filmes-vod.m3u": {
     "items": 300,
     "entries": 299,
@@ -11,13 +11,14 @@
     "without_mp4": 0
   },
   "wikiflix": {
-    "error": "HTTP Error 504: Gateway Timeout"
+    "films": 1297,
+    "entries": 1290
   },
   "library_of_congress": {
     "entries": 1200
   },
   "desenhos": {
-    "entries": 509
+    "error": "HTTP Error 429: Aggressively rate-limiting to 1 req / min - this rule was created during active wdqs outage (797a132)"
   },
   "clipes": {
     "entries": 164
