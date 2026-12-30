@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-30T04:12:30+00:00",
+  "generated_utc": "2026-12-30T11:52:29+00:00",
   "greedy-filmes-vod.m3u": {
     "items": 300,
     "entries": 299,
@@ -12,13 +12,13 @@
   },
   "wikiflix": {
     "films": 1297,
-    "entries": 1291
+    "entries": 1290
   },
   "library_of_congress": {
     "error": "HTTP Error 404: Not Found"
   },
   "desenhos": {
-    "entries": 509
+    "entries": 46
   },
   "clipes": {
     "entries": 164

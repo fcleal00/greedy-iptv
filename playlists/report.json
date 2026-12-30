@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-30T04:11:11+00:00",
+  "generated_utc": "2026-12-30T11:51:21+00:00",
   "database_channels": 32312,
   "sources": {
     "free-tv-br": {
@@ -67,32 +67,32 @@
     "clipes": 8,
     "clipes_duplicados": 0
   },
-  "dead_removed": 760,
+  "dead_removed": 759,
   "link_check": {
-    "alive": 1880,
-    "geo": 167,
-    "dead": 884
+    "alive": 1884,
+    "geo": 164,
+    "dead": 883
   },
-  "greedy-all.m3u": 1876,
-  "greedy-br.m3u": 144,
-  "greedy-us.m3u": 967,
-  "greedy-world.m3u": 765,
-  "greedy-filmes.m3u": 283,
-  "greedy-series.m3u": 126,
-  "greedy-clipes.m3u": 571,
+  "greedy-all.m3u": 1877,
+  "greedy-br.m3u": 152,
+  "greedy-us.m3u": 953,
+  "greedy-world.m3u": 772,
+  "greedy-filmes.m3u": 288,
+  "greedy-series.m3u": 122,
+  "greedy-clipes.m3u": 572,
   "by_type": {
-    "Filmes": 259,
-    "Séries": 114,
-    "Infantil": 37,
-    "Animação": 15,
+    "Filmes": 265,
+    "Séries": 110,
+    "Infantil": 39,
+    "Animação": 16,
     "Esportes": 48,
-    "Notícias": 87,
-    "Documentários": 22,
-    "Música": 559,
-    "Religioso": 119,
-    "Clássicos": 17,
-    "Comédia": 19,
-    "Entretenimento": 84,
+    "Notícias": 90,
+    "Documentários": 23,
+    "Música": 558,
+    "Religioso": 120,
+    "Clássicos": 16,
+    "Comédia": 21,
+    "Entretenimento": 82,
     "Culinária": 11,
     "Estilo de vida": 18,
     "Educação": 40,
@@ -104,10 +104,10 @@
     "Clima": 6,
     "Família": 5,
     "Público": 1,
-    "Legislativo": 81,
+    "Legislativo": 79,
     "Ar livre": 11,
-    "Relax": 1,
+    "Relax": 2,
     "Automóveis": 5,
-    "Geral": 268
+    "Geral": 262
   }
 }
