@@ -295,7 +295,7 @@ dialog,.tmd{background:#3d070b;border-color:#ffffff26}
 #list.grid .ch.vod .ps{box-shadow:0 8px 24px #0008}
 .toast{background:#fff;color:#7a0d12}
 @media(max-width:640px){#clock{display:none}.logo{white-space:nowrap;font-size:19px}}
-dialog.trl{width:min(1100px,94vw);padding:0;background:#000;border:0;border-radius:14px;overflow:hidden}
+dialog.trl{width:min(1100px,94vw);max-width:none;padding:0;background:#000;border:0;border-radius:14px;overflow:hidden}
 dialog.trl::backdrop{background:#000c}.trlbox{aspect-ratio:16/9}.trlbox iframe{width:100%;height:100%;border:0;display:block}
 dialog.trl .gx{position:absolute;top:10px;right:10px;z-index:2}
 .gp.now{background:#ffffff2e;border-color:#fff}.gp.now small{color:#fff}
@@ -310,6 +310,7 @@ dialog.trl .gx{position:absolute;top:10px;right:10px;z-index:2}
 .tvmode .app.catalog #list:not(.grid):not(.eps){display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:8px;padding:8px 28px 40px}
 .tvmode .app.catalog #list:not(.grid):not(.eps) .ch{margin:0;background:#16181c}
 .tvmode #bFull,.tvmode .pclose{display:none!important}
+.tvmode dialog.trl{width:100vw;height:100vh;max-height:none;border-radius:0}.tvmode .trlbox{height:100%;aspect-ratio:auto}
 .tvmode .app.catalog .gchips.live{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
 @media(max-width:1000px){.app{grid-template-columns:minmax(0,1fr);grid-template-rows:60px 58px auto minmax(360px,1fr);height:auto;min-height:100vh}aside{border-left:0;border-top:1px solid var(--line)}}
 @media(max-width:640px){header .lbl,#sync{display:none}.now h2{font-size:19px}.epg .row{grid-template-columns:78px minmax(0,1fr)}.cat{padding:8px 16px}}
@@ -5701,9 +5702,8 @@ const discKey=(list,query)=>query?'q:'+query:`${list}|${discProv}|${discMon}|${t
 /* 📘 discover.json (gerado por tools/tv_extras.py): Descobrir sem chave, útil na TV onde digitar a chave é difícil */
 let discJSON;
 async function loadDiscJSON(){const b=feedBase(greedyEntry());try{discJSON=b?JSON.parse(await getText(b+'discover.json')):null}catch{discJSON=null}if(mode()==='disc')filter()}
-/* 📘 trailer: no navegador abre o player do YouTube aqui mesmo; no app de TV Android abre o app YouTube da TV */
+/* 📘 trailer: toca dentro do próprio Greedy (janela com o player do YouTube), no navegador e no app de TV Android */
 function showTrailer(k){if(!k)return;
- if(IS_TV&&GreedyTV.openUrl){try{GreedyTV.openUrl('https://www.youtube.com/watch?v='+k);return}catch(e){}}
  $('#trlBox').innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(k)}?autoplay=1&rel=0&hl=pt-BR" title="Trailer" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;$('#trl').showModal()}
 function closeTrailer(){$('#trlBox').innerHTML='';$('#trl').close()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-yt]');if(b){e.preventDefault();showTrailer(b.dataset.yt)}});
