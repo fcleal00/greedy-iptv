@@ -99,7 +99,7 @@ sub load()
                         sh.HDPosterUrl = it.logo
                         sh.FHDPosterUrl = it.logo
                         sh.description = vodLine(it, true)
-                        sh.addFields({ kind: "series", key: "serie:" + it.show, gtags: genreTags(it.genre), isFav: false })
+                        sh.addFields({ kind: "series", key: "serie:" + it.show, gtags: genreTags(it.genre), isFav: false, score: score(it) })
                         shows[it.show] = sh
                     end if
                     ep = shows[it.show].createChild("ContentNode")
@@ -178,7 +178,7 @@ function parseInf(inf as String) as Object
     if c >= 0 then name = inf.Mid(c + 1).Trim()
     it = {
         name: name, logo: get(a, "tvg-logo"), group: get(a, "group-title"), year: get(a, "tvg-year"),
-        genre: get(a, "tvg-genre"), rating: get(a, "tvg-rating"), country: get(a, "tvg-country"),
+        genre: get(a, "tvg-genre"), rating: get(a, "tvg-rating"), votes: get(a, "tvg-votes"), country: get(a, "tvg-country"),
         artist: get(a, "tvg-artist"), show: "", tvgid: LCase(get(a, "tvg-id")), cats: get(a, "tvg-categories")
     }
     ' 📘 "Séries · Bonanza" / "Desenhos · Popeye" = episódio de uma série organizada ("Desenhos · Anos 30" não é série)
@@ -263,9 +263,19 @@ sub fill(node as Object, it as Object, fmt as String, kind as String)
     else
         node.title = it.name
         node.description = vodLine(it, false)
-        node.addFields({ gtags: genreTags(it.genre) })
+        node.addFields({ gtags: genreTags(it.genre), score: score(it) })
     end if
 end sub
+
+' 📘 v2: score(item) = nota ponderada (média bayesiana): 10,0 com 3 votos não passa à frente de 8,1 com 900 votos.
+'    Sem contagem de votos (listas antigas) usa 8 votos. Serve para ordenar os trilhos do Início.
+function score(it as Object) as Float
+    r = Val(it.rating)
+    if r <= 0 then return 0
+    n = Val(it.votes)
+    if n <= 0 then n = 8
+    return (r * n + 6 * 40) / (n + 40)
+end function
 
 function vodLine(it as Object, isShow as Boolean) as String
     parts = []

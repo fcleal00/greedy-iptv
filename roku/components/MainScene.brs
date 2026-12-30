@@ -38,6 +38,10 @@ sub init()
     m.chGrid.observeField("itemSelected", "onGridSelect")
     m.vodGrid.observeField("itemSelected", "onGridSelect")
     m.eps.observeField("itemSelected", "onEpSelect")
+    m.home = m.top.findNode("home")
+    m.home.observeField("rowItemSelected", "onHomeSelect")
+    m.cw = loadCw()
+    m.pendingSeek = 0
     m.video.observeField("state", "onVideoState")
 
     m.root = invalid
@@ -88,6 +92,7 @@ end sub
 sub buildMenu()
     mc = CreateObject("roSGNode", "ContentNode")
     m.entries = []
+    addEntry(mc, "Início", { type: "home" })
     for i = 0 to m.root.getChildCount() - 1
         s = m.root.getChild(i)
         addEntry(mc, s.title + "   " + s.getChildCount().ToStr(), { type: "sec", node: s })
@@ -132,6 +137,11 @@ sub showEntry(i as Integer)
     if m.root = invalid then return
     e = m.entries[i]
     if e = invalid then return
+    if e.type = "home" then
+        showHome()
+        return
+    end if
+    m.home.visible = false
     if e.type = "sec" then
         sec = e.node
     else if e.type = "favs" then
@@ -251,6 +261,7 @@ sub applyChip(idx as Integer, moveFocus as Boolean)
 end sub
 
 function activeGrid() as Object
+    if m.home.visible then return m.home
     if m.chGrid.visible then return m.chGrid
     return m.vodGrid
 end function
@@ -565,6 +576,8 @@ sub setHint()
         h.text = "▲ ▼ escolhe a seção   ·   ▶ entra   ·   Voltar sai"
     else if m.chips.hasFocus() then
         h.text = "◀ ▶ troca a categoria   ·   ▼ lista   ·   OK confirma"
+    else if m.home.hasFocus() then
+        h.text = "▲ ▼ trilhos   ·   ◀ ▶ itens   ·   OK abre   ·   ⏯ ou * favorita"
     else
         if m.chips.visible then
             h.text = "OK abre   ·   ◀ menu   ·   ▲ categorias   ·   ⏯ ou * favorita"
@@ -575,6 +588,8 @@ sub setHint()
 end sub
 
 sub play(item as Object, list as Dynamic, idx as Integer)
+    m.pendingSeek = 0
+    if item.kind <> "live" then m.pendingSeek = resumeFor(item.url)
     m.playing = item
     m.playList = list
     m.playIdx = idx
@@ -586,6 +601,7 @@ sub play(item as Object, list as Dynamic, idx as Integer)
 end sub
 
 sub closeVideo()
+    rememberPosition(false)
     m.video.control = "stop"
     m.video.visible = false
     if m.guideView.visible then
@@ -595,6 +611,7 @@ sub closeVideo()
     else if m.epsPanel.visible then
         m.eps.setFocus(true)
     else
+        if m.home.visible then refreshHome()
         activeGrid().setFocus(true)
     end if
 end sub
@@ -622,7 +639,12 @@ sub onVideoState()
         if msg = invalid or msg = "" then msg = "canal fora do ar ou bloqueado no país"
         closeVideo()
         showToast("Não foi possível reproduzir: " + msg)
+    else if st = "playing" and m.pendingSeek > 0 then
+        m.video.seek = m.pendingSeek
+        showToast("Continuando de " + mmss(m.pendingSeek))
+        m.pendingSeek = 0
     else if st = "finished" then
+        rememberPosition(true)
         if m.playing <> invalid and m.playing.kind = "ep" and m.playList <> invalid and m.playIdx + 1 < m.playList.getChildCount() then
             play(m.playList.getChild(m.playIdx + 1), m.playList, m.playIdx + 1)
         else
@@ -664,6 +686,7 @@ function onKeyEvent(key as String, press as Boolean) as Boolean
                 qr.visible = false
             else
                 m.infoPanel.visible = false
+                if m.home.visible then refreshHome()
                 activeGrid().setFocus(true)
                 setHint()
             end if
@@ -717,11 +740,256 @@ function onKeyEvent(key as String, press as Boolean) as Boolean
     if (key = "options" or key = "play") and m.chips.hasFocus() then return true
     if key = "options" or key = "play" then
         g = activeGrid()
+        if g.isSameNode(m.home) then
+            it = homeItem(m.home.rowItemFocused)
+            if it <> invalid then
+                toggleFav(it)
+                refreshHome()
+            end if
+            return true
+        end if
         it = g.content.getChild(g.itemFocused)
         if it <> invalid then toggleFav(it)
         return true
     end if
     return false
+end function
+
+' ---------- v2 · Início ----------
+
+' 📘 showHome(): mostra os trilhos no lugar das grades
+sub showHome()
+    m.chGrid.visible = false
+    m.vodGrid.visible = false
+    m.chips.visible = false
+    m.top.findNode("empty").text = ""
+    m.secTitle.text = "Início"
+    m.current = invalid
+    m.baseSec = invalid
+    m.home.content = buildHome()
+    m.home.visible = true
+end sub
+
+' 📘 refreshHome(): refaz os trilhos (ex.: depois de assistir ou favoritar) sem perder o lugar
+sub refreshHome()
+    keep = m.home.rowItemFocused
+    oldTitle = ""
+    if type(keep) = "roArray" and keep.Count() = 2 and m.home.content <> invalid then
+        orow = m.home.content.getChild(keep[0])
+        if orow <> invalid then oldTitle = orow.title
+    end if
+    m.home.content = buildHome()
+    if type(keep) = "roArray" and keep.Count() = 2 then
+        rows = m.home.content.getChildCount()
+        r = keep[0]
+        ' o trilho pode ter mudado de posição (ex.: "Continuar assistindo" apareceu no topo): procura pelo nome
+        for k = 0 to rows - 1
+            if m.home.content.getChild(k).title = oldTitle then r = k
+        end for
+        if r >= rows then r = rows - 1
+        if r >= 0 then
+            n = m.home.content.getChild(r).getChildCount()
+            c = keep[1]
+            if c >= n then c = n - 1
+            if c >= 0 then m.home.jumpToRowItem = [r, c]
+        end if
+    end if
+end sub
+
+function homeItem(rc as Dynamic) as Dynamic
+    if type(rc) <> "roArray" or rc.Count() < 2 or m.home.content = invalid then return invalid
+    row = m.home.content.getChild(rc[0])
+    if row = invalid then return invalid
+    return row.getChild(rc[1])
+end function
+
+' 📘 buildHome(): monta os trilhos com o que já foi carregado (nada novo é baixado):
+'    Continuar assistindo · Seus favoritos · Ao vivo agora · Em alta (filmes e séries) · Filmes bem avaliados ·
+'    Séries · Desenhos. Cada trilho tem até 20 cartões (cópias dos itens, para não tirá-los das seções).
+function buildHome() as Object
+    root = CreateObject("roSGNode", "ContentNode")
+    sizes = []
+    heights = []
+    ' continuar assistindo
+    if m.cw.Count() > 0 then
+        row = root.createChild("ContentNode")
+        row.title = "Continuar assistindo"
+        for each r in m.cw
+            n = row.createChild("ContentNode")
+            n.title = r.t
+            n.url = r.u
+            n.streamFormat = r.f
+            n.HDPosterUrl = r.p
+            prog = 0.0
+            if r.dur > 0 then prog = r.pos / r.dur
+            sub1 = "parou em " + mmss(r.pos)
+            if r.dur > 0 then sub1 = "faltam " + mmss(r.dur - r.pos)
+            n.addFields({ kind: r.kind, key: r.u, progress: prog, homeSub: sub1, isFav: false })
+        end for
+        sizes.Push([200, 300]) : heights.Push(400)
+    end if
+    ' favoritos
+    fv = buildFavs()
+    if fv.getChildCount() > 0 then
+        row = root.createChild("ContentNode")
+        row.title = "Seus favoritos"
+        wide = true
+        for i = 0 to fv.getChildCount() - 1
+            if i >= 20 then exit for
+            it = fv.getChild(i)
+            if it.kind <> "live" then wide = false
+            row.appendChild(it.clone(true))
+        end for
+        if wide then
+            sizes.Push([320, 180]) : heights.Push(290)
+        else
+            sizes.Push([200, 300]) : heights.Push(400)
+        end if
+    end if
+    ' ao vivo agora (com programa do guia), Brasil primeiro
+    live = []
+    for i = 0 to m.root.getChildCount() - 1
+        s = m.root.getChild(i)
+        if s.kind = "live" then
+            updateNow(s)
+            for j = 0 to s.getChildCount() - 1
+                c = s.getChild(j)
+                if c.nowText <> invalid and c.nowText <> "" then live.Push(c)
+                if live.Count() >= 20 then exit for
+            end for
+        end if
+        if live.Count() >= 20 then exit for
+    end for
+    if live.Count() > 0 then
+        row = root.createChild("ContentNode")
+        row.title = "Ao vivo agora"
+        for each c in live
+            row.appendChild(c.clone(true))
+        end for
+        sizes.Push([320, 180]) : heights.Push(290)
+    end if
+    ' em alta (Descobrir)
+    if m.disc <> invalid then
+        for i = 0 to m.disc.getChildCount() - 1
+            d = m.disc.getChild(i)
+            if d.getChildCount() > 0 then
+                row = root.createChild("ContentNode")
+                row.title = d.title.Replace("Descobrir", "Em alta ·")
+                for j = 0 to d.getChildCount() - 1
+                    if j >= 20 then exit for
+                    row.appendChild(d.getChild(j).clone(true))
+                end for
+                sizes.Push([200, 300]) : heights.Push(400)
+            end if
+        end for
+    end if
+    ' acervo grátis: os mais bem avaliados de cada seção (nota ponderada)
+    for i = 0 to m.root.getChildCount() - 1
+        s = m.root.getChild(i)
+        if s.kind = "vod" and s.title <> "Clipes" and s.getChildCount() > 0 then
+            arr = []
+            for j = 0 to s.getChildCount() - 1
+                it = s.getChild(j)
+                sc = 0
+                if it.score <> invalid then sc = it.score
+                arr.Push({ s: sc, n: it })
+            end for
+            arr.SortBy("s", "r")
+            row = root.createChild("ContentNode")
+            if s.title = "Filmes" then
+                row.title = "Filmes grátis mais bem avaliados"
+            else if s.title = "Desenhos" then
+                row.title = "Desenhos clássicos"
+            else
+                row.title = s.title + " clássicas"
+            end if
+            for j = 0 to arr.Count() - 1
+                if j >= 20 then exit for
+                row.appendChild(arr[j].n.clone(true))
+            end for
+            sizes.Push([200, 300]) : heights.Push(400)
+        end if
+    end for
+    if sizes.Count() > 0 then
+        m.home.rowItemSize = sizes
+        m.home.rowHeights = heights
+    end if
+    return root
+end function
+
+sub onHomeSelect()
+    item = homeItem(m.home.rowItemSelected)
+    if item = invalid then return
+    row = m.home.content.getChild(m.home.rowItemSelected[0])
+    if item.progress <> invalid and item.progress > 0 then
+        play(item, invalid, 0)
+    else if item.kind = "series" or item.kind = "disc" or item.kind = "vod" then
+        openInfo(item)
+    else
+        play(item, row, m.home.rowItemSelected[1])
+    end if
+end sub
+
+' ---------- v2 · Continuar assistindo ----------
+' 📘 Guarda no Roku (registro "greedy", chave "cw") onde você parou em filmes, desenhos e episódios.
+'    Some da lista quando passa de 95% ou o vídeo termina. Canais ao vivo não entram.
+function loadCw() as Object
+    reg = CreateObject("roRegistrySection", "greedy")
+    if reg.Exists("cw") then
+        v = ParseJson(reg.Read("cw"))
+        if type(v) = "roArray" then return v
+    end if
+    return []
+end function
+
+function resumeFor(u as Dynamic) as Integer
+    if u = invalid then return 0
+    for each r in m.cw
+        if r.u = u and r.pos > 30 and (r.dur <= 0 or r.pos < r.dur * 0.95) then return r.pos
+    end for
+    return 0
+end function
+
+sub rememberPosition(done as Boolean)
+    it = m.playing
+    if it = invalid or it.kind = "live" or it.url = invalid then return
+    at = Int(m.video.position)
+    dur = Int(m.video.duration)
+    keep = []
+    for each r in m.cw
+        if r.u <> it.url then keep.Push(r)
+    end for
+    if not done and at > 30 and (dur <= 0 or at < dur * 0.95) then
+        t = it.title
+        if it.kind = "ep" and m.playList <> invalid and m.playList.title <> invalid and m.playList.title <> "" then t = m.playList.title + " · " + it.title
+        poster = it.HDPosterUrl
+        if (poster = invalid or poster = "") and m.playList <> invalid then poster = m.playList.HDPosterUrl
+        if poster = invalid then poster = ""
+        fmt = it.streamFormat
+        if fmt = invalid then fmt = "mp4"
+        keep.Unshift({ u: it.url, t: t, p: poster, f: fmt, kind: it.kind, pos: at, dur: dur })
+    end if
+    while keep.Count() > 20
+        keep.Pop()
+    end while
+    m.cw = keep
+    reg = CreateObject("roRegistrySection", "greedy")
+    reg.Write("cw", FormatJson(m.cw))
+    reg.Flush()
+end sub
+
+function mmss(s as Integer) as String
+    h = Int(s / 3600)
+    mm = Int((s mod 3600) / 60)
+    ss = s mod 60
+    out = ""
+    if h > 0 then
+        out = h.ToStr() + ":"
+        if mm < 10 then out = out + "0"
+    end if
+    out = out + mm.ToStr() + ":"
+    if ss < 10 then out = out + "0"
+    return out + ss.ToStr()
 end function
 
 ' ---------- Favoritos ----------

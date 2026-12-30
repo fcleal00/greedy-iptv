@@ -207,18 +207,34 @@ def parse(text):
     return out
 
 
-# 📘 check(url): teste de consistência do link (opção --check). Faz uma requisição curta e devolve
-# 📘 "alive" (funciona), "geo" (bloqueado por país, 403/451) ou "dead" (fora do ar). Rodada em paralelo em main().
-def check(url, timeout=5):
-    req = urllib.request.Request(url, headers={"User-Agent": UA, "Range": "bytes=0-2047"})
+# 📘 check(url, opts): teste de consistência do link (opção --check). Faz uma requisição curta e devolve
+# 📘 "alive" (funciona), "geo" (bloqueado por país, 401/403/451) ou "dead" (fora do ar). Rodada em paralelo em main().
+# 📘 v2: usa o user-agent/referer que o próprio canal declara em #EXTVLCOPT (sem isso alguns servidores recusam e o
+#    canal parecia "morto" sem estar) e tenta de novo, com mais paciência, antes de dar um canal como morto.
+PROBE_UA = "VLC/3.0.20 LibVLC/3.0.20"   # identificação de player comum; a do canal tem prioridade
+
+
+def _probe(url, opts, timeout):
+    headers = {"User-Agent": PROBE_UA, "Range": "bytes=0-4095"}
+    for o in opts or []:
+        m = re.match(r"#EXTVLCOPT:http-(user-agent|referrer|referer)=(.+)", o.strip(), re.I)
+        if m: headers["User-Agent" if m.group(1).lower() == "user-agent" else "Referer"] = m.group(2).strip()
+    req = urllib.request.Request(url, headers=headers)
     try:
         with urllib.request.urlopen(req, timeout=timeout) as r:
-            head = r.read(2048)
-            return "dead" if ".m3u8" in url.lower() and b"#EXTM3U" not in head else "alive"
+            head = r.read(4096)
+            if ".m3u8" in url.lower() and b"#EXTM3U" not in head[:1024].lstrip(b"\xef\xbb\xbf \r\n"):
+                return "dead"
+            return "alive"
     except urllib.error.HTTPError as e:
         return "geo" if e.code in (401, 403, 451) else "dead"
     except Exception:
         return "dead"
+
+
+def check(url, opts=None, timeout=5):
+    st = _probe(url, opts, timeout)
+    return _probe(url, opts, 8) if st == "dead" else st   # 2ª chance: servidor lento ≠ canal morto
 
 
 # 📘 REPO / OWN_EPG: dentro do GitHub Actions, GITHUB_REPOSITORY = "fcleal00/greedy-iptv". Com isso o cabeçalho das
@@ -267,7 +283,7 @@ def main():
     ap.add_argument("--out", default="playlists")
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--drop-geo", action="store_true")
-    ap.add_argument("--workers", type=int, default=24)
+    ap.add_argument("--workers", type=int, default=32)
     # 📘 argparse lê as opções da linha de comando. No workflow (.yml) chamamos:
     #    python tools/greedy_refresh.py --out playlists --sources sources.json --check
     #    Cada "--algo" usado lá precisa estar declarado aqui; senão o Python recusa.
@@ -335,7 +351,7 @@ def main():
     if a.check:
         streams = merged + [alt for c in merged for alt in c["alternates"]]
         with cf.ThreadPoolExecutor(a.workers) as ex:
-            for c, st in zip(streams, ex.map(lambda c: check(c["url"]), streams)): c["status"] = st
+            for c, st in zip(streams, ex.map(lambda c: check(c["url"], c["opts"]), streams)): c["status"] = st
         final = []
         for c in merged:
             options = [c] + c["alternates"]
@@ -349,7 +365,9 @@ def main():
         merged = final
 
     order = list(TYPES.values())
-    merged.sort(key=lambda c: ({"BR": 0, "US": 1}.get(c["country"], 2), order.index(c["type"]), c["name"].lower()))
+    # 📘 v2: dentro de cada tipo, canais que funcionam em qualquer lugar e 24 h vêm antes dos bloqueados/temporários.
+    merged.sort(key=lambda c: ({"BR": 0, "US": 1}.get(c["country"], 2), order.index(c["type"]),
+                               bool(c["geo"]), bool(c["part_time"]), c["name"].lower()))
     os.makedirs(a.out, exist_ok=True)
     files = {"greedy-all.m3u": merged,
              "greedy-br.m3u": [c for c in merged if c["country"] == "BR"],

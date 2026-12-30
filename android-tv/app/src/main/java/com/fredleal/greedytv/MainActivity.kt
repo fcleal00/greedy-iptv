@@ -76,13 +76,19 @@ class MainActivity : Activity() {
         }
 
         @JavascriptInterface
-        fun play(url: String, title: String, opts: String, live: Boolean) {
+        fun play(url: String, title: String, opts: String, live: Boolean) = playAt(url, title, opts, live, 0.0)
+
+        // 📘 v2: playAt(..., início em ms) — usado pelo "Continuar assistindo".
+        //    (números chegam do JavaScript como Double; convertemos para Long)
+        @JavascriptInterface
+        fun playAt(url: String, title: String, opts: String, live: Boolean, startMs: Double) {
             runOnUiThread {
                 val i = Intent(this@MainActivity, PlayerActivity::class.java)
                     .putExtra(PlayerActivity.EXTRA_URL, url)
                     .putExtra(PlayerActivity.EXTRA_TITLE, title)
                     .putExtra(PlayerActivity.EXTRA_OPTS, opts)
                     .putExtra(PlayerActivity.EXTRA_LIVE, live)
+                    .putExtra(PlayerActivity.EXTRA_START, startMs.toLong())
                 startActivityForResult(i, REQ_PLAY)
             }
         }
@@ -95,6 +101,11 @@ class MainActivity : Activity() {
         when (resultCode) {
             PlayerActivity.RESULT_NEXT -> web.evaluateJavascript("step(1)", null)
             PlayerActivity.RESULT_PREV -> web.evaluateJavascript("step(-1)", null)
+            RESULT_OK -> if (data != null) {                       // v2: posição do filme/episódio para "Continuar assistindo"
+                val pos = data.getLongExtra(PlayerActivity.EXTRA_POS, 0L)
+                val dur = data.getLongExtra(PlayerActivity.EXTRA_DUR, -1L)
+                web.evaluateJavascript("window.tvProgress&&tvProgress($pos,$dur)", null)
+            }
         }
     }
 

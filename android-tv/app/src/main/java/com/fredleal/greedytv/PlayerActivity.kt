@@ -1,6 +1,7 @@
 package com.fredleal.greedytv
 
 import android.app.Activity
+import android.content.Intent
 import android.graphics.Color
 import android.os.Bundle
 import android.view.Gravity
@@ -10,6 +11,7 @@ import android.widget.FrameLayout
 import android.widget.TextView
 import android.widget.Toast
 import androidx.annotation.OptIn
+import androidx.media3.common.C
 import androidx.media3.common.MediaItem
 import androidx.media3.common.MimeTypes
 import androidx.media3.common.PlaybackException
@@ -100,8 +102,27 @@ class PlayerActivity : Activity() {
                 finish()
             }
         })
+        // 📘 v2: "continuar assistindo" — a página manda de onde retomar (ms); ao fechar, devolvemos a posição.
+        val start = intent.getLongExtra(EXTRA_START, 0L)
+        if (!live && start > 0) exo.seekTo(start)
+        exo.addListener(object : Player.Listener {
+            override fun onPlaybackStateChanged(state: Int) {
+                if (state == Player.STATE_ENDED && !live) finish()   // terminou: volta (e a página abre o próximo episódio)
+            }
+        })
         exo.prepare()
         exo.playWhenReady = true
+    }
+
+    // 📘 v2: antes de fechar, conta para a página onde o vídeo parou (só filmes/episódios; canal ao vivo não tem posição).
+    override fun finish() {
+        val p = player
+        if (!live && p != null) {
+            val dur = if (p.duration == C.TIME_UNSET) -1L else p.duration
+            val pos = if (p.playbackState == Player.STATE_ENDED && dur > 0) dur else p.currentPosition
+            if (pos > 0) setResult(RESULT_OK, Intent().putExtra(EXTRA_POS, pos).putExtra(EXTRA_DUR, dur))
+        }
+        super.finish()
     }
 
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
@@ -116,9 +137,9 @@ class PlayerActivity : Activity() {
 
     override fun onStop() {
         super.onStop()
-        player?.release()
+        if (!isFinishing) finish()        // primeiro grava a posição (finish usa o player)…
+        player?.release()                  // …depois libera o player
         player = null
-        if (!isFinishing) finish()
     }
 
     companion object {
@@ -126,6 +147,9 @@ class PlayerActivity : Activity() {
         const val EXTRA_TITLE = "title"
         const val EXTRA_OPTS = "opts"
         const val EXTRA_LIVE = "live"
+        const val EXTRA_START = "start"
+        const val EXTRA_POS = "pos"
+        const val EXTRA_DUR = "dur"
         const val RESULT_NEXT = 101
         const val RESULT_PREV = 102
     }

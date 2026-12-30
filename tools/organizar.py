@@ -125,6 +125,17 @@ NOISE_RX = re.compile(r"(?<![\w])(h\.?26[45]|hevc|x26[45]|avc|aac|ac3|dd5\.?1|hd
 LANG = [("Dublado", re.compile(r"(?<![\w])(dub|dublado|pt-?br|portugu[eê]s|nacional|audio pt)(?![\w])", re.I)),
         ("Legendado", re.compile(r"(?<![\w])(leg|legendado|legendas?|sub(?:s|bed)?)(?![\w])", re.I)),
         ("Dual", re.compile(r"(?<![\w])dual(?:\s*audio)?(?![\w])", re.I))]
+# 📘 v2: resoluções "estranhas" que as listas do iptv-org põem no nome: "(712p)", "(540p)", "(396p)".
+RES_RX = re.compile(r"\(\s*\d{3,4}\s*[pi]\s*\)|(?<![\w])\d{3,4}[pi](?![\w])", re.I)
+# 📘 v2: país por extenso entre parênteses — "(United States)", "(Brasil)" — vira código e sai do nome.
+COUNTRY_NAMES = {"united states": "US", "usa": "US", "estados unidos": "US", "eua": "US", "brazil": "BR", "brasil": "BR",
+                 "portugal": "PT", "mexico": "MX", "méxico": "MX", "argentina": "AR", "spain": "ES", "españa": "ES",
+                 "espanha": "ES", "france": "FR", "frança": "FR", "germany": "DE", "alemanha": "DE", "italy": "IT",
+                 "itália": "IT", "united kingdom": "GB", "uk": "GB", "reino unido": "GB", "canada": "CA", "canadá": "CA",
+                 "chile": "CL", "colombia": "CO", "colômbia": "CO", "peru": "PE", "uruguay": "UY", "uruguai": "UY",
+                 "latin america": "", "latam": "", "latinoamérica": "", "international": "", "internacional": "",
+                 "worldwide": "", "global": ""}
+COUNTRY_PAREN = re.compile(r"\(\s*(" + "|".join(sorted(map(re.escape, COUNTRY_NAMES), key=len, reverse=True)) + r")\s*\)", re.I)
 SUPERSCRIPT = str.maketrans("ᴬᴮᴰᴱᴳᴴᴵᴶᴷᴸᴹᴺᴼᴾᴿᵀᵁⱽᵂ", "ABDEGHIJKLMNOPRTUVW")
 
 
@@ -155,14 +166,27 @@ def clean_name(name):
     lang = next((l for l, rx in LANG if rx.search(s)), "")
     keep_flags = re.findall(r"\[(?:Geo-blocked|Not 24/7)\]", s)
     s = re.sub(r"\[(?:Geo-blocked|Not 24/7)\]", " ", s)
+    m = COUNTRY_PAREN.search(s)                                       # v2: "(United States)" → US
+    if m:
+        country = country or COUNTRY_NAMES[m.group(1).lower()]
+        s = COUNTRY_PAREN.sub(" ", s)
+    q2 = RES_RX.findall(s)                                            # v2: "(712p)" conta como qualidade
+    if q2:
+        px = max(int(re.sub(r"\D", "", x)) for x in q2)
+        quality = max(quality, 4 if px >= 1000 else 3 if px >= 700 else 2 if px >= 460 else 1)
+        s = RES_RX.sub(" ", s)
     s = re.sub(r"\[[^\]]*\]|\{[^}]*\}", " ", s)                       # [HD] {x264} [BR]
     s = re.sub(r"\(\s*\)", " ", QUALITY_RX.sub(" ", NOISE_RX.sub(" ", s)))
     for _, rx in LANG:
         s = rx.sub(" ", s)
     s = re.sub(r"\(\s*[\-|/]*\s*\)", " ", s)
     s = re.sub(r"\s*[\-–|:•/]+\s*$|^\s*[\-–|:•/]+\s*", "", re.sub(r"\s{2,}", " ", s)).strip()
+    tail = re.search(r"\s([A-Z]{2})$", s)                             # v2: sufixo solto " BR" / " US"
+    if tail and tail.group(1) in COUNTRIES and len(s) > 6:
+        country = country or tail.group(1).replace("UK", "GB")
+        s = s[:tail.start()].rstrip()
     if s.isupper() and len(s) > 4:                                    # "GLOBO NEWS" → "Globo News"; siglas curtas ficam
-        s = " ".join(w if len(w) <= 3 else w.capitalize() for w in s.split())
+        s = " ".join(w if len(w) <= 4 else w.capitalize() for w in s.split())
     s = (s + " " + " ".join(keep_flags)).strip()
     return (s or raw.strip()), country, quality, lang
 
@@ -467,8 +491,9 @@ class TMDB:
         if strict and not year:
             return None
         ck = f"{kind}|{norm(title)}|{year or ''}|{int(strict)}"
-        if ck in self.cache:
-            return self.cache[ck] or None
+        hit = self.cache.get(ck)
+        if ck in self.cache and not (isinstance(hit, dict) and "votes" not in hit):   # v2: refaz 1× os antigos sem nº de votos
+            return hit or None
         want, tol = norm(title), (1 if kind == "movie" else 2)
         best, best_score = None, 0
         for y in ([year, None] if year else [None]):
@@ -507,7 +532,8 @@ class TMDB:
                     "year": int(date[:4]) if date[:4].isdigit() else 0,
                     "poster": TMDB_IMG + best["poster_path"] if best.get("poster_path") else "",
                     "genres": [self.genres.get(g, "") for g in best.get("genre_ids", [])[:3] if self.genres.get(g)],
-                    "rating": round(best.get("vote_average") or 0, 1)}
+                    "rating": round(best.get("vote_average") or 0, 1),
+                    "votes": int(best.get("vote_count") or 0)}   # v2: nº de votos → nota ponderada nos apps
         self.cache[ck] = info or 0
         return info
 
@@ -569,6 +595,8 @@ def _apply(attrs, info):
         attrs["tvg-genre"] = ", ".join(info["genres"])
     if info["rating"]:
         attrs["tvg-rating"] = info["rating"]
+    if info.get("votes"):                    # v2: cache antigo não tem; os apps assumem poucos votos
+        attrs["tvg-votes"] = info["votes"]
     attrs["tvg-logo"] = info["poster"]
 
 

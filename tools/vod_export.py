@@ -14,7 +14,7 @@ Optional: set TMDB_API_KEY (your own free TMDB key) to use TMDB posters. TMDB is
 This product uses the TMDB API but is not endorsed or certified by TMDB.
 Usage: python3 vod_export.py --out playlists [--films 300] [--series 60]
 """
-import argparse, concurrent.futures as cf, json, os, re, sys, urllib.parse, urllib.request
+import argparse, concurrent.futures as cf, json, os, re, sys, time, urllib.error, urllib.parse, urllib.request
 from datetime import datetime, timezone
 
 # 📘 Filtros de busca no Internet Archive: só domínio público / Creative Commons (LICENSE) e sem conteúdo adulto (SAFE).
@@ -134,10 +134,27 @@ WD_SPARQL = """SELECT ?film (SAMPLE(?pt) AS ?ptl) (SAMPLE(?en) AS ?enl) (MIN(YEA
 
 
 # 📘 wikiflix(out): roda a consulta WD_SPARQL e grava greedy-wikiflix-vod.m3u.
-def wikiflix(out):
-    url = "https://query.wikidata.org/sparql?" + urllib.parse.urlencode({"format": "json", "query": WD_SPARQL})
+# 📘 v2: wd_query(sparql): consulta o Wikidata com paciência. O servidor às vezes limita a "1 pedido por minuto"
+#    (HTTP 429); antes isso derrubava a lista de desenhos inteira. Agora espera o tempo pedido e tenta até 3 vezes.
+_WD_LAST = [0.0]
+
+
+def wd_query(sparql, tries=3):
+    url = "https://query.wikidata.org/sparql?" + urllib.parse.urlencode({"format": "json", "query": sparql})
     req = urllib.request.Request(url, headers={**UA, "Accept": "application/sparql-results+json"})
-    rows = json.load(urllib.request.urlopen(req, timeout=120))["results"]["bindings"]
+    for n in range(tries):
+        wait = 65 - (time.time() - _WD_LAST[0])          # no máximo 1 consulta por minuto, como o Wikidata pede
+        if _WD_LAST[0] and wait > 0: time.sleep(wait)
+        try:
+            _WD_LAST[0] = time.time()
+            return json.load(urllib.request.urlopen(req, timeout=120))["results"]["bindings"]
+        except urllib.error.HTTPError as e:
+            if e.code not in (429, 502, 503, 504) or n == tries - 1: raise
+            time.sleep(int(e.headers.get("Retry-After") or 65))
+
+
+def wikiflix(out):
+    rows = wd_query(WD_SPARQL)
     lines = ["#EXTM3U"]
     for b in rows:
         title = (b.get("ptl") or b.get("enl") or {"value": b["film"]["value"].rsplit("/", 1)[-1]})["value"]
@@ -162,7 +179,7 @@ def wikiflix(out):
 # 📘 library_of_congress(out): filmes de domínio público do acervo da Biblioteca do Congresso dos EUA
 # 📘 (API loc.gov, formato JSON) → greedy-loc-vod.m3u.
 def library_of_congress(out):
-    lines, page = ["#EXTM3U"], 1
+    lines, page, seen = ["#EXTM3U"], 1, set()
     while page <= 8:   # 📘 ACELERADO: até 8 páginas (≈1.200 títulos olhados) em vez de 20; quase todos com vídeo vêm antes
         j = get_json(f"https://www.loc.gov/collections/national-screening-room/?fo=json&c=150&sp={page}&at=results,pagination")
         for it in j.get("results", []):
@@ -171,6 +188,10 @@ def library_of_congress(out):
                 continue   # only downloadable titles (believed public domain by the Library)
             yr = re.search(r"\d{4}", str(it.get("date", "")))
             title = str(it.get("title", "Sem título")).strip()
+            title = re.sub(r"\s*\[\d{4}\]\s*$", "", title)          # v2: "... [1917]" duplicava o ano
+            k = (re.sub(r"\W+", "", title.lower()), yr.group() if yr else "")
+            if k in seen: continue                                   # v2: mesmo título + ano = repetido
+            seen.add(k)
             lines.append(entry(f"{title} ({yr.group()})" if yr else title, res["video"], res.get("poster") or res.get("image", ""),
                                "Library of Congress"))
         if not (j.get("pagination") or {}).get("next"):
@@ -206,8 +227,10 @@ def cartoons(out):
             best = max(vids, key=lambda v: v["length"])
             lines.append(entry(f"{doc.get('title', doc['identifier'])} ({yr})" if yr else str(doc.get("title", doc["identifier"])),
                                best["url"], f"https://archive.org/services/img/{doc['identifier']}", "Desenhos"))
-    url = "https://query.wikidata.org/sparql?" + urllib.parse.urlencode({"format": "json", "query": WD_CARTOONS})
-    rows = json.load(urllib.request.urlopen(urllib.request.Request(url, headers={**UA, "Accept": "application/sparql-results+json"}), timeout=120))["results"]["bindings"]
+    try:                                   # v2: se o Wikidata falhar, os desenhos do Archive continuam na lista
+        rows = wd_query(WD_CARTOONS)
+    except Exception as e:
+        print(f"! desenhos/Wikidata: {e}", file=sys.stderr); rows = []
     for b in rows:
         yr = int(b["year"]["value"]) if "year" in b else 0
         if yr > CARTOON_MAX: continue
@@ -222,6 +245,23 @@ def cartoons(out):
         if v: lines.append(entry(f"{title} ({yr})" if yr else title, v, v + "?width=240", "Desenhos"))
     with open(os.path.join(out, "greedy-desenhos-vod.m3u"), "w", encoding="utf-8") as f: f.write("\n".join(lines) + "\n")
     return {"entries": len(lines) - 1}
+
+
+# 📘 v2: tidy_clip(nome): "BEHEMOTH - Off To War! (OFFICIAL MUSIC VIDEO).webm" → "Behemoth – Off To War!".
+CLIP_NOISE = re.compile(r"\s*[\(\[]\s*(official|oficial|music|video|vídeo|clipe|clip|lyric|lyrics|audio|áudio|hd|4k|"
+                        r"remaster(?:ed)?|visuali[sz]er|live|ao vivo|mv)[^\)\]]*[\)\]]", re.I)
+
+
+def tidy_clip(name):
+    s = re.sub(r"\.(webm|ogv|mp4|mov|mkv)$", "", name, flags=re.I)
+    s = CLIP_NOISE.sub("", s)
+    s = re.sub(r"\s*[-–]\s*(official )?(music ?video|musicvideo|videoclip|clipe)\s*$", "", s, flags=re.I)
+    s = re.sub(r"[_]+", " ", s)
+    s = re.sub(r"\s+[-–]\s+", " – ", re.sub(r"\s{2,}", " ", s)).strip(" -–")
+    parts = s.split(" – ", 1)
+    if parts[0].isupper() and len(parts[0]) > 4:           # artista em CAIXA ALTA → Capitalizado (siglas curtas ficam)
+        parts[0] = " ".join(w.capitalize() if len(w) > 4 and w.isalpha() else w for w in parts[0].split())
+    return " – ".join(parts) or name
 
 
 # 📘 music_videos(out): clipes musicais com licença livre da categoria "Music videos" do Wikimedia Commons.
@@ -240,7 +280,7 @@ def music_videos(out, pages=5):
             if vi.get("mediatype") != "VIDEO": continue
             md = vi.get("extmetadata", {})
             mp4 = next((d["src"] for d in vi.get("derivatives", []) if "mp4" in d.get("type", "") or "quicktime" in d.get("type", "")), None)
-            name = strip(md.get("ObjectName", {}).get("value")) or pg["title"][5:]
+            name = tidy_clip(strip(md.get("ObjectName", {}).get("value")) or pg["title"][5:])
             artist, lic = strip(md.get("Artist", {}).get("value"))[:60], strip(md.get("LicenseShortName", {}).get("value"))
             lines.append(entry(name, mp4 or vi["url"].split("?")[0], vi.get("thumburl", ""), "Clipes", f' tvg-license="{lic}" tvg-artist="{artist}"'))
         if "continue" not in j: break

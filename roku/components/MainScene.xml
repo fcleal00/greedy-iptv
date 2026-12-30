@@ -31,6 +31,11 @@
                 numColumns="3" numRows="5" drawFocusFeedback="false" vertFocusAnimationStyle="floatingFocus" visible="false" />
             <MarkupGrid id="vodGrid" translation="[565,237]" itemComponentName="PosterItem" itemSize="[190,370]" itemSpacing="[26,22]"
                 numColumns="6" numRows="3" drawFocusFeedback="false" vertFocusAnimationStyle="floatingFocus" visible="false" />
+            <!-- 📘 v2 · Início: trilhos de cartões (continuar assistindo, favoritos, ao vivo agora, em alta, filmes, séries, desenhos) -->
+            <RowList id="home" translation="[560,150]" itemComponentName="HomeItem" numRows="3"
+                itemSize="[1330,400]" itemSpacing="[0,24]" rowItemSize="[[200,300]]" rowItemSpacing="[[24,0]]"
+                showRowLabel="[true]" rowLabelOffset="[[0,8]]" rowLabelColor="0xFFFFFFFF" rowLabelFont="font:MediumBoldSystemFont"
+                drawFocusFeedback="false" rowFocusAnimationStyle="floatingFocus" vertFocusAnimationStyle="fixedFocus" visible="false" />
             <Label id="empty" translation="[560,300]" width="1300" wrap="true" text="" color="0xFFFFFFB3" font="font:MediumSystemFont" />
         </Group>
 
