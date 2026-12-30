@@ -50,7 +50,10 @@ jobs:
       #    duplicados, classifica por tipo, testa os links (--check) e grava playlists/*.m3u + report.json.
       #    Se este passo falhar, o ❌ aparece em segundos: veja a última linha do log (arquivo e linha do erro).
       - name: Channels from GitHub lists + legal filter + link check
-        run: python tools/greedy_refresh.py --out playlists --sources sources.json
+        # 📘 v2: --check volta ligado. Só sai canal que falha DUAS vezes (5 s e 8 s); bloqueado por país fica,
+        #    marcado [Geo-blocked], no fim da categoria. Usa o user-agent/referer que cada canal pede.
+        timeout-minutes: 25
+        run: python tools/greedy_refresh.py --out playlists --sources sources.json --check
 
       # 📘 Filmes, séries, desenhos (até 2000) e clipes sob demanda, só de acervos de domínio público/licença livre.
       #    continue-on-error: se um acervo estiver fora do ar, a rotina segue sem ele.
