@@ -14,7 +14,7 @@ Optional: set TMDB_API_KEY (your own free TMDB key) to use TMDB posters. TMDB is
 This product uses the TMDB API but is not endorsed or certified by TMDB.
 Usage: python3 vod_export.py --out playlists [--films 300] [--series 60]
 """
-import argparse, concurrent.futures as cf, json, os, re, sys, time, urllib.error, urllib.parse, urllib.request
+import argparse, concurrent.futures as cf, gzip, json, os, re, sys, time, urllib.error, urllib.parse, urllib.request
 from datetime import datetime, timezone
 
 # 📘 Filtros de busca no Internet Archive: só domínio público / Creative Commons (LICENSE) e sem conteúdo adulto (SAFE).
@@ -38,9 +38,9 @@ def left():
     return DEADLINE[0] - time.time()
 
 
-def get_json(url):
+def get_json(url, timeout=60):
     if left() <= 0: raise TimeoutError("sem tempo neste passo")
-    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=max(5, min(60, left()))) as r:
+    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=max(5, min(timeout, left()))) as r:
         return json.load(r)
 
 
@@ -93,13 +93,47 @@ def videos(identifier, files):
 
 
 # 📘 item_files(doc): busca a lista de arquivos de um item do Archive (API /metadata).
-def item_files(doc):
-    if left() <= 0: return doc, []
+# 📘 v2.5.2 · CACHE (playlists/ia-cache.json.gz): a lista de arquivos de um filme de domínio público quase nunca muda,
+#    mas era baixada de novo TODO dia para ~1.900 itens (WikiFlix + desenhos + filmes + séries). O Archive responde
+#    devagar a tantas consultas seguidas: em 01/01 só os desenhos levaram 10 min. Agora cada item fica guardado
+#    IA_DAYS dias (só os .mp4, que é o que os apps usam) e, por dia, só os novos ou vencidos são consultados.
+#    Cada consulta tem no máximo 20 s: item que trava não prende mais a fila.
+IA_CACHE, IA_DAYS, IA_PATH = {}, 21, [None]
+TODAY = int(time.time() // 86400)
+
+
+def ia_cache_load(out):
+    IA_PATH[0] = os.path.join(out, "ia-cache.json.gz")
     try:
-        return doc, get_json("https://archive.org/metadata/" + urllib.parse.quote(doc["identifier"])).get("files", [])
+        with gzip.open(IA_PATH[0], "rt", encoding="utf-8") as f:
+            IA_CACHE.update(json.load(f))
+    except Exception:
+        pass
+
+
+def ia_cache_save():
+    if not IA_PATH[0]: return
+    keep = {k: v for k, v in IA_CACHE.items() if TODAY - v.get("d", 0) <= IA_DAYS * 2}
+    with gzip.open(IA_PATH[0], "wt", encoding="utf-8") as f:
+        json.dump(keep, f, ensure_ascii=False, separators=(",", ":"))
+
+
+def item_files(doc):
+    ident = doc["identifier"]
+    c = IA_CACHE.get(ident)
+    # cada item vence num dia diferente (hash), para não renovar tudo no mesmo dia
+    if c and TODAY - c["d"] < IA_DAYS - (sum(map(ord, ident)) % 5):
+        return doc, c["f"]
+    if left() <= 0: return doc, (c or {}).get("f", [])
+    try:
+        files = get_json("https://archive.org/metadata/" + urllib.parse.quote(ident), timeout=20).get("files", [])
     except Exception as e:
-        print(f"! {doc['identifier']}: {e}", file=sys.stderr)
-        return doc, []
+        print(f"! {ident}: {e}", file=sys.stderr)
+        return doc, (c or {}).get("f", [])      # falhou: usa a versão guardada, se houver
+    keep = [{k: f[k] for k in ("name", "format", "length", "original", "source", "title") if k in f}
+            for f in files if str(f.get("name", "")).lower().endswith(".mp4")]
+    IA_CACHE[ident] = {"d": TODAY, "f": keep}
+    return doc, keep
 
 
 # 📘 year_of(doc): extrai o ano do item (campo year ou date) para mostrar "Título (1950)".
@@ -342,6 +376,14 @@ def main():
     ap.add_argument("--minutes", type=float, default=13, help="tempo máximo do script (o passo do workflow tem 15)")
     a = ap.parse_args()
     DEADLINE[0] = time.time() + a.minutes * 60
+    ia_cache_load(a.out)
+    try:
+        run(a)
+    finally:
+        ia_cache_save()                  # guarda o cache mesmo se algo falhar no meio
+
+
+def run(a):
     os.makedirs(a.out, exist_ok=True)
     report = {"generated_utc": datetime.now(timezone.utc).isoformat(timespec="seconds")}
 
@@ -378,7 +420,7 @@ def main():
         fn = f"greedy-{kind}-vod.m3u"
         report[fn] = {"items": len(docs), "without_mp4": skipped, **save(a.out, fn, lines)}
         print(f"✓ {fn}: {report[fn]}", flush=True)
-    for name, fn in (("wikiflix", wikiflix), ("library_of_congress", library_of_congress), ("desenhos", cartoons), ("clipes", music_videos)):
+    for name, fn in (("wikiflix", wikiflix), ("library_of_congress", library_of_congress), ("clipes", music_videos), ("desenhos", cartoons)):
         if left() < 60:
             report[name] = {"skipped": "sem tempo"}; print(f"! {name}: sem tempo — fica a lista anterior", flush=True); continue
         t0 = time.time()

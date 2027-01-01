@@ -880,6 +880,11 @@ LINK_TIMEOUT, LINK_DAYS = 8, 7
 # 📘 v2.3: teste de links para listas enormes — 48 testes ao mesmo tempo, no máximo 6 por servidor (não sobrecarrega
 #    o archive.org), limite de LINK_MINUTES por rodada; o que não deu tempo fica para amanhã (não é apagado).
 LINK_WORKERS, LINK_PER_HOST, LINK_MINUTES = 48, 6, 20
+# 📘 v2.5.2: em 01/01 o teste levou 11 min por causa de UM servidor (vídeos da Biblioteca do Congresso) que não
+#    respondia: cada link esperava 8 s, 6 por vez, e como "sem resposta" não era guardado, tudo se repetia todo dia.
+#    Agora: (1) "sem resposta" fica guardado UNSURE_DAYS dias (chave "?"+link) antes de testar de novo;
+#    (2) servidor com HOST_GIVEUP respostas vazias seguidas é deixado para a próxima rodada (nada é apagado).
+UNSURE_DAYS, HOST_GIVEUP = 3, 12
 
 
 def _probe(url):
@@ -900,30 +905,42 @@ def check_links(folder):
     now = time.time()
     files = sorted(f for f in os.listdir(folder) if f.endswith("-vod.m3u"))
     data = {f: _read_vod(os.path.join(folder, f)) for f in files}
-    todo = sorted({it["url"] for f in files for it in data[f][1] if now - cache.get(it["url"], 0) > LINK_DAYS * 86400},
+    fresh = lambda u: now - cache.get(u, 0) <= LINK_DAYS * 86400 or now - cache.get("?" + u, 0) <= UNSURE_DAYS * 86400
+    todo = sorted({it["url"] for f in files for it in data[f][1] if not fresh(it["url"])},
                   key=lambda u: cache.get(u, 0))                 # os nunca testados (ou mais antigos) primeiro
     sems, lock, stop = {}, threading.Lock(), time.monotonic() + max(0, min(LINK_MINUTES * 60, time_left()))
+    misses, skipped_hosts = {}, set()
 
     def probe(u):
-        if time.monotonic() > stop: return "?"                   # sem tempo: fica para a próxima rodada
+        if time.monotonic() > stop: return "skip"                # sem tempo: fica para a próxima rodada
         host = urllib.parse.urlsplit(u).netloc
         with lock: sem = sems.setdefault(host, threading.Semaphore(LINK_PER_HOST))
-        with sem: return _probe(u)
+        with sem:
+            if misses.get(host, 0) >= HOST_GIVEUP:               # servidor não responde: tenta outro dia
+                skipped_hosts.add(host); return "skip"
+            r = _probe(u)
+        with lock: misses[host] = misses.get(host, 0) + 1 if r == "?" else 0
+        return r
     with cf.ThreadPoolExecutor(LINK_WORKERS) as ex:
         result = dict(zip(todo, ex.map(probe, todo)))
+    if skipped_hosts:
+        print(f"! links: servidores sem resposta, testados outro dia: {sorted(skipped_hosts)}", flush=True)
     removed = {}
     for f in files:
         head, items = data[f]
         kept = [it for it in items if result.get(it["url"]) != "dead"]
         for it in kept:
-            if result.get(it["url"]) == "ok":
-                cache[it["url"]] = now
+            r = result.get(it["url"])
+            if r == "ok":
+                cache[it["url"]] = now; cache.pop("?" + it["url"], None)
+            elif r == "?":
+                cache["?" + it["url"]] = now
         removed[f] = len(items) - len(kept)
         if removed[f]:
             _write_vod(os.path.join(folder, f), head, kept)
     cache = {u: t for u, t in cache.items() if now - t < LINK_DAYS * 86400}
     _save_json(cpath, {u: int(t) for u, t in cache.items()})
-    return removed, len(todo)
+    return removed, sum(1 for r in result.values() if r != "skip")
 
 
 # 📘 v2.3 · fit_size(folder): o GitHub recusa arquivos acima de 100 MB (e avisa acima de 50 MB). Se uma lista
