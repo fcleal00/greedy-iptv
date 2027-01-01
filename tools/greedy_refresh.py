@@ -19,7 +19,7 @@ Usage: python3 greedy_refresh.py --out playlists [--check] [--drop-geo]
    - Se a rotina der ❌, abra Actions → o job → o passo vermelho: a última linha
      do erro (ex.: NameError, SyntaxError) diz o arquivo e a linha do problema.
 """
-import argparse, concurrent.futures as cf, csv, io, json, os, re, sys, urllib.request, urllib.error
+import argparse, concurrent.futures as cf, csv, gzip, io, json, os, re, sys, threading, time, urllib.parse, urllib.request, urllib.error
 from datetime import datetime, timezone
 
 # 📘 Organizador (tools/organizar.py): leitura tolerante de listas bagunçadas, limpeza de nomes e organização de
@@ -253,6 +253,7 @@ def to_m3u(chs, epg=OWN_EPG):
         if c["logo"]: tags.append(f'tvg-logo="{c["logo"]}"')
         tags += [f'tvg-country="{c["country"]}"', f'group-title="{c["type"]}"']
         if len(c["types"]) > 1: tags.append(f'tvg-categories="{";".join(c["types"])}"')
+        if c.get("sources", 1) > 1: tags.append(f'x-sources="{c["sources"]}"')   # v2.4: em quantas fontes o canal aparece
         flag = (" [Geo-blocked]" if c["geo"] else "") + (" [Not 24/7]" if c["part_time"] else "")
         lines.append(f'#EXTINF:-1 {" ".join(tags)},{c["name"]}{flag}')
         lines += c["opts"]
@@ -278,12 +279,60 @@ def write_index(out, report=None):
 # 📘 1) lê opções e o sources.json  2) baixa o banco de canais  3) para cada lista: lê, limpa o nome,
 # 📘 FILTRO LEGAL (legal_issue + blocked_names), tira adulto e duplicados, classifica
 # 📘 3b) organizar.py une variantes e organiza filmes/séries/desenhos/clipes  4) --check: testa os links  5) grava as listas, o report.json e o index.json em playlists/.
+# 📘 v2.3 · check_all(merged, out, workers, minutes, report): teste de links dos canais pensado para listas enormes.
+#    • Limite de tempo (--check-minutes, padrão 12): ao estourar, para de testar. O que não foi testado hoje usa o
+#      último resultado guardado; se nunca foi testado, fica ("unknown") e é testado primeiro na próxima rodada.
+#    • Guarda os resultados em playlists/live-cache.json.gz; um canal testado há menos de LIVE_FRESH_H horas não é
+#      testado de novo (útil quando a rotina roda mais de uma vez no dia).
+#    • Testa primeiro a versão principal de cada canal; as reservas (outras qualidades) só quando a principal falha.
+#    • No máximo PER_HOST testes ao mesmo tempo no mesmo servidor (Pluto, Samsung etc. não nos bloqueiam).
+LIVE_FRESH_H, PER_HOST = 20, 8
+
+
+def check_all(merged, out, workers, minutes, report):
+    cpath = os.path.join(out, "live-cache.json.gz")
+    try:
+        with gzip.open(cpath, "rt", encoding="utf-8") as f: cache = json.load(f)
+    except Exception:
+        cache = {}
+    now, stop = time.time(), time.monotonic() + minutes * 60
+    sems, lock = {}, threading.Lock()
+    tested = [0]
+
+    def probe(c):
+        old = cache.get(c["url"])
+        if old and now - old[1] < LIVE_FRESH_H * 3600: return old[0]
+        if time.monotonic() > stop: return old[0] if old else "unknown"
+        host = urllib.parse.urlsplit(c["url"]).netloc
+        with lock: sem = sems.setdefault(host, threading.Semaphore(PER_HOST))
+        with sem:
+            if time.monotonic() > stop: return old[0] if old else "unknown"
+            st = check(c["url"], c["opts"])
+        with lock:
+            cache[c["url"]] = [st, int(time.time())]; tested[0] += 1
+        return st
+
+    def run(items):
+        items = sorted(items, key=lambda c: (cache.get(c["url"]) or [None, 0])[1])   # nunca testados/mais antigos 1º
+        with cf.ThreadPoolExecutor(workers) as ex:
+            for c, st in zip(items, ex.map(probe, items)): c["status"] = st
+    run(merged)
+    alts = [alt for c in merged if c["status"] not in ("alive", "unknown") for alt in c["alternates"]]
+    run(alts)
+    cache = {u: v for u, v in cache.items() if now - v[1] < 30 * 86400}               # esquece o que sumiu há 30 dias
+    with gzip.open(cpath, "wt", encoding="utf-8") as f: json.dump(cache, f, separators=(",", ":"))
+    report["link_check_tested_now"] = tested[0]
+    report["link_check_time_limit_hit"] = time.monotonic() > stop
+    return merged + alts
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="playlists")
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--drop-geo", action="store_true")
     ap.add_argument("--workers", type=int, default=32)
+    ap.add_argument("--check-minutes", type=float, default=12)   # v2.3: tempo máximo do teste de links
     # 📘 argparse lê as opções da linha de comando. No workflow (.yml) chamamos:
     #    python tools/greedy_refresh.py --out playlists --sources sources.json --check
     #    Cada "--algo" usado lá precisa estar declarado aqui; senão o Python recusa.
@@ -349,21 +398,22 @@ def main():
     print(f"✓ organizador: {vod_stats}")
 
     if a.check:
-        streams = merged + [alt for c in merged for alt in c["alternates"]]
-        with cf.ThreadPoolExecutor(a.workers) as ex:
-            for c, st in zip(streams, ex.map(lambda c: check(c["url"], c["opts"]), streams)): c["status"] = st
+        streams = check_all(merged, a.out, a.workers, a.check_minutes, report)
         final = []
         for c in merged:
             options = [c] + c["alternates"]
-            pick = next((s for s in options if s["status"] == "alive"), None) or next((s for s in options if s["status"] == "geo"), None)
+            pick = next((s for s in options if s.get("status") in ("alive", "unknown")), None) or next((s for s in options if s.get("status") == "geo"), None)
             if pick:
+                pick["sources"] = 1 + len(c["alternates"])
                 pick["geo"] = pick["geo"] or pick["status"] == "geo"
                 pick["type"], pick["types"] = c["type"], c["types"]
                 final.append(pick)
         report["dead_removed"] = len(merged) - len(final)
-        report["link_check"] = {s: sum(1 for c in streams if c["status"] == s) for s in ("alive", "geo", "dead")}
+        report["link_check"] = {s: sum(1 for c in streams if c.get("status") == s) for s in ("alive", "geo", "dead", "unknown")}
         merged = final
 
+    for c in merged:
+        c.setdefault("sources", 1 + len(c.get("alternates", [])))   # v2.4: canal presente em várias listas = mais popular
     order = list(TYPES.values())
     # 📘 v2: dentro de cada tipo, canais que funcionam em qualquer lugar e 24 h vêm antes dos bloqueados/temporários.
     merged.sort(key=lambda c: ({"BR": 0, "US": 1}.get(c["country"], 2), order.index(c["type"]),

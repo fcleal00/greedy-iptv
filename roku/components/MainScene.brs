@@ -54,8 +54,17 @@ sub init()
     m.favs = loadFavs()
     m.status.text = "Carregando listas do GitHub..."
 
+    ' v2.4: carga em etapas — o menu aparece com as seções "carregando" e cada uma entra quando fica pronta
+    m.root = CreateObject("roSGNode", "ContentNode")
+    m.plan = []
+    m.loadedCount = 0
+    m.menuQuiet = false
+    m.shownEntry = invalid
+    m.guide = {}
     m.task = CreateObject("roSGNode", "LoaderTask")
-    m.task.observeField("content", "onLoaded")
+    m.task.observeField("plan", "onPlan")
+    m.task.observeField("section", "onSection")
+    m.task.observeField("done", "onDone")
     m.task.control = "RUN"
     m.menu.setFocus(true)
     m.top.observeField("focusedChild", "onFocusChange")
@@ -70,22 +79,64 @@ sub tickClock()
     m.top.findNode("clock").text = hhmm(nowSecs())
 end sub
 
-sub onLoaded()
-    m.root = m.task.content
+' 📘 v2.4 · onPlan(): a tarefa avisou quais seções vêm (e em que posição do menu). Mostra o menu já completo,
+'    com "···" nas que ainda estão carregando.
+sub onPlan()
+    m.plan = m.task.plan
     m.guide = m.task.guide
     if m.guide = invalid then m.guide = {}
     m.disc = m.task.discover
-    m.status.text = m.task.stamp
     buildMenu()
-    for each k in m.favs
-        markFav(k, true)
+end sub
+
+' 📘 onSection(): uma seção ficou pronta. Entra no lugar certo, marca favoritos, atualiza menu e Início.
+sub onSection()
+    sec = m.task.section
+    if sec = invalid then return
+    m.loadedCount = m.loadedCount + 1
+    if sec.getChildCount() > 0 then
+        at = m.root.getChildCount()
+        for i = 0 to m.root.getChildCount() - 1
+            if m.root.getChild(i).pos > sec.pos then
+                at = i
+                exit for
+            end if
+        end for
+        m.root.insertChild(sec, at)
+        for each k in m.favs
+            if favIn(sec, k) then markFav(k, true)
+        end for
+    end if
+    m.status.text = m.task.stamp
+    if m.loadedCount < m.plan.Count() then m.status.text = m.status.text + "   ·   carregando " + (m.plan.Count() - m.loadedCount).ToStr() + " seções..."
+    shown = m.shownEntry
+    buildMenu()
+    if m.loadedCount = 1 then
+        showEntry(0)
+        m.guideTimer.control = "start"
+    else if shown <> invalid then
+        e = m.entries[shown]
+        if e <> invalid and e.type = "sec" and e.node <> invalid and e.node.isSameNode(sec) and m.panelMode = "" and not m.infoPanel.visible then
+            showEntry(shown)                        ' estava esperando esta seção na tela: mostra agora
+        else if m.home.visible and not m.infoPanel.visible and not m.video.visible then
+            refreshHome()                           ' trilhos novos no Início
+        end if
+    end if
+end sub
+
+function favIn(sec as Object, k as String) as Boolean
+    for i = 0 to sec.getChildCount() - 1
+        if sec.getChild(i).key = k then return true
     end for
+    return false
+end function
+
+sub onDone()
     if m.root.getChildCount() = 0 then
         m.secTitle.text = "Não consegui baixar as listas. Confira a internet e abra de novo."
-        return
+        m.home.visible = false
     end if
-    showEntry(0)
-    m.guideTimer.control = "start"
+    m.status.text = m.task.stamp
 end sub
 
 ' 📘 buildMenu(): monta o menu e guarda em m.entries o que cada linha abre
@@ -93,9 +144,22 @@ sub buildMenu()
     mc = CreateObject("roSGNode", "ContentNode")
     m.entries = []
     addEntry(mc, "Início", { type: "home" })
-    for i = 0 to m.root.getChildCount() - 1
-        s = m.root.getChild(i)
-        addEntry(mc, s.title + "   " + s.getChildCount().ToStr(), { type: "sec", node: s })
+    ' seções na ordem do menu (pos); as que ainda não chegaram aparecem com "···"
+    ordered = []
+    for each p in m.plan
+        ordered.Push(p)
+    end for
+    ordered.SortBy("pos")
+    for each p in ordered
+        node = invalid
+        for i = 0 to m.root.getChildCount() - 1
+            if m.root.getChild(i).title = p.t then node = m.root.getChild(i)
+        end for
+        if node <> invalid then
+            addEntry(mc, node.title + "   " + node.getChildCount().ToStr(), { type: "sec", node: node })
+        else if m.loadedCount < m.plan.Count() then
+            addEntry(mc, p.t + "   ···", { type: "pending", t: p.t })
+        end if
     end for
     addEntry(mc, "Favoritos   " + m.favs.Count().ToStr(), { type: "favs" })
     if m.guide.Count() > 0 then addEntry(mc, "Guia de TV", { type: "guide" })
@@ -105,7 +169,13 @@ sub buildMenu()
         end for
     end if
     addEntry(mc, "Buscar", { type: "search" })
+    ' v2.4.1: troca sempre o conteúdo inteiro (trocar só o texto das linhas não redesenhava o menu: ficava "···").
+    '         O foco volta para a mesma linha e m.menuQuiet impede que isso abra outra tela.
+    keep = m.menu.itemFocused
+    m.menuQuiet = true
     m.menu.content = mc
+    if keep <> invalid and keep > 0 and keep < mc.getChildCount() then m.menu.jumpToItem = keep
+    m.menuQuiet = false
 end sub
 
 sub addEntry(mc as Object, title as String, e as Object)
@@ -115,6 +185,7 @@ sub addEntry(mc as Object, title as String, e as Object)
 end sub
 
 sub onMenuFocus()
+    if m.menuQuiet = true then return
     showEntry(m.menu.itemFocused)
 end sub
 
@@ -137,11 +208,20 @@ sub showEntry(i as Integer)
     if m.root = invalid then return
     e = m.entries[i]
     if e = invalid then return
+    m.shownEntry = i
     if e.type = "home" then
         showHome()
         return
     end if
     m.home.visible = false
+    if e.type = "pending" then                     ' v2.4: seção ainda carregando
+        m.chGrid.visible = false
+        m.vodGrid.visible = false
+        m.chips.visible = false
+        m.secTitle.text = e.t
+        m.top.findNode("empty").text = "Carregando " + e.t + "..."
+        return
+    end if
     if e.type = "sec" then
         sec = e.node
     else if e.type = "favs" then
@@ -1012,7 +1092,17 @@ sub toggleFav(item as Object)
         m.favs.Delete(k)
         showToast("Removido dos favoritos: " + item.title)
     else
-        m.favs[k] = true
+        ' v2.4: guarda também título, link e pôster — assim o favorito continua aparecendo mesmo se um dia ficar
+        '       de fora da lista leve do Roku (que só traz os 3.000 mais em alta de cada seção)
+        snap = true
+        if item.url <> invalid and item.url <> "" and (item.kind = "live" or item.kind = "vod" or item.kind = "ep") then
+            fmt = item.streamFormat
+            if fmt = invalid then fmt = ""
+            poster = item.HDPosterUrl
+            if poster = invalid then poster = ""
+            snap = { t: item.title, u: item.url, p: poster, f: fmt, kind: item.kind }
+        end if
+        m.favs[k] = snap
         showToast("Favorito: " + item.title)
     end if
     reg = CreateObject("roRegistrySection", "greedy")
@@ -1049,15 +1139,32 @@ function buildFavs() as Object
     sec.title = "Favoritos"
     sec.addFields({ kind: "favs" })
     groups = [m.root]
+    found = {}
     if m.disc <> invalid then groups.Push(m.disc)
     for each grp in groups
         for i = 0 to grp.getChildCount() - 1
             s = grp.getChild(i)
             for j = 0 to s.getChildCount() - 1
                 it = s.getChild(j)
-                if it.key <> invalid and m.favs.DoesExist(it.key) then sec.appendChild(it.clone(true))
+                if it.key <> invalid and m.favs.DoesExist(it.key) and not found.DoesExist(it.key) then
+                    sec.appendChild(it.clone(true))
+                    found[it.key] = true
+                end if
             end for
         end for
+    end for
+    ' v2.4: favoritos que não estão nas listas de hoje, recriados a partir do que foi guardado
+    for each k in m.favs
+        v = m.favs[k]
+        if not found.DoesExist(k) and type(v) = "roAssociativeArray" then
+            n = sec.createChild("ContentNode")
+            n.title = v.t
+            n.url = v.u
+            n.HDPosterUrl = v.p
+            n.FHDPosterUrl = v.p
+            if v.f <> "" then n.streamFormat = v.f
+            n.addFields({ kind: v.kind, key: k, isFav: true, initials: Left(v.t, 2) })
+        end if
     end for
     return sec
 end function

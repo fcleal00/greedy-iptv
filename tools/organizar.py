@@ -419,7 +419,7 @@ def to_vod_m3u(items, epg=""):
 # 📘 COMO RODA: pelo workflow, depois do vod_export.py:
 #       python tools/organizar.py --tmdb playlists
 #    Ele passa por todos os playlists/*-vod.m3u (menos clipes, que o TMDB não cataloga) e regrava cada um.
-import json, os, sys, urllib.error, urllib.parse, urllib.request
+import gzip, json, os, sys, threading, time, http.client, urllib.error, urllib.parse, urllib.request
 import concurrent.futures as cf
 
 TMDB_API = "https://api.themoviedb.org/3"
@@ -445,16 +445,84 @@ PD_MAX_YEAR = 1990
 
 
 # 📘 TMDB: guarda a chave, o cache e a lista de gêneros; get() faz uma chamada à API (aceita chave v3 ou token v4).
+# 📘 v2.2 · TMDB pensado para listas MUITO grandes. O que mudou e por quê:
+#    1. Conexão reaproveitada (keep-alive), uma por linha de execução: antes cada consulta abria uma conexão HTTPS
+#       nova (o "aperto de mão" TLS custa quase o mesmo que a consulta).
+#    2. Ritmo controlado (até RATE consultas por segundo no total) e nova tentativa automática quando o TMDB
+#       responde 429 ("devagar") ou 5xx — antes isso virava "erro" e o item ficava sem dados até o dia seguinte.
+#    3. "Voo único": se dois itens pedem o MESMO título ao mesmo tempo (comum em listas grandes, com o mesmo filme
+#       em várias fontes), só uma consulta sai e a outra espera a resposta.
+#    4. "Não encontrado" vale por MISS_DAYS dias e depois é consultado de novo (o TMDB ganha cadastros novos);
+#       antes ficava "não encontrado" para sempre.
+#    5. Orçamento por rodada (BUDGET consultas novas): uma lista gigante nova é enriquecida aos poucos, em vários
+#       dias, sem estourar o tempo do GitHub Actions. O que ficou para depois NÃO entra no cache como "não existe".
+#    6. (v2.3) Orçamento também por TEMPO (MINUTES): a rodada para de consultar títulos novos ao atingir o limite.
+#    7. (v2.3) Cache compactado (tmdb-cache.json.gz): ~5× menor, longe do limite de 100 MB por arquivo do GitHub.
+#    8. (v2.3) Respeita o relógio do workflow: se existir JOB_DEADLINE (definido no 1º passo do daily-refresh.yml),
+#       TMDB e teste de links param a tempo de sobrar RESERVE_MIN minutos para os passos finais e o commit.
+RATE, BUDGET, MISS_DAYS, WORKERS, MINUTES, RESERVE_MIN = 38, 150000, 30, 16, 45, 8
+
+
+def time_left():
+    """Segundos até o fim do orçamento do workflow (JOB_DEADLINE − reserva). Sem JOB_DEADLINE: infinito."""
+    d = float(os.environ.get("JOB_DEADLINE") or 0)
+    return d - time.time() - RESERVE_MIN * 60 if d else float("inf")
+
+
+def _load_json(path):
+    """Lê path.gz (novo) ou path (antigo). Sem arquivo → {}."""
+    for p, op in ((path + ".gz", gzip.open), (path, open)):
+        try:
+            with op(p, "rt", encoding="utf-8") as f:
+                return json.load(f)
+        except FileNotFoundError:
+            continue
+        except Exception:
+            return {}
+    return {}
+
+
+def _save_json(path, data):
+    """Grava compactado em path.gz e apaga o path antigo (sem .gz), se existir."""
+    with gzip.open(path + ".gz", "wt", encoding="utf-8", compresslevel=6) as f:
+        json.dump(data, f, ensure_ascii=False, separators=(",", ":"))
+    if os.path.exists(path):
+        os.remove(path)
+
+
 class TMDB:
+    SKIP = "SKIP"   # orçamento da rodada acabou: tenta na próxima
+
     def __init__(self, key, cache_path, lang="pt-BR"):
         self.key, self.lang, self.cache_path = key, lang, cache_path
-        try:
-            with open(cache_path, encoding="utf-8") as f:
-                self.cache = json.load(f)
-        except Exception:
-            self.cache = {}
+        self.cache = _load_json(cache_path)
+        # TMDB fica com até 75% do tempo que resta (o teste de links usa o resto), nunca mais que MINUTES
+        self.deadline = time.monotonic() + max(0, min(MINUTES * 60, time_left() * 0.75))
+        self.today = int(time.time() // 86400)
+        for k, v in list(self.cache.items()):            # "não encontrado" antigo (0) passa a valer por MISS_DAYS
+            if v == 0: self.cache[k] = {"miss": self.today}
         self.genres = {}
         self.calls = 0
+        self._tls = threading.local()
+        self._lock = threading.Lock()
+        self._inflight = {}
+        self._next_slot = 0.0
+
+    def _pace(self):                                       # distribui as consultas: no máximo RATE por segundo
+        with self._lock:
+            now = time.monotonic()
+            slot = max(now, self._next_slot)
+            self._next_slot = slot + 1.0 / RATE
+        if slot > now: time.sleep(slot - now)
+
+    def _conn(self, fresh=False):
+        c = getattr(self._tls, "c", None)
+        if c is None or fresh:
+            if c is not None:
+                try: c.close()
+                except Exception: pass
+            c = self._tls.c = http.client.HTTPSConnection("api.themoviedb.org", timeout=20)
+        return c
 
     # 📘 get(path, params): GET na API do TMDB. Token v4 (começa com "eyJ") vai no cabeçalho; chave v3 vai no link.
     def get(self, path, **params):
@@ -464,10 +532,24 @@ class TMDB:
             headers["Authorization"] = "Bearer " + self.key
         else:
             params["api_key"] = self.key
-        self.calls += 1
-        req = urllib.request.Request(f"{TMDB_API}{path}?" + urllib.parse.urlencode(params), headers=headers)
-        with urllib.request.urlopen(req, timeout=20) as r:
-            return json.load(r)
+        url = "/3" + path + "?" + urllib.parse.urlencode(params)
+        for attempt in range(4):
+            self._pace()
+            with self._lock: self.calls += 1
+            try:
+                c = self._conn(fresh=attempt > 0)
+                c.request("GET", url, headers=headers)
+                r = c.getresponse()
+                body = r.read()
+            except (OSError, http.client.HTTPException):
+                if attempt == 3: raise
+                time.sleep(1 + attempt); continue
+            if r.status == 200:
+                return json.loads(body)
+            if r.status == 429 or r.status >= 500:              # devagar / instável: espera e tenta de novo
+                time.sleep(float(r.getheader("Retry-After") or 1 + attempt)); continue
+            raise urllib.error.HTTPError(url, r.status, r.reason, r.headers, None)
+        raise OSError("TMDB indisponível")
 
     # 📘 load_genres(): baixa uma vez os nomes dos gêneros em português (28 → "Ação", 35 → "Comédia"...).
     def load_genres(self):
@@ -487,13 +569,38 @@ class TMDB:
     #    strict=True (usado nas tentativas com título encurtado) só aceita se o ano do item existir e bater.
     ERROR = "ERR"
 
+    def _cached(self, ck):
+        """Resposta guardada válida: dict (achou), None (não existe, ainda no prazo) ou False (precisa consultar)."""
+        hit = self.cache.get(ck)
+        if isinstance(hit, dict):
+            if "miss" in hit: return None if self.today - hit["miss"] < MISS_DAYS else False
+            return hit if "votes" in hit else False          # v2: refaz 1× os antigos sem nº de votos
+        return False
+
     def find(self, title, year, kind, strict=False):
         if strict and not year:
             return None
         ck = f"{kind}|{norm(title)}|{year or ''}|{int(strict)}"
-        hit = self.cache.get(ck)
-        if ck in self.cache and not (isinstance(hit, dict) and "votes" not in hit):   # v2: refaz 1× os antigos sem nº de votos
-            return hit or None
+        hit = self._cached(ck)
+        if hit is not False:
+            return hit
+        with self._lock:                                     # voo único: o mesmo título só é consultado uma vez
+            ev = self._inflight.get(ck)
+            mine = ev is None
+            if mine:
+                if self.calls >= BUDGET or time.monotonic() > self.deadline: return self.SKIP
+                ev = self._inflight[ck] = threading.Event()
+        if not mine:
+            ev.wait(60)
+            hit = self._cached(ck)
+            return self.ERROR if hit is False else hit
+        try:
+            return self._search(ck, title, year, kind, strict)
+        finally:
+            with self._lock: self._inflight.pop(ck, None)
+            ev.set()
+
+    def _search(self, ck, title, year, kind, strict):
         want, tol = norm(title), (1 if kind == "movie" else 2)
         best, best_score = None, 0
         for y in ([year, None] if year else [None]):
@@ -533,14 +640,16 @@ class TMDB:
                     "poster": TMDB_IMG + best["poster_path"] if best.get("poster_path") else "",
                     "genres": [self.genres.get(g, "") for g in best.get("genre_ids", [])[:3] if self.genres.get(g)],
                     "rating": round(best.get("vote_average") or 0, 1),
-                    "votes": int(best.get("vote_count") or 0)}   # v2: nº de votos → nota ponderada nos apps
-        self.cache[ck] = info or 0
+                    "votes": int(best.get("vote_count") or 0),   # v2: nº de votos → nota ponderada nos apps
+                    "pop": round(best.get("popularity") or 0, 1)}  # v2.4: popularidade TMDB (procura recente)
+        self.cache[ck] = info or {"miss": self.today}
         return info
 
     # 📘 episode_names(tv_id, season): títulos dos episódios de uma temporada {número: "título"} (com cache).
     def episode_names(self, tv_id, season):
         ck = f"season|{tv_id}|{season}"
         if ck not in self.cache:
+            if self.calls >= BUDGET or time.monotonic() > self.deadline: return {}
             try:
                 eps = self.get(f"/tv/{tv_id}/season/{season}").get("episodes", [])
                 self.cache[ck] = {str(e["episode_number"]): e.get("name", "") for e in eps}
@@ -550,8 +659,7 @@ class TMDB:
 
     # 📘 save(): grava o cache em disco (playlists/tmdb-cache.json) para a próxima rodada.
     def save(self):
-        with open(self.cache_path, "w", encoding="utf-8") as f:
-            json.dump(self.cache, f, ensure_ascii=False)
+        _save_json(self.cache_path, self.cache)
 
 
 # 📘 _read_vod(path): lê uma lista *-vod.m3u em blocos [{attrs, name, opts, url}] mantendo a ordem.
@@ -597,6 +705,8 @@ def _apply(attrs, info):
         attrs["tvg-rating"] = info["rating"]
     if info.get("votes"):                    # v2: cache antigo não tem; os apps assumem poucos votos
         attrs["tvg-votes"] = info["votes"]
+    if info.get("pop"):                      # v2.4: usado para escolher o que entra nas listas leves do Roku
+        attrs["tvg-popularity"] = info["pop"]
     attrs["tvg-logo"] = info["poster"]
 
 
@@ -609,6 +719,12 @@ SHOW_NOISE = re.compile(r"(?<![\w])(episodes?|epis[oó]dios?|collection|cole[cç
 #    "fontes não encontradas no TMDB devem ser excluídas"). Se a consulta falhou por erro de rede, o item fica.
 #    Filmes/desenhos avulsos: um a um. Séries: uma busca por série (group-title "Séries · Nome"), aplicada a todos
 #    os episódios, + título de cada episódio quando há S01E02. Devolve (com_metadados, total, removidos).
+# 📘 v2.3: grupo de série = "Séries · Nome" / "Desenhos · Nome", mas NÃO "Desenhos · Anos 1950" (isso é década).
+#    A versão antiga deixava o \s* "devolver" o espaço e a década passava como se fosse o nome de uma série:
+#    todos os desenhos de uma década viravam UMA série chamada "Anos 1950" (e eram apagados).
+SHOW_GROUP = re.compile(r"^(S[eé]ries|Desenhos)\s*·\s*(?!\s|Anos\b)(.+)$")
+
+
 def enrich_file(path, tmdb):
     head, items = _read_vod(path)
     pd = os.path.basename(path) in PD_FILES
@@ -616,7 +732,7 @@ def enrich_file(path, tmdb):
     shows, films = {}, []
     for it in items:
         g = it["attrs"].get("group-title", "")
-        m = re.match(r"^(S[eé]ries|Desenhos)\s*·\s*(?!Anos\b)(.+)$", g)
+        m = SHOW_GROUP.match(g)
         (shows.setdefault(m.group(2).strip(), []) if m else films).append(it)
     drop = set()                                               # ids (id(item)) dos itens a apagar
 
@@ -636,6 +752,9 @@ def enrich_file(path, tmdb):
         info, had_error = None, False
         for t, strict in dict.fromkeys(x for x in tries if x[0] and len(x[0]) >= 3):
             r = tmdb.find(t, year, "movie", strict=strict)
+            if r == TMDB.SKIP:                                  # orçamento acabou: fica fora hoje, volta amanhã
+                drop.add(id(it))
+                return 0
             if r == TMDB.ERROR:
                 had_error = True
                 continue
@@ -661,6 +780,9 @@ def enrich_file(path, tmdb):
         y = YEAR.search(show)
         base = _title_part(SHOW_NOISE.sub(" ", FILE_NOISE.sub(" ", YEAR.sub(" ", re.sub(r"[_\.]+", " ", show))))) or show
         info = tmdb.find(base, int(y.group(1)) if y else 0, "tv")
+        if info == TMDB.SKIP:
+            drop.update(id(ep) for ep in eps)
+            return 0
         if info == TMDB.ERROR:
             return 0
         if FAKE.search(show):
@@ -687,7 +809,7 @@ def enrich_file(path, tmdb):
             n += 1
         return n
 
-    with cf.ThreadPoolExecutor(6) as ex:                      # 6 consultas ao mesmo tempo (o TMDB aceita bem)
+    with cf.ThreadPoolExecutor(WORKERS) as ex:                # v2.2: 16 ao mesmo tempo; o ritmo é controlado em TMDB._pace
         done = sum(ex.map(do_film, films)) + sum(ex.map(lambda kv: do_show(*kv), shows.items()))
     kept = [it for it in items if id(it) not in drop]
     _write_vod(path, head, kept)
@@ -707,7 +829,7 @@ def dedupe_across(folder):
     files = [f for f in PRIORITY if os.path.exists(os.path.join(folder, f))]
     files += sorted(f for f in os.listdir(folder) if f.endswith("-vod.m3u") and "clipes" not in f and f not in files)
     data = {f: _read_vod(os.path.join(folder, f)) for f in files}
-    is_ep = lambda it: re.match(r"^(S[eé]ries|Desenhos)\s*·\s*(?!Anos\b)", it["attrs"].get("group-title", ""))
+    is_ep = lambda it: SHOW_GROUP.match(it["attrs"].get("group-title", ""))
     # séries: escolhe, para cada tmdb-id, a lista com mais episódios
     best_show = {}
     for f in files:
@@ -755,6 +877,9 @@ def dedupe_across(folder):
 #    Tempo esgotado ou erro 5xx/rede → o item FICA (pode ser instabilidade; testa de novo amanhã).
 #    Links ok ficam guardados 7 dias em playlists/link-cache.json para a rotina não testar tudo todo dia.
 LINK_TIMEOUT, LINK_DAYS = 8, 7
+# 📘 v2.3: teste de links para listas enormes — 48 testes ao mesmo tempo, no máximo 6 por servidor (não sobrecarrega
+#    o archive.org), limite de LINK_MINUTES por rodada; o que não deu tempo fica para amanhã (não é apagado).
+LINK_WORKERS, LINK_PER_HOST, LINK_MINUTES = 48, 6, 20
 
 
 def _probe(url):
@@ -770,19 +895,22 @@ def _probe(url):
 
 
 def check_links(folder):
-    import time
     cpath = os.path.join(folder, "link-cache.json")
-    try:
-        with open(cpath, encoding="utf-8") as f:
-            cache = json.load(f)
-    except Exception:
-        cache = {}
+    cache = _load_json(cpath)
     now = time.time()
     files = sorted(f for f in os.listdir(folder) if f.endswith("-vod.m3u"))
     data = {f: _read_vod(os.path.join(folder, f)) for f in files}
-    todo = sorted({it["url"] for f in files for it in data[f][1] if now - cache.get(it["url"], 0) > LINK_DAYS * 86400})
-    with cf.ThreadPoolExecutor(16) as ex:
-        result = dict(zip(todo, ex.map(_probe, todo)))
+    todo = sorted({it["url"] for f in files for it in data[f][1] if now - cache.get(it["url"], 0) > LINK_DAYS * 86400},
+                  key=lambda u: cache.get(u, 0))                 # os nunca testados (ou mais antigos) primeiro
+    sems, lock, stop = {}, threading.Lock(), time.monotonic() + max(0, min(LINK_MINUTES * 60, time_left()))
+
+    def probe(u):
+        if time.monotonic() > stop: return "?"                   # sem tempo: fica para a próxima rodada
+        host = urllib.parse.urlsplit(u).netloc
+        with lock: sem = sems.setdefault(host, threading.Semaphore(LINK_PER_HOST))
+        with sem: return _probe(u)
+    with cf.ThreadPoolExecutor(LINK_WORKERS) as ex:
+        result = dict(zip(todo, ex.map(probe, todo)))
     removed = {}
     for f in files:
         head, items = data[f]
@@ -794,9 +922,37 @@ def check_links(folder):
         if removed[f]:
             _write_vod(os.path.join(folder, f), head, kept)
     cache = {u: t for u, t in cache.items() if now - t < LINK_DAYS * 86400}
-    with open(cpath, "w", encoding="utf-8") as f:
-        json.dump(cache, f)
+    _save_json(cpath, {u: int(t) for u, t in cache.items()})
     return removed, len(todo)
+
+
+# 📘 v2.3 · fit_size(folder): o GitHub recusa arquivos acima de 100 MB (e avisa acima de 50 MB). Se uma lista
+#    passar de MAX_FILE_MB, ficam os títulos mais bem avaliados (nota ponderada) até caber; o resto sai do arquivo
+#    e volta sozinho se a lista diminuir. Com ~350 bytes por item, 80 MB ≈ 230 mil itens por lista.
+MAX_FILE_MB = 80
+
+
+def fit_size(folder):
+    cut = {}
+    for fn in sorted(os.listdir(folder)):
+        p = os.path.join(folder, fn)
+        if not fn.endswith("-vod.m3u") or os.path.getsize(p) <= MAX_FILE_MB * 1e6:
+            continue
+        head, items = _read_vod(p)
+        size = lambda it: len(it["name"]) + len(it["url"]) + sum(len(k) + len(str(v)) + 4 for k, v in it["attrs"].items()) + 16
+        def wr(it):
+            r, n = float(it["attrs"].get("tvg-rating") or 0), float(it["attrs"].get("tvg-votes") or 8)
+            return (r * n + 6 * 40) / (n + 40) if r else 0
+        order = sorted(range(len(items)), key=lambda i: -wr(items[i]))
+        keep, total = set(), 0
+        for i in order:
+            total += size(items[i])
+            if total > MAX_FILE_MB * 1e6 * 0.97: break
+            keep.add(i)
+        kept = [it for i, it in enumerate(items) if i in keep]          # mantém a ordem original
+        _write_vod(p, head, kept)
+        cut[fn] = len(items) - len(kept)
+    return cut
 
 
 # 📘 main(): uso pela linha de comando — python tools/organizar.py --tmdb playlists
@@ -830,8 +986,14 @@ def main():
     for fn, n in dead.items():
         report.setdefault(fn, {})["removidos_link_morto"] = n
     print(f"✓ links testados: {tested}; desconectados removidos: {sum(dead.values())} {dead}")
+    cut = fit_size(folder)
+    if cut:
+        print(f"✓ listas acima de {MAX_FILE_MB} MB reduzidas aos títulos mais bem avaliados: {cut}")
+        for fn, n in cut.items():
+            report.setdefault(fn, {})["fora_por_tamanho"] = n
     tmdb.save()
     report["consultas_tmdb"] = tmdb.calls
+    report["consultas_adiadas"] = "sim (orçamento da rodada)" if tmdb.calls >= BUDGET or time.monotonic() > tmdb.deadline else "não"
     with open(os.path.join(folder, "tmdb-report.json"), "w", encoding="utf-8") as f:
         json.dump(report, f, indent=2, ensure_ascii=False)
 

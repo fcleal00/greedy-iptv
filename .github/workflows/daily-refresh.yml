@@ -23,8 +23,15 @@ concurrency: { group: daily-refresh, cancel-in-progress: false }
 jobs:
   refresh:
     runs-on: ubuntu-latest      # 📘 o "computador emprestado" do GitHub
-    timeout-minutes: 90         # 📘 limite de segurança: passa disso, o GitHub encerra
+    timeout-minutes: 90         # 📘 limite de segurança: passa disso, o GitHub encerra (e NADA é gravado)
+    # 📘 v2.3 · ORÇAMENTO DE TEMPO (soma dos limites cabe em 90 min):
+    #    canais ≤ 20 · sob demanda ≤ 15 · guia BR ≤ 15 · TMDB + links = o que sobrar até JOB_DEADLINE (75 min)
+    #    menos 8 min de reserva · arquivos de TV ≤ 5 · listas Roku ≤ 3 · índice ≤ 3 · commit ≤ 6. Pior caso ≈ 79 min: sobram ~11. O commit roda mesmo se algo falhar,
+    #    então o que ficou pronto é sempre gravado; o que não deu tempo continua amanhã.
     steps:
+      - name: Job clock
+        run: echo "JOB_DEADLINE=$(( $(date +%s) + 75*60 ))" >> "$GITHUB_ENV"
+
       # 📘 Preparação: baixa o seu repositório e instala Python e Node nas versões atuais
       #    (v5/v6 já usam Node 24 — remove o aviso amarelo "Node.js 20 is deprecated").
       - uses: actions/checkout@v5
@@ -39,6 +46,7 @@ jobs:
       #    3) o sources.json não aponta para catálogos já identificados como piratas.
       #    Se algo falhar, a rotina PARA aqui e nada é publicado (aparece ❌ com a explicação no log).
       - name: Legal filter lock
+        id: lock
         run: |
           grep -Eq '^\s+issue = legal_issue\(' tools/greedy_refresh.py || { echo "❌ Filtro legal desativado em tools/greedy_refresh.py"; exit 1; }
           grep -Eq '^def legal_issue\(' tools/greedy_refresh.py && grep -Eq '^IP_HOST = ' tools/greedy_refresh.py && grep -Eq '^XTREAM_PANEL = ' tools/greedy_refresh.py || { echo "❌ Regras do filtro legal ausentes"; exit 1; }
@@ -50,33 +58,28 @@ jobs:
       #    duplicados, classifica por tipo, testa os links (--check) e grava playlists/*.m3u + report.json.
       #    Se este passo falhar, o ❌ aparece em segundos: veja a última linha do log (arquivo e linha do erro).
       - name: Channels from GitHub lists + legal filter + link check
+        id: channels
         # 📘 v2: --check volta ligado. Só sai canal que falha DUAS vezes (5 s e 8 s); bloqueado por país fica,
         #    marcado [Geo-blocked], no fim da categoria. Usa o user-agent/referer que cada canal pede.
-        timeout-minutes: 25
-        run: python tools/greedy_refresh.py --out playlists --sources sources.json --check
+        timeout-minutes: 20
+        #    v2.3: --check-minutes 12 = o teste de links para em 12 min; o que não deu tempo usa o último resultado
+        #    guardado (playlists/live-cache.json.gz) ou é testado primeiro amanhã. Nunca estoura o limite do passo.
+        run: python tools/greedy_refresh.py --out playlists --sources sources.json --check --check-minutes 12
 
       # 📘 Filmes, séries, desenhos (até 2000) e clipes sob demanda, só de acervos de domínio público/licença livre.
       #    continue-on-error: se um acervo estiver fora do ar, a rotina segue sem ele.
       #    TMDB_API_KEY é opcional (Settings → Secrets → Actions) e só adiciona pôsteres.
       - name: On-demand films, series, cartoons and music videos
         continue-on-error: true
+        timeout-minutes: 15
         env:
           TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
         run: python tools/vod_export.py --out playlists --films 300 --series 60
 
-      # 📘 Metadados do TMDB (tools/organizar.py --tmdb): nome oficial, ano, pôster, gênero, nota e título dos episódios
-      #    para TODAS as listas sob demanda (*-vod.m3u, menos clipes). Usa o segredo TMDB_API_KEY; sem ele, só avisa.
-      #    As respostas ficam em playlists/tmdb-cache.json, então nos dias seguintes só os títulos novos são consultados.
-      - name: TMDB metadata for on-demand lists
-        continue-on-error: true
-        env:
-          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
-        run: python tools/organizar.py --tmdb playlists
-
       # 📘 Guia de TV do Brasil: usa a ferramenta oficial do projeto iptv-org/epg para coletar 2 dias de programação.
       - name: Brazil EPG with iptv-org/epg
         continue-on-error: true
-        timeout-minutes: 60
+        timeout-minutes: 15
         run: |
           git clone --depth 1 https://github.com/iptv-org/epg.git /tmp/epg
           cd /tmp/epg && npm install --no-audit --no-fund
@@ -86,10 +89,22 @@ jobs:
       #    (tools/epg_build.py) → playlists/epg.xml.gz, que o app baixa ao abrir.
       - name: Trim EPG to our channels
         continue-on-error: true
+        timeout-minutes: 5
         run: |
           SRC="--source https://epg.kanya.io/us/guide.xml.gz"
           [ -f /tmp/epg-br.xml ] && SRC="$SRC --source /tmp/epg-br.xml"
           python tools/epg_build.py --playlist playlists/greedy-all.m3u $SRC --out playlists/epg.xml
+
+      # 📘 Metadados do TMDB (tools/organizar.py --tmdb): nome oficial, ano, pôster, gênero, nota e título dos episódios
+      #    para TODAS as listas sob demanda (*-vod.m3u, menos clipes). Usa o segredo TMDB_API_KEY; sem ele, só avisa.
+      #    As respostas ficam em playlists/tmdb-cache.json.gz (compactado), então nos dias seguintes só os títulos novos são consultados.
+      #    v2.3: vem DEPOIS do guia e usa o tempo que sobrar até JOB_DEADLINE (o organizar.py se controla sozinho).
+      - name: TMDB metadata for on-demand lists
+        continue-on-error: true
+        timeout-minutes: 75
+        env:
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+        run: python tools/organizar.py --tmdb playlists
 
       # 📘 Arquivos leves para os apps de TV (tools/tv_extras.py):
       #    guide.json = guia das próximas 12 h em JSON (o Roku não abre .gz nem XML grande);
@@ -97,18 +112,32 @@ jobs:
       #    usado pelo Roku e pelo app web/TV quando não há chave do TMDB no aparelho. Não contém vídeo.
       - name: Guide and Discover files for TV apps
         continue-on-error: true
+        timeout-minutes: 5
         env:
           TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
           DISCOVER_REGION: BR
         run: python tools/tv_extras.py playlists
 
       # 📘 index.json: o "sumário" com a data da versão e os arquivos gerados. O app lê ao abrir para saber se há novidade.
+      # 📘 v2.4: listas LEVES para o Roku (playlists/roku/): até 3.000 itens por seção, escolhidos pelo que está
+      #    em alta (Descobrir × guia), mais popular (TMDB, nº de fontes) e mais bem avaliado. Leva segundos.
+      - name: Light lists for Roku
+        continue-on-error: true
+        timeout-minutes: 3
+        run: python tools/roku_lite.py playlists
+
       - name: Index for the app (what to load at startup)
+        if: ${{ !cancelled() && steps.lock.outcome == 'success' && steps.channels.outcome == 'success' }}
+        timeout-minutes: 3
         run: python tools/greedy_refresh.py --index-only playlists
 
       # 📘 Grava (commit) a pasta playlists/ no repositório como "greedy-bot". Se nada mudou, não faz commit.
       #    pull --rebase evita erro se você editou algo no repositório enquanto a rotina rodava.
       - name: Commit
+        # v2.3: grava o que ficou pronto mesmo se um passo opcional falhou — mas nunca se a trava legal
+        #       ou o passo dos canais falharam (aí os arquivos podem estar incompletos).
+        if: ${{ !cancelled() && steps.lock.outcome == 'success' && steps.channels.outcome == 'success' }}
+        timeout-minutes: 6
         run: |
           git config user.name "greedy-bot"
           git config user.email "greedy-bot@users.noreply.github.com"

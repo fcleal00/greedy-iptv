@@ -3,6 +3,10 @@
 <component name="LoaderTask" extends="Task">
     <interface>
         <field id="content" type="node" />
+        <!-- v2.4: carga em etapas — plan (nomes das seções na ordem), section (cada seção pronta), done -->
+        <field id="plan" type="array" />
+        <field id="section" type="node" alwaysNotify="true" />
+        <field id="done" type="boolean" />
         <field id="stamp" type="string" />
         <field id="guide" type="assocarray" />
         <field id="discover" type="node" />

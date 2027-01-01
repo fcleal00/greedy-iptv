@@ -43,16 +43,34 @@ function base() as String
     return "https://raw.githubusercontent.com/fcleal00/greedy-iptv/main/playlists/"
 end function
 
+' 📘 v2.4 · ordem de CARGA (o Início aparece assim que a 1ª seção chega; as outras vão chegando em segundo plano).
+'    "pos" é a posição no MENU, que continua igual: TV Brasil, TV EUA, TV Mundo, Filmes, Séries, Desenhos, Clipes.
 function sections() as Object
     return [
-        { t: "TV Brasil", kind: "live", files: ["greedy-br.m3u"] }
-        { t: "TV EUA", kind: "live", files: ["greedy-us.m3u"] }
-        { t: "TV Mundo", kind: "live", files: ["greedy-world.m3u"] }
-        { t: "Filmes", kind: "vod", files: ["greedy-filmes-vod.m3u", "greedy-wikiflix-vod.m3u", "greedy-loc-vod.m3u", "greedy-extra-filmes-vod.m3u"] }
-        { t: "Séries", kind: "vod", files: ["greedy-series-vod.m3u", "greedy-extra-series-vod.m3u"] }
-        { t: "Desenhos", kind: "vod", files: ["greedy-desenhos-vod.m3u", "greedy-extra-desenhos-vod.m3u"] }
-        { t: "Clipes", kind: "vod", files: ["greedy-clipes-vod.m3u", "greedy-extra-clipes-vod.m3u"] }
+        { t: "TV Brasil", lite: "br.m3u", pos: 0, kind: "live", files: ["greedy-br.m3u"] }
+        { t: "Filmes", lite: "filmes.m3u", pos: 3, kind: "vod", files: ["greedy-filmes-vod.m3u", "greedy-wikiflix-vod.m3u", "greedy-loc-vod.m3u", "greedy-extra-filmes-vod.m3u"] }
+        { t: "Séries", lite: "series.m3u", pos: 4, kind: "vod", files: ["greedy-series-vod.m3u", "greedy-extra-series-vod.m3u"] }
+        { t: "Desenhos", lite: "desenhos.m3u", pos: 5, kind: "vod", files: ["greedy-desenhos-vod.m3u", "greedy-extra-desenhos-vod.m3u"] }
+        { t: "TV EUA", lite: "us.m3u", pos: 1, kind: "live", files: ["greedy-us.m3u"] }
+        { t: "TV Mundo", lite: "world.m3u", pos: 2, kind: "live", files: ["greedy-world.m3u"] }
+        { t: "Clipes", lite: "clipes.m3u", pos: 6, kind: "vod", files: ["greedy-clipes-vod.m3u", "greedy-extra-clipes-vod.m3u"] }
     ]
+end function
+
+' 📘 v2.4 · limites para o Roku não travar com listas enormes (os outros apps continuam mostrando tudo):
+'    MAX_ITEMS  = no máximo 3.000 itens por seção (canais: os primeiros da lista, que a rotina já ordena com os que
+'                 funcionam em primeiro; filmes/desenhos/clipes: os mais bem avaliados; séries: as 400 melhores).
+'    MAX_BYTES  = baixa no máximo 4 MB de cada arquivo (~12 mil itens) — o Roku tem pouca memória por canal.
+function MAX_ITEMS() as Integer
+    return 3000
+end function
+
+function MAX_SHOWS() as Integer
+    return 400
+end function
+
+function MAX_BYTES() as Integer
+    return 4000000
 end function
 
 sub load()
@@ -68,17 +86,33 @@ sub load()
     if type(g.ids) <> "roAssociativeArray" then g.ids = {}
     if type(g.names) <> "roAssociativeArray" then g.names = {}
     m.guide = g
+    m.top.guide = g.ids
     m.top.discover = buildDiscover(ParseJson(fetch(base() + "discover.json")))
-    root = CreateObject("roSGNode", "ContentNode")
+    plan = []
+    for each s in sections()
+        plan.Push({ t: s.t, pos: s.pos })
+    end for
+    m.top.plan = plan
     nLive = 0
     nVod = 0
     seen = {}
     for each s in sections()
         sec = CreateObject("roSGNode", "ContentNode")
         sec.title = s.t
-        sec.addFields({ kind: s.kind })
+        sec.addFields({ kind: s.kind, pos: s.pos })
         items = []
-        for each f in s.files
+        ' v2.4: primeiro a lista LEVE que a rotina do GitHub prepara para o Roku (playlists/roku/), já com o que
+        '       está em alta / mais popular; se ela não existir (rotina antiga), usa as listas completas.
+        lite = parseM3U(fetch(base() + "roku/" + s.lite))
+        files = s.files
+        if lite.Count() > 0 then files = []
+        for each it in lite
+            if not seen.DoesExist(it.url) then
+                seen[it.url] = true
+                items.Push(it)
+            end if
+        end for
+        for each f in files
             for each it in parseM3U(fetch(base() + f))
                 if not seen.DoesExist(it.url) then
                     seen[it.url] = true
@@ -86,6 +120,7 @@ sub load()
                 end if
             end for
         end for
+        items = capItems(items, s)
         if s.kind = "vod" then items.SortBy("sortkey")
         shows = {}
         for each it in items
@@ -113,26 +148,78 @@ sub load()
         end for
         if s.kind = "vod" and s.t <> "Clipes" then sec.addFields({ chips: countChips(sec) })
         if s.kind = "live" then sec.addFields({ chips: countTags(sec) })
-        if sec.getChildCount() > 0 then
-            root.appendChild(sec)
-            if s.kind = "live" then nLive = nLive + sec.getChildCount() else nVod = nVod + sec.getChildCount()
-        end if
+        if s.kind = "live" then nLive = nLive + sec.getChildCount() else nVod = nVod + sec.getChildCount()
+        m.top.stamp = nLive.ToStr() + " canais · " + nVod.ToStr() + " títulos sob demanda"
+        m.top.section = sec          ' entrega a seção pronta (até vazia, para o menu tirar o "carregando")
     end for
-    m.top.stamp = nLive.ToStr() + " canais · " + nVod.ToStr() + " títulos sob demanda"
-    m.top.guide = g.ids
-    m.top.content = root
+    m.top.done = true
 end sub
+
+' 📘 capItems(itens, seção): aplica MAX_ITEMS / MAX_SHOWS (ver acima). Usa a nota ponderada (score) para escolher.
+function capItems(items as Object, s as Object) as Object
+    if s.kind = "live" then
+        if items.Count() <= MAX_ITEMS() then return items
+        out = []
+        for i = 0 to MAX_ITEMS() - 1
+            out.Push(items[i])
+        end for
+        return out
+    end if
+    if s.t = "Séries" then
+        best = {}
+        for each it in items
+            if it.show <> "" then
+                sc = score(it)
+                if not best.DoesExist(it.show) or best[it.show] < sc then best[it.show] = sc
+            end if
+        end for
+        if best.Count() <= MAX_SHOWS() then return items
+        arr = []
+        for each k in best
+            arr.Push({ k: k, s: best[k] })
+        end for
+        arr.SortBy("s", "r")
+        keep = {}
+        for i = 0 to MAX_SHOWS() - 1
+            keep[arr[i].k] = true
+        end for
+        out = []
+        for each it in items
+            if it.show = "" or keep.DoesExist(it.show) then out.Push(it)
+        end for
+        return out
+    end if
+    if items.Count() <= MAX_ITEMS() then return items
+    for each it in items
+        it.sc = score(it)
+    end for
+    items.SortBy("sc", "r")
+    out = []
+    for i = 0 to MAX_ITEMS() - 1
+        out.Push(items[i])
+    end for
+    return out
+end function
 
 ' 📘 fetch(url): baixa um arquivo de texto por https (o Roku exige o pacote de certificados).
 function fetch(url as String) as String
     t = CreateObject("roUrlTransfer")
     t.SetCertificatesFile("common:/certs/ca-bundle.crt")
     t.InitClientCertificates()
-    t.EnableEncodings(true)
     t.AddHeader("User-Agent", "GreedyRoku/1.0")
+    ' v2.4: no máximo MAX_BYTES por arquivo (pedido parcial; sem compressão, para o corte cair em texto puro)
+    t.AddHeader("Range", "bytes=0-" + (MAX_BYTES() - 1).ToStr())
     t.SetUrl(url)
     txt = t.GetToString()
     if txt = invalid then return ""
+    if txt <> "" and LCase(Right(url, 4)) = ".m3u" and Right(txt, 1) <> Chr(10) then
+        ' veio cortado (as listas da rotina sempre terminam com quebra de linha): descarta a última linha incompleta
+        i = Len(txt)
+        while i > 0 and Mid(txt, i, 1) <> Chr(10)
+            i = i - 1
+        end while
+        txt = Left(txt, i)
+    end if
     return txt
 end function
 

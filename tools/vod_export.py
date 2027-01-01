@@ -153,8 +153,17 @@ def wd_query(sparql, tries=3):
             time.sleep(int(e.headers.get("Retry-After") or 65))
 
 
+# 📘 v2.1: ia_files_many(ids): baixa a lista de arquivos de vários itens do Archive AO MESMO TEMPO (12 por vez).
+#    Antes era um por vez: com ~1.300 filmes do WikiFlix e ~500 desenhos, esse passo levava mais de 40 minutos.
+def ia_files_many(ids):
+    ids = sorted({i for i in ids if i})
+    with cf.ThreadPoolExecutor(12) as ex:
+        return {doc["identifier"]: files for doc, files in ex.map(lambda i: item_files({"identifier": i}), ids)}
+
+
 def wikiflix(out):
     rows = wd_query(WD_SPARQL)
+    files_of = ia_files_many(b.get("a", {}).get("value") for b in rows)
     lines = ["#EXTM3U"]
     for b in rows:
         title = (b.get("ptl") or b.get("enl") or {"value": b["film"]["value"].rsplit("/", 1)[-1]})["value"]
@@ -162,7 +171,7 @@ def wikiflix(out):
         ia = b.get("a", {}).get("value")
         video = b.get("v", {}).get("value", "").replace("http://", "https://", 1)
         if ia:   # prefer the Internet Archive copy (MP4 plays everywhere)
-            vids = videos(ia, item_files({"identifier": ia})[1])
+            vids = videos(ia, files_of.get(ia, []))
             if vids:
                 best = max(vids, key=lambda v: v["length"])
                 lines.append(entry(f"{title} ({yr})" if yr else title, best["url"], f"https://archive.org/services/img/{ia}",
@@ -181,7 +190,12 @@ def wikiflix(out):
 def library_of_congress(out):
     lines, page, seen = ["#EXTM3U"], 1, set()
     while page <= 8:   # 📘 ACELERADO: até 8 páginas (≈1.200 títulos olhados) em vez de 20; quase todos com vídeo vêm antes
-        j = get_json(f"https://www.loc.gov/collections/national-screening-room/?fo=json&c=150&sp={page}&at=results,pagination")
+        try:   # v2.1: página que falha (ex.: 404 no fim da coleção) encerra a busca, mas o que já veio é gravado
+            j = get_json(f"https://www.loc.gov/collections/national-screening-room/?fo=json&c=150&sp={page}&at=results,pagination")
+        except Exception as e:
+            print(f"! library_of_congress página {page}: {e}", file=sys.stderr)
+            if page == 1: raise
+            break
         for it in j.get("results", []):
             res = (it.get("resources") or [{}])[0]
             if not res.get("video"):
@@ -231,6 +245,8 @@ def cartoons(out):
         rows = wd_query(WD_CARTOONS)
     except Exception as e:
         print(f"! desenhos/Wikidata: {e}", file=sys.stderr); rows = []
+    files_of = ia_files_many(b.get("a", {}).get("value") for b in rows
+                             if b.get("a", {}).get("value") not in seen and (int(b["year"]["value"]) if "year" in b else 0) <= CARTOON_MAX)
     for b in rows:
         yr = int(b["year"]["value"]) if "year" in b else 0
         if yr > CARTOON_MAX: continue
@@ -238,7 +254,7 @@ def cartoons(out):
         ia = b.get("a", {}).get("value")
         if ia and ia in seen: continue
         if ia:
-            vids = videos(ia, item_files({"identifier": ia})[1])
+            vids = videos(ia, files_of.get(ia, []))
             if vids:
                 lines.append(entry(f"{title} ({yr})" if yr else title, max(vids, key=lambda v: v["length"])["url"], f"https://archive.org/services/img/{ia}", "Desenhos")); continue
         v = b.get("v", {}).get("value", "").replace("http://", "https://", 1)
