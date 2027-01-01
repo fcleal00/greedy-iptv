@@ -1,26 +1,30 @@
 {
-  "generated_utc": "2027-01-01T12:47:22+00:00",
+  "generated_utc": "2027-01-01T17:37:11+00:00",
   "greedy-filmes-vod.m3u": {
     "items": 300,
-    "entries": 299,
-    "without_mp4": 1
+    "without_mp4": 1,
+    "entries": 299
   },
   "greedy-series-vod.m3u": {
     "items": 60,
-    "entries": 216,
-    "without_mp4": 0
+    "without_mp4": 0,
+    "entries": 216
   },
   "wikiflix": {
-    "films": 1299,
-    "entries": 1292
+    "films": 1300,
+    "entries": 1293
   },
   "library_of_congress": {
-    "entries": 1198
+    "entries": 426,
+    "kept_previous": true,
+    "new_would_be": 150
   },
   "desenhos": {
-    "entries": 509
+    "entries": 295,
+    "kept_previous": true,
+    "new_would_be": 46
   },
   "clipes": {
-    "entries": 164
+    "skipped": "sem tempo"
   }
 }
