@@ -39,9 +39,18 @@ def left():
 
 
 def get_json(url, timeout=60):
+    """v2.5.3: timeout é o tempo TOTAL da resposta (antes valia por pedaço: um servidor mandando devagar um JSON
+    enorme prendia a conexão por minutos sem nunca "estourar")."""
     if left() <= 0: raise TimeoutError("sem tempo neste passo")
-    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=max(5, min(timeout, left()))) as r:
-        return json.load(r)
+    t = max(5, min(timeout, left()))
+    end, buf = time.time() + t, []
+    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=t) as r:
+        while True:
+            chunk = r.read1(65536)
+            if not chunk: break
+            buf.append(chunk)
+            if time.time() > end: raise TimeoutError(f"resposta lenta (> {t:.0f} s)")
+    return json.loads(b"".join(buf))
 
 
 # 📘 v2.5 · save(out, fn, lines): grava a lista, MAS se a nova tiver menos da metade dos itens da anterior (fonte fora do
@@ -125,11 +134,16 @@ def item_files(doc):
     if c and TODAY - c["d"] < IA_DAYS - (sum(map(ord, ident)) % 5):
         return doc, c["f"]
     if left() <= 0: return doc, (c or {}).get("f", [])
-    try:
-        files = get_json("https://archive.org/metadata/" + urllib.parse.quote(ident), timeout=20).get("files", [])
+    try:     # /files devolve só a lista de arquivos (bem menor que o /metadata completo)
+        j = get_json(f"https://archive.org/metadata/{urllib.parse.quote(ident)}/files", timeout=15)
+        files = j.get("result") if isinstance(j, dict) else None
+        if not isinstance(files, list):          # formato inesperado: usa o /metadata completo
+            files = get_json("https://archive.org/metadata/" + urllib.parse.quote(ident), timeout=15).get("files", [])
     except Exception as e:
         print(f"! {ident}: {e}", file=sys.stderr)
-        return doc, (c or {}).get("f", [])      # falhou: usa a versão guardada, se houver
+        # falhou: usa a versão guardada, se houver, e só tenta de novo daqui a 3 dias
+        IA_CACHE[ident] = {"d": TODAY - IA_DAYS + 3, "f": (c or {}).get("f", [])}
+        return doc, IA_CACHE[ident]["f"]
     keep = [{k: f[k] for k in ("name", "format", "length", "original", "source", "title") if k in f}
             for f in files if str(f.get("name", "")).lower().endswith(".mp4")]
     IA_CACHE[ident] = {"d": TODAY, "f": keep}
@@ -295,7 +309,7 @@ def cartoons(out):
                                  ("fl[]", "identifier"), ("fl[]", "title"), ("fl[]", "year"), ("rows", 300), ("output", "json")])
     docs = get_json("https://archive.org/advancedsearch.php?" + qs)["response"]["docs"]
     # 📘 ACELERADO: antes era map() (um desenho de cada vez, ~300 chamadas em fila); agora 8 ao mesmo tempo.
-    with cf.ThreadPoolExecutor(8) as ex:
+    with cf.ThreadPoolExecutor(12) as ex:
         pares = list(ex.map(item_files, [d for d in docs if year_of(d) <= CARTOON_MAX]))
     for doc, files in pares:
         vids = videos(doc["identifier"], files)
