@@ -29,9 +29,36 @@ UA = {"User-Agent": "GreedyIPTV/1.0 (vod export)"}
 
 
 # 📘 get_json(url): baixa e lê um JSON (APIs do Archive, Wikidata, LoC, Commons). Base de todas as outras funções.
+# 📘 v2.5 · relógio: o passo do workflow tem 15 min. O script para sozinho antes (--minutes, padrão 13): o que
+#    não deu tempo fica com a lista do dia anterior em vez de o GitHub matar o processo no meio.
+DEADLINE = [time.time() + 13 * 60]
+
+
+def left():
+    return DEADLINE[0] - time.time()
+
+
 def get_json(url):
-    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60) as r:
+    if left() <= 0: raise TimeoutError("sem tempo neste passo")
+    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=max(5, min(60, left()))) as r:
         return json.load(r)
+
+
+# 📘 v2.5 · save(out, fn, lines): grava a lista, MAS se a nova tiver menos da metade dos itens da anterior (fonte fora do
+#    ar, API com erro, tempo esgotado), mantém a anterior. Ex.: 01/01 a Biblioteca do Congresso deu 404 na página 2
+#    e a lista caiu de 426 para 150 títulos.
+def save(out, fn, lines):
+    path, new = os.path.join(out, fn), sum(1 for l in lines if l.startswith("#EXTINF"))
+    try:
+        old = sum(1 for l in open(path, encoding="utf-8") if l.startswith("#EXTINF"))
+    except FileNotFoundError:
+        old = 0
+    if old >= 20 and new < old * 0.5:
+        print(f"! {fn}: veio com {new} itens (antes {old}) — mantida a lista anterior", flush=True)
+        return {"entries": old, "kept_previous": True, "new_would_be": new}
+    with open(path, "w", encoding="utf-8") as f:
+        f.write("\n".join(lines) + "\n")
+    return {"entries": new}
 
 
 # 📘 search(kind, rows): pede ao Internet Archive os itens mais baixados de um tipo ("filmes" ou "series").
@@ -67,6 +94,7 @@ def videos(identifier, files):
 
 # 📘 item_files(doc): busca a lista de arquivos de um item do Archive (API /metadata).
 def item_files(doc):
+    if left() <= 0: return doc, []
     try:
         return doc, get_json("https://archive.org/metadata/" + urllib.parse.quote(doc["identifier"])).get("files", [])
     except Exception as e:
@@ -144,13 +172,14 @@ def wd_query(sparql, tries=3):
     req = urllib.request.Request(url, headers={**UA, "Accept": "application/sparql-results+json"})
     for n in range(tries):
         wait = 65 - (time.time() - _WD_LAST[0])          # no máximo 1 consulta por minuto, como o Wikidata pede
+        if left() < max(wait, 0) + 30: raise TimeoutError("sem tempo para o Wikidata")
         if _WD_LAST[0] and wait > 0: time.sleep(wait)
         try:
             _WD_LAST[0] = time.time()
-            return json.load(urllib.request.urlopen(req, timeout=120))["results"]["bindings"]
+            return json.load(urllib.request.urlopen(req, timeout=max(10, min(120, left()))))["results"]["bindings"]
         except urllib.error.HTTPError as e:
             if e.code not in (429, 502, 503, 504) or n == tries - 1: raise
-            time.sleep(int(e.headers.get("Retry-After") or 65))
+            time.sleep(min(int(e.headers.get("Retry-After") or 65), max(0, left() - 30)))
 
 
 # 📘 v2.1: ia_files_many(ids): baixa a lista de arquivos de vários itens do Archive AO MESMO TEMPO (12 por vez).
@@ -180,9 +209,7 @@ def wikiflix(out):
         if video:
             lines.append(entry(f"{title} ({yr})" if yr else title, video, video + "?width=240",
                                f"WikiFlix · Anos {yr // 10 * 10}" if yr else "WikiFlix"))
-    with open(os.path.join(out, "greedy-wikiflix-vod.m3u"), "w", encoding="utf-8") as f:
-        f.write("\n".join(lines) + "\n")
-    return {"films": len(rows), "entries": len(lines) - 1}
+    return {"films": len(rows), **save(out, "greedy-wikiflix-vod.m3u", lines)}
 
 
 # 📘 library_of_congress(out): filmes de domínio público do acervo da Biblioteca do Congresso dos EUA
@@ -190,8 +217,12 @@ def wikiflix(out):
 def library_of_congress(out):
     lines, page, seen = ["#EXTM3U"], 1, set()
     while page <= 8:   # 📘 ACELERADO: até 8 páginas (≈1.200 títulos olhados) em vez de 20; quase todos com vídeo vêm antes
-        try:   # v2.1: página que falha (ex.: 404 no fim da coleção) encerra a busca, mas o que já veio é gravado
-            j = get_json(f"https://www.loc.gov/collections/national-screening-room/?fo=json&c=150&sp={page}&at=results,pagination")
+        url = f"https://www.loc.gov/collections/national-screening-room/?fo=json&c=150&sp={page}&at=results,pagination"
+        try:   # v2.1: página que falha encerra a busca, mas o que já veio é gravado · v2.5: tenta de novo 1 vez após 8 s
+            try:
+                j = get_json(url)
+            except Exception:
+                time.sleep(8); j = get_json(url)
         except Exception as e:
             print(f"! library_of_congress página {page}: {e}", file=sys.stderr)
             if page == 1: raise
@@ -211,9 +242,7 @@ def library_of_congress(out):
         if not (j.get("pagination") or {}).get("next"):
             break
         page += 1
-    with open(os.path.join(out, "greedy-loc-vod.m3u"), "w", encoding="utf-8") as f:
-        f.write("\n".join(lines) + "\n")
-    return {"entries": len(lines) - 1}
+    return save(out, "greedy-loc-vod.m3u", lines)
 
 
 # 📘 CARTOON_MAX / WD_CARTOONS: desenhos só até o ano 2000 (pedido do Fred) — mesma consulta do Wikidata, trocando
@@ -259,8 +288,7 @@ def cartoons(out):
                 lines.append(entry(f"{title} ({yr})" if yr else title, max(vids, key=lambda v: v["length"])["url"], f"https://archive.org/services/img/{ia}", "Desenhos")); continue
         v = b.get("v", {}).get("value", "").replace("http://", "https://", 1)
         if v: lines.append(entry(f"{title} ({yr})" if yr else title, v, v + "?width=240", "Desenhos"))
-    with open(os.path.join(out, "greedy-desenhos-vod.m3u"), "w", encoding="utf-8") as f: f.write("\n".join(lines) + "\n")
-    return {"entries": len(lines) - 1}
+    return save(out, "greedy-desenhos-vod.m3u", lines)
 
 
 # 📘 v2: tidy_clip(nome): "BEHEMOTH - Off To War! (OFFICIAL MUSIC VIDEO).webm" → "Behemoth – Off To War!".
@@ -301,8 +329,7 @@ def music_videos(out, pages=5):
             lines.append(entry(name, mp4 or vi["url"].split("?")[0], vi.get("thumburl", ""), "Clipes", f' tvg-license="{lic}" tvg-artist="{artist}"'))
         if "continue" not in j: break
         cont = j["continue"]
-    with open(os.path.join(out, "greedy-clipes-vod.m3u"), "w", encoding="utf-8") as f: f.write("\n".join(lines) + "\n")
-    return {"entries": len(lines) - 1}
+    return save(out, "greedy-clipes-vod.m3u", lines)
 
 
 # 📘 main(): chamada pelo workflow ("On-demand films..."). Gera filmes e séries do Archive e depois chama
@@ -312,12 +339,19 @@ def main():
     ap.add_argument("--out", default="playlists")
     ap.add_argument("--films", type=int, default=300)
     ap.add_argument("--series", type=int, default=60)
+    ap.add_argument("--minutes", type=float, default=13, help="tempo máximo do script (o passo do workflow tem 15)")
     a = ap.parse_args()
+    DEADLINE[0] = time.time() + a.minutes * 60
     os.makedirs(a.out, exist_ok=True)
     report = {"generated_utc": datetime.now(timezone.utc).isoformat(timespec="seconds")}
 
     for kind, rows in (("filmes", a.films), ("series", a.series)):
-        docs = search(kind, rows)
+        if left() < 60:
+            print(f"! greedy-{kind}-vod.m3u: sem tempo — fica a lista anterior", flush=True); continue
+        try:                               # v2.5: Archive fora do ar não derruba o resto (fica a lista anterior)
+            docs = search(kind, rows)
+        except Exception as e:
+            report[f"greedy-{kind}-vod.m3u"] = {"error": str(e)}; print(f"! greedy-{kind}-vod.m3u: {e}", flush=True); continue
         lines, skipped = ["#EXTM3U"], 0
         # 📘 ACELERADO: cada "trabalhador" baixa a lista de arquivos E procura o pôster no TMDB do mesmo item.
         #    Antes o pôster era buscado em fila, um título por vez (até 360 chamadas seguidas ao TMDB).
@@ -342,15 +376,16 @@ def main():
                     for v in vids:
                         lines.append(entry(v["name"], v["url"], logo, f"Séries · {title}", lic))
         fn = f"greedy-{kind}-vod.m3u"
-        with open(os.path.join(a.out, fn), "w", encoding="utf-8") as f:
-            f.write("\n".join(lines) + "\n")
-        report[fn] = {"items": len(docs), "entries": len(lines) - 1, "without_mp4": skipped}
-        print(f"✓ {fn}: {len(lines) - 1} entries ({skipped} items without .mp4)")
+        report[fn] = {"items": len(docs), "without_mp4": skipped, **save(a.out, fn, lines)}
+        print(f"✓ {fn}: {report[fn]}", flush=True)
     for name, fn in (("wikiflix", wikiflix), ("library_of_congress", library_of_congress), ("desenhos", cartoons), ("clipes", music_videos)):
+        if left() < 60:
+            report[name] = {"skipped": "sem tempo"}; print(f"! {name}: sem tempo — fica a lista anterior", flush=True); continue
+        t0 = time.time()
         try:
-            report[name] = fn(a.out); print(f"✓ {name}: {report[name]}")
+            report[name] = fn(a.out); print(f"✓ {name}: {report[name]} ({time.time() - t0:.0f} s)", flush=True)
         except Exception as e:
-            report[name] = {"error": str(e)}; print(f"! {name}: {e}", file=sys.stderr)
+            report[name] = {"error": str(e)}; print(f"! {name}: {e} ({time.time() - t0:.0f} s)", file=sys.stderr, flush=True)
     with open(os.path.join(a.out, "vod-report.json"), "w") as f:
         json.dump(report, f, indent=2, ensure_ascii=False)
 

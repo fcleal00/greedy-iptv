@@ -24,6 +24,8 @@ jobs:
   refresh:
     runs-on: ubuntu-latest      # 📘 o "computador emprestado" do GitHub
     timeout-minutes: 90         # 📘 limite de segurança: passa disso, o GitHub encerra (e NADA é gravado)
+    env:
+      PYTHONUNBUFFERED: "1"     # 📘 v2.5: mensagens dos scripts aparecem no log na hora (antes sumiam se o passo estourasse o tempo)
     # 📘 v2.3 · ORÇAMENTO DE TEMPO (soma dos limites cabe em 90 min):
     #    canais ≤ 20 · sob demanda ≤ 15 · guia BR ≤ 15 · TMDB + links = o que sobrar até JOB_DEADLINE (75 min)
     #    menos 8 min de reserva · arquivos de TV ≤ 5 · listas Roku ≤ 3 · índice ≤ 3 · commit ≤ 6. Pior caso ≈ 79 min: sobram ~11. O commit roda mesmo se algo falhar,
@@ -74,7 +76,7 @@ jobs:
         timeout-minutes: 15
         env:
           TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
-        run: python tools/vod_export.py --out playlists --films 300 --series 60
+        run: python tools/vod_export.py --out playlists --films 300 --series 60 --minutes 13
 
       # 📘 Guia de TV do Brasil: usa a ferramenta oficial do projeto iptv-org/epg para coletar 2 dias de programação.
       - name: Brazil EPG with iptv-org/epg
