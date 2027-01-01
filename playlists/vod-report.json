@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2027-01-01T17:37:11+00:00",
+  "generated_utc": "2027-01-01T18:48:48+00:00",
   "greedy-filmes-vod.m3u": {
     "items": 300,
     "without_mp4": 1,
@@ -15,16 +15,14 @@
     "entries": 1293
   },
   "library_of_congress": {
-    "entries": 426,
-    "kept_previous": true,
-    "new_would_be": 150
+    "entries": 899
+  },
+  "clipes": {
+    "entries": 164
   },
   "desenhos": {
     "entries": 295,
     "kept_previous": true,
     "new_would_be": 46
-  },
-  "clipes": {
-    "skipped": "sem tempo"
   }
 }
