@@ -77,8 +77,8 @@
     "removidos_link_morto": 0
   },
   "greedy-wikiflix-vod.m3u": {
-    "com_metadados": 909,
-    "itens": 1290,
+    "com_metadados": 911,
+    "itens": 1292,
     "removidos_total": 381,
     "removidos_falsos": 1,
     "removidos_sem_poster": 48,
@@ -93,5 +93,5 @@
   "greedy-extra-clipes-vod.m3u": {
     "removidos_link_morto": 0
   },
-  "consultas_tmdb": 2
+  "consultas_tmdb": 4
 }
