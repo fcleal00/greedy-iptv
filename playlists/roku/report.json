@@ -1,23 +1,23 @@
 {
  "br.m3u": {
-  "total": 144,
-  "no_roku": 144,
+  "total": 140,
+  "no_roku": 140,
   "com_guia": 5
  },
  "us.m3u": {
   "total": 952,
   "no_roku": 952,
-  "em_alta": 4,
+  "em_alta": 1,
   "com_guia": 185
  },
  "world.m3u": {
-  "total": 728,
-  "no_roku": 728,
+  "total": 727,
+  "no_roku": 727,
   "com_guia": 10
  },
  "filmes.m3u": {
-  "total": 1371,
-  "no_roku": 1371,
+  "total": 1069,
+  "no_roku": 1069,
   "em_alta": 1,
   "anos": "1891–1983"
  },
@@ -27,12 +27,12 @@
   "anos": "1949–1995"
  },
  "desenhos.m3u": {
-  "total": 314,
-  "no_roku": 314,
-  "anos": "1892–1971"
+  "total": 133,
+  "no_roku": 133,
+  "anos": "1908–1963"
  },
  "clipes.m3u": {
-  "total": 171,
-  "no_roku": 171
+  "total": 151,
+  "no_roku": 151
  }
 }
