@@ -5,6 +5,7 @@
 
 sub init()
     m.menu = m.top.findNode("menu")
+    m.top.findNode("empty").text = "Carregando as listas do GitHub..."     ' v2.6: tela não fica vazia na abertura
     m.chGrid = m.top.findNode("chGrid")
     m.vodGrid = m.top.findNode("vodGrid")
     m.chips = m.top.findNode("chips")
@@ -49,7 +50,12 @@ sub init()
     m.disc = invalid
     m.entries = []
     m.lastQuery = ""
-    m.searchSec = invalid
+    m.searchRoot = invalid
+    m.searchCount = 0
+    m.homeMode = ""
+    m.lastQuery = ""
+    m.reNonAscii = CreateObject("roRegex", "[^\x00-\x7F]", "")
+    m.accents = [["á","a"],["à","a"],["â","a"],["ã","a"],["ä","a"],["é","e"],["è","e"],["ê","e"],["ë","e"],["í","i"],["ì","i"],["î","i"],["ï","i"],["ó","o"],["ò","o"],["ô","o"],["õ","o"],["ö","o"],["ú","u"],["ù","u"],["û","u"],["ü","u"],["ç","c"],["ñ","n"],["Á","a"],["À","a"],["Â","a"],["Ã","a"],["É","e"],["Ê","e"],["Í","i"],["Ó","o"],["Ô","o"],["Õ","o"],["Ú","u"],["Ü","u"],["Ç","c"],["Ñ","n"]]
     m.panelMode = ""
     m.favs = loadFavs()
     m.status.text = "Carregando listas do GitHub..."
@@ -144,6 +150,12 @@ sub buildMenu()
     mc = CreateObject("roSGNode", "ContentNode")
     m.entries = []
     addEntry(mc, "Início", { type: "home" })
+    ' v2.6: Buscar sobe para o topo do menu, como a barra de busca do app web
+    if m.searchRoot <> invalid then
+        addEntry(mc, "Buscar   " + m.searchCount.ToStr(), { type: "search" })
+    else
+        addEntry(mc, "Buscar", { type: "search" })
+    end if
     ' seções na ordem do menu (pos); as que ainda não chegaram aparecem com "···"
     ordered = []
     for each p in m.plan
@@ -168,7 +180,6 @@ sub buildMenu()
             addEntry(mc, m.disc.getChild(i).title, { type: "sec", node: m.disc.getChild(i) })
         end for
     end if
-    addEntry(mc, "Buscar", { type: "search" })
     ' v2.4.1: troca sempre o conteúdo inteiro (trocar só o texto das linhas não redesenhava o menu: ficava "···").
     '         O foco volta para a mesma linha e m.menuQuiet impede que isso abra outra tela.
     keep = m.menu.itemFocused
@@ -213,6 +224,15 @@ sub showEntry(i as Integer)
         showHome()
         return
     end if
+    if e.type = "search" then
+        showSearch()
+        return
+    end if
+    if e.type = "favs" then
+        showFavs()
+        return
+    end if
+    m.homeMode = ""
     m.home.visible = false
     if e.type = "pending" then                     ' v2.4: seção ainda carregando
         m.chGrid.visible = false
@@ -229,12 +249,7 @@ sub showEntry(i as Integer)
     else if e.type = "guide" then
         sec = buildGuide()
     else
-        if m.searchSec = invalid then
-            m.searchSec = CreateObject("roSGNode", "ContentNode")
-            m.searchSec.title = "Buscar: aperte OK para digitar"
-            m.searchSec.addFields({ kind: "search" })
-        end if
-        sec = m.searchSec
+        return
     end if
     m.current = sec
     m.secTitle.text = sec.title
@@ -438,6 +453,7 @@ sub openSchedule(c as Object)
     m.top.findNode("epsMeta").text = "Programação das próximas horas   ·   OK assiste o canal"
     m.top.findNode("epsPoster").uri = ""
     m.eps.content = list
+    m.epsFromInfo = false
     m.epsPanel.visible = true
     m.eps.setFocus(true)
 end sub
@@ -466,42 +482,158 @@ sub onKeyboardButton()
     q = m.kb.text
     pressed = m.kb.buttonSelected
     m.kb.close = true
+    m.afterKb = "menu"
     if pressed = 0 and q.Trim() <> "" then runSearch(q.Trim())
+    if m.searchCount > 0 and m.home.visible then m.afterKb = "home"
 end sub
 
 sub onKeyboardClosed()
-    m.menu.setFocus(true)
+    if m.afterKb = "home" and m.home.visible then m.home.setFocus(true) else m.menu.setFocus(true)
+    setHint()
 end sub
 
-' 📘 runSearch(texto): procura em todos os canais, filmes, séries e no Descobrir (até 200 resultados)
+' 📘 v2.6 · fold(texto): minúsculas e sem acento, para "acao" achar "Ação" e "sao paulo" achar "São Paulo"
+function fold(t as Dynamic) as String
+    if t = invalid then return ""
+    s = LCase(t)
+    if not m.reNonAscii.IsMatch(s) then return s
+    for each pair in m.accents
+        s = s.Replace(pair[0], pair[1])
+    end for
+    return s
+end function
+
+' 📘 v2.6 · runSearch(texto): procura em canais, filmes, séries (pelo nome da série), desenhos, clipes e Descobrir,
+'    sem diferenciar acentos. Mostra um trilho por tipo, como na busca do app web (até 40 por trilho).
+'    Nada é baixado: usa o que já está carregado no Roku.
 sub runSearch(q as String)
     m.lastQuery = q
-    lq = LCase(q)
-    sec = CreateObject("roSGNode", "ContentNode")
-    sec.addFields({ kind: "search" })
-    seen = {}
-    sources = []
+    lq = fold(q.Trim())
+    root = CreateObject("roSGNode", "ContentNode")
+    sizes = [] : heights = []
+    total = 0
+    groups = []                     ' [título do trilho, [seções]]
+    liveSecs = []
     for i = 0 to m.root.getChildCount() - 1
-        sources.Push(m.root.getChild(i))
+        sc = m.root.getChild(i)
+        if sc.kind = "live" then liveSecs.Push(sc) else groups.Push([sc.title, [sc]])
     end for
+    groups.Unshift(["Canais", liveSecs])
     if m.disc <> invalid then
+        ds = []
         for i = 0 to m.disc.getChildCount() - 1
-            sources.Push(m.disc.getChild(i))
+            ds.Push(m.disc.getChild(i))
         end for
+        groups.Push(["Em alta (Descobrir)", ds])
     end if
-    for each s in sources
-        for j = 0 to s.getChildCount() - 1
-            it = s.getChild(j)
-            if sec.getChildCount() < 200 and LCase(it.title).Instr(lq) >= 0 and not seen.DoesExist(it.key) then
-                seen[it.key] = true
-                sec.appendChild(it.clone(true))
+    for each g in groups
+        row = invalid
+        seen = {}
+        wide = (g[0] = "Canais")
+        for each sc in g[1]
+            for j = 0 to sc.getChildCount() - 1
+                it = sc.getChild(j)
+                if fold(it.title).Instr(lq) >= 0 and not seen.DoesExist(it.key) then
+                    if row = invalid then row = root.createChild("ContentNode")
+                    seen[it.key] = true
+                    if row.getChildCount() < 40 then row.appendChild(it.clone(true))
+                end if
+            end for
+        end for
+        if row <> invalid then
+            n = seen.Count()
+            total = total + n
+            row.title = g[0] + "  ·  " + n.ToStr()
+            if n > 40 then row.title = row.title + "  (mostrando 40)"
+            if wide then
+                sizes.Push([320, 180]) : heights.Push(290)
+            else
+                sizes.Push([200, 300]) : heights.Push(400)
+            end if
+        end if
+    end for
+    m.searchRoot = root
+    m.searchSizes = sizes
+    m.searchHeights = heights
+    m.searchCount = total
+    buildMenu()
+    showSearch()
+    if total > 0 then m.home.setFocus(true) else m.menu.setFocus(true)
+    setHint()
+end sub
+
+'' 📘 v2.6 · showFavs(): favoritos em trilhos, como no app web: Canais · Séries · Filmes e desenhos
+sub showFavs()
+    m.chGrid.visible = false
+    m.vodGrid.visible = false
+    m.chips.visible = false
+    m.current = invalid
+    m.baseSec = invalid
+    m.secTitle.text = "Favoritos"
+    fv = buildFavs()
+    em = m.top.findNode("empty")
+    if fv.getChildCount() = 0 then
+        m.home.visible = false
+        m.homeMode = "favs"
+        em.text = "Nenhum favorito ainda. Aperte ⏯ (ou *) em qualquer canal, filme ou série para guardar aqui."
+        return
+    end if
+    em.text = ""
+    root = CreateObject("roSGNode", "ContentNode")
+    sizes = [] : heights = []
+    for each g in [["Canais", "live"], ["Séries", "series"], ["Filmes e desenhos", "other"]]
+        row = invalid
+        for i = 0 to fv.getChildCount() - 1
+            it = fv.getChild(i)
+            k = it.kind
+            if k <> "live" and k <> "series" then k = "other"
+            if k = g[1] then
+                if row = invalid then row = root.createChild("ContentNode")
+                row.appendChild(it.clone(true))
             end if
         end for
+        if row <> invalid then
+            row.title = g[0] + "  ·  " + row.getChildCount().ToStr()
+            if g[1] = "live" then
+                sizes.Push([320, 180]) : heights.Push(290)
+            else
+                sizes.Push([200, 300]) : heights.Push(400)
+            end if
+        end if
     end for
-    sec.title = "Busca: " + q + "  ·  " + sec.getChildCount().ToStr() + " resultados"
-    m.searchSec = sec
-    showEntry(m.menu.itemFocused)
-    if sec.getChildCount() > 0 then m.chGrid.setFocus(true)
+    m.homeMode = "favs"
+    m.home.rowItemSize = sizes
+    m.home.rowHeights = heights
+    m.home.content = root
+    m.home.visible = true
+end sub
+
+' 📘 v2.6 · showSearch(): mostra os trilhos da última busca (ou como buscar, se ainda não buscou)
+sub showSearch()
+    m.chGrid.visible = false
+    m.vodGrid.visible = false
+    m.chips.visible = false
+    m.current = invalid
+    m.baseSec = invalid
+    em = m.top.findNode("empty")
+    if m.searchRoot = invalid then
+        m.secTitle.text = "Buscar"
+        m.home.visible = false
+        em.text = "Aperte OK para digitar o nome de um canal, filme, série ou desenho. Acentos não fazem diferença."
+        return
+    end if
+    m.secTitle.text = "Busca: " + m.lastQuery
+    if m.searchCount = 0 then
+        m.home.visible = false
+        em.text = "Nada encontrado para " + Chr(34) + m.lastQuery + Chr(34) + ". Aperte OK para buscar outra coisa."
+        return
+    end if
+    em.text = ""
+    m.homeMode = "search"
+    m.home.rowItemSize = m.searchSizes
+    m.home.rowHeights = m.searchHeights
+    m.home.content = m.searchRoot
+    m.home.visible = true
 end sub
 
 ' ---------- Abrir itens ----------
@@ -569,7 +701,8 @@ sub openInfo(item as Object)
         labels.Push("Episódios")
     else if item.kind <> "disc" or (item.playurl <> invalid and item.playurl <> "") then
         m.acts.Push("play")
-        labels.Push("Assistir")
+        r = resumeFor(item.url)
+        if r > 0 then labels.Push("Continuar de " + mmss(r)) else labels.Push("Assistir")
     end if
     if item.qr <> invalid and item.qr <> "" then
         m.acts.Push("trailer")
@@ -640,13 +773,35 @@ sub onInfoButton()
 end sub
 
 sub openEpisodes(item as Object)
+    reopen = (m.epsPanel.visible and m.epsShow <> invalid and m.epsShow.isSameNode(item))
+    keepIdx = m.eps.itemFocused
     m.panelMode = "eps"
+    m.epsShow = item
     m.epsTitle.text = item.title
     m.top.findNode("epsMeta").text = item.getChildCount().ToStr() + " episódios   ·   " + item.description
     m.top.findNode("epsPoster").uri = item.HDPosterUrl
-    m.eps.content = item
+    ' v2.6: episódio começado mostra "▶ parou em 12:34" e o cursor já abre nele (como "Continuar" no app web)
+    lst = CreateObject("roSGNode", "ContentNode")
+    startAt = 0
+    for i = 0 to item.getChildCount() - 1
+        ep = item.getChild(i).clone(true)
+        r = resumeFor(ep.url)
+        if r > 0 then
+            ep.title = ep.title + "      ▶ parou em " + mmss(r)
+            startAt = i
+        end if
+        lst.appendChild(ep)
+    end for
+    m.eps.content = lst
+    if reopen and keepIdx <> invalid and keepIdx >= 0 then startAt = keepIdx   ' volta do vídeo: fica no episódio visto
+    ' v2.5.4: a página de detalhes fica por cima na tela: escondia a lista de episódios ("a tela não atualiza").
+    '         Agora ela sai de cena enquanto os episódios estão abertos e volta com Voltar/◀.
+    if m.infoPanel.visible then m.epsFromInfo = true
+    m.infoPanel.visible = false
     m.epsPanel.visible = true
+    m.eps.jumpToItem = startAt
     m.eps.setFocus(true)
+    setHint()
 end sub
 
 ' 📘 setHint(): o rodapé diz o que as teclas fazem na tela atual
@@ -689,7 +844,11 @@ sub closeVideo()
     else if m.infoPanel.visible and not m.epsPanel.visible then
         m.top.findNode("btnGroup").setFocus(true)
     else if m.epsPanel.visible then
-        m.eps.setFocus(true)
+        if m.panelMode = "eps" and m.epsShow <> invalid then
+            openEpisodes(m.epsShow)             ' v2.6: atualiza "parou em" e deixa o cursor no episódio visto
+        else
+            m.eps.setFocus(true)
+        end if
     else
         if m.home.visible then refreshHome()
         activeGrid().setFocus(true)
@@ -759,6 +918,25 @@ function onKeyEvent(key as String, press as Boolean) as Boolean
         end if
         return false
     end if
+    if m.epsPanel.visible then
+        if key = "back" or key = "left" then
+            m.epsPanel.visible = false
+            if m.epsFromInfo = true then
+                m.epsFromInfo = false
+                m.infoPanel.visible = true
+                m.top.findNode("btnGroup").setFocus(true)
+            else
+                activeGrid().setFocus(true)
+            end if
+            setHint()
+            return true
+        end if
+        if key = "options" then
+            if m.panelMode = "sched" then toggleFav(m.schedChannel) else toggleFav(m.epsShow)
+            return true
+        end if
+        return false
+    end if
     if m.infoPanel.visible then
         qr = m.top.findNode("qrBox")
         if key = "back" then
@@ -779,24 +957,12 @@ function onKeyEvent(key as String, press as Boolean) as Boolean
         end if
         return false
     end if
-    if m.epsPanel.visible then
-        if key = "back" or key = "left" then
-            m.epsPanel.visible = false
-            if m.infoPanel.visible then
-                m.top.findNode("btnGroup").setFocus(true)
-            else
-                activeGrid().setFocus(true)
-            end if
-            setHint()
-            return true
-        end if
-        if key = "options" then
-            if m.panelMode = "sched" then toggleFav(m.schedChannel) else toggleFav(m.eps.content)
-            return true
-        end if
-        return false
-    end if
     if m.menu.hasFocus() then
+        ' v2.6: Voltar no menu vai primeiro para o Início; no Início, sai do canal
+        if key = "back" and m.menu.itemFocused <> invalid and m.menu.itemFocused > 0 then
+            m.menu.jumpToItem = 0
+            return true
+        end if
         if key = "right" and m.root <> invalid then
             g = activeGrid()
             if g.content <> invalid and g.content.getChildCount() > 0 then g.setFocus(true)
@@ -846,12 +1012,28 @@ sub showHome()
     m.secTitle.text = "Início"
     m.current = invalid
     m.baseSec = invalid
+    m.homeMode = "home"
     m.home.content = buildHome()
     m.home.visible = true
 end sub
 
 ' 📘 refreshHome(): refaz os trilhos (ex.: depois de assistir ou favoritar) sem perder o lugar
 sub refreshHome()
+    if m.homeMode = "search" then return          ' v2.6: os trilhos da busca não são refeitos
+    if m.homeMode = "favs" then                    ' v2.6: favoritos refeitos (some o que deixou de ser favorito)
+        keep = m.home.rowItemFocused
+        showFavs()
+        if m.home.visible and type(keep) = "roArray" and keep.Count() = 2 then
+            r = keep[0] : rows = m.home.content.getChildCount()
+            if r >= rows then r = rows - 1
+            c = keep[1] : n = m.home.content.getChild(r).getChildCount()
+            if c >= n then c = n - 1
+            if r >= 0 and c >= 0 then m.home.jumpToRowItem = [r, c]
+        else if not m.home.visible then
+            m.menu.setFocus(true)
+        end if
+        return
+    end if
     keep = m.home.rowItemFocused
     oldTitle = ""
     if type(keep) = "roArray" and keep.Count() = 2 and m.home.content <> invalid then
@@ -908,24 +1090,20 @@ function buildHome() as Object
         end for
         sizes.Push([200, 300]) : heights.Push(400)
     end if
-    ' favoritos
+    ' favoritos · v2.6: canais num trilho (cartão largo) e o resto em outro (pôster) — misturados, os cartões
+    '   largos dos canais invadiam o espaço dos pôsteres
     fv = buildFavs()
-    if fv.getChildCount() > 0 then
-        row = root.createChild("ContentNode")
-        row.title = "Seus favoritos"
-        wide = true
-        for i = 0 to fv.getChildCount() - 1
-            if i >= 20 then exit for
-            it = fv.getChild(i)
-            if it.kind <> "live" then wide = false
-            row.appendChild(it.clone(true))
-        end for
-        if wide then
-            sizes.Push([320, 180]) : heights.Push(290)
+    rowL = invalid : rowP = invalid
+    for i = 0 to fv.getChildCount() - 1
+        it = fv.getChild(i)
+        if it.kind = "live" then
+            if rowL = invalid then rowL = root.createChild("ContentNode") : rowL.title = "Canais favoritos" : sizes.Push([320, 180]) : heights.Push(290)
+            if rowL.getChildCount() < 20 then rowL.appendChild(it.clone(true))
         else
-            sizes.Push([200, 300]) : heights.Push(400)
+            if rowP = invalid then rowP = root.createChild("ContentNode") : rowP.title = "Seus favoritos" : sizes.Push([200, 300]) : heights.Push(400)
+            if rowP.getChildCount() < 20 then rowP.appendChild(it.clone(true))
         end if
-    end if
+    end for
     ' ao vivo agora (com programa do guia), Brasil primeiro
     live = []
     for i = 0 to m.root.getChildCount() - 1
@@ -1108,14 +1286,12 @@ sub toggleFav(item as Object)
     reg = CreateObject("roRegistrySection", "greedy")
     reg.Write("favs", FormatJson(m.favs))
     reg.Flush()
-    ' 📘 marca a estrela em todos os cartões com a mesma chave e só renomeia "Favoritos N" no menu
-    '    (sem recriar o menu, para o foco e a lista não pularem)
+    ' 📘 marca a estrela em todos os cartões com a mesma chave e atualiza "Favoritos N" no menu
+    '    v2.6: renomear só o texto da linha não redesenhava o menu; buildMenu() refaz e mantém o foco
     on = m.favs.DoesExist(k)
     item.isFav = on
     markFav(k, on)
-    for i = 0 to m.entries.Count() - 1
-        if m.entries[i].type = "favs" then m.menu.content.getChild(i).title = "Favoritos   " + m.favs.Count().ToStr()
-    end for
+    buildMenu()
 end sub
 
 sub markFav(k as String, on as Boolean)

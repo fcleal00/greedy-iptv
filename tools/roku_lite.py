@@ -65,9 +65,15 @@ def read(path):
         elif ln and not ln.startswith("#") and block:
             block.append(ln)
             inf = block[0]
-            out.append((block, dict(ATTR.findall(inf)), inf.rsplit(",", 1)[-1].strip(), ln.strip()))
+            if not ROKU_SKIP.search(ln.strip()):        # v2.5.4: formato que o Roku não toca não ocupa vaga
+                out.append((block, dict(ATTR.findall(inf)), inf.rsplit(",", 1)[-1].strip(), ln.strip()))
             block = []
     return out
+
+
+# 📘 v2.5.4: o Roku não toca .webm/.ogv/.avi (o canal já os descartava ao carregar). Em 02/01 eram 245 dos 1.371
+#    filmes da lista leve — vagas desperdiçadas. Agora ficam de fora aqui e as vagas vão para quem toca.
+ROKU_SKIP = re.compile(r"\.(webm|ogv|avi)(\?|$)", re.I)
 
 
 def year_of(a, name):
