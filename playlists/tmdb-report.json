@@ -7,7 +7,7 @@
     "removidos_sem_poster": 23,
     "removidos_ano_suspeito": 1,
     "removidos_sem_tmdb": 162,
-    "repetidos_entre_listas": 27,
+    "repetidos_entre_listas": 25,
     "removidos_link_morto": 0
   },
   "greedy-extra-desenhos-vod.m3u": {
@@ -55,14 +55,14 @@
     "removidos_link_morto": 0
   },
   "greedy-loc-vod.m3u": {
-    "com_metadados": 432,
-    "itens": 1198,
-    "removidos_total": 766,
-    "removidos_falsos": 17,
-    "removidos_sem_poster": 331,
-    "removidos_ano_suspeito": 1,
-    "removidos_sem_tmdb": 417,
-    "repetidos_entre_listas": 6,
+    "com_metadados": 351,
+    "itens": 899,
+    "removidos_total": 548,
+    "removidos_falsos": 12,
+    "removidos_sem_poster": 312,
+    "removidos_ano_suspeito": 0,
+    "removidos_sem_tmdb": 224,
+    "repetidos_entre_listas": 5,
     "removidos_link_morto": 0
   },
   "greedy-series-vod.m3u": {
@@ -84,7 +84,7 @@
     "removidos_sem_poster": 48,
     "removidos_ano_suspeito": 0,
     "removidos_sem_tmdb": 332,
-    "repetidos_entre_listas": 91,
+    "repetidos_entre_listas": 90,
     "removidos_link_morto": 0
   },
   "greedy-clipes-vod.m3u": {
@@ -93,6 +93,6 @@
   "greedy-extra-clipes-vod.m3u": {
     "removidos_link_morto": 0
   },
-  "consultas_tmdb": 18,
+  "consultas_tmdb": 2,
   "consultas_adiadas": "não"
 }
